@@ -7,9 +7,14 @@ on:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
         default: 'boucle-for'
+      provider:
+        description: Narration voice (azure needs the AZURE_SPEECH_KEY and AZURE_SPEECH_REGION secrets; none = sound effects only)
+        type: choice
+        options: ['azure', 'piper', 'none']
+        default: 'azure'
       voice:
-        description: Piper voice for the narration. Leave empty for sound effects only
-        default: 'fr_FR-siwis-medium'
+        description: Voice name. Leave empty for the provider default
+        default: ''
       format:
         description: Video format (auto = the episode's own format)
         type: choice
@@ -32,7 +37,7 @@ jobs:
           node-version: 22
           cache: npm
       - uses: actions/setup-python@v5
-        if: ${{ inputs.voice != '' && inputs.episode != '' }}
+        if: ${{ inputs.provider == 'piper' }}
         with:
           python-version: '3.12'
       - run: npm ci
@@ -42,19 +47,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -version
-      - name: Narration (Piper)
-        if: ${{ inputs.voice != '' && inputs.episode != '' }}
+      - name: Piper voice (offline provider only)
+        if: ${{ inputs.provider == 'piper' }}
         env:
-          EPISODE: ${{ inputs.episode }}
-          VOICE: ${{ inputs.voice }}
+          VOICE: ${{ inputs.voice || 'fr_FR-siwis-medium' }}
         run: |
           pip install -r requirements-voice.txt
           python3 -m piper.download_voices "$VOICE" --data-dir voices
-          node scripts/voice.mjs --episode "$EPISODE" --voice "$VOICE"
+      - name: Narration
+        if: ${{ inputs.provider != 'none' && inputs.episode != '' }}
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          EPISODE: ${{ inputs.episode }}
+          PROVIDER: ${{ inputs.provider }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          args=(--episode "$EPISODE" --provider "$PROVIDER")
+          if [ -n "$VOICE" ]; then args+=(--voice "$VOICE"); fi
+          node scripts/voice.mjs "${args[@]}"
       - name: Render
         env:
           EPISODE: ${{ inputs.episode }}
-          VOICE: ${{ inputs.voice }}
+          PROVIDER: ${{ inputs.provider }}
           FORMAT: ${{ inputs.format }}
           FPS: ${{ inputs.fps }}
           SCALE: ${{ inputs.scale }}
@@ -62,7 +77,7 @@ jobs:
           args=(--fps "$FPS" --scale "$SCALE")
           if [ "$FORMAT" != "auto" ]; then args+=(--format "$FORMAT"); fi
           if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
-          if [ -n "$EPISODE" ] && [ -n "$VOICE" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
+          if [ -n "$EPISODE" ] && [ "$PROVIDER" != "none" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
           node scripts/render.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:

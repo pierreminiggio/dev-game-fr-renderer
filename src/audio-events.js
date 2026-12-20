@@ -9,6 +9,10 @@ export function audioEvents(timeline) {
     { time: 4.2 + delay, type: 'whoosh', gain: 0.5 }, // the camera moves into the screen
   ];
   for (const step of timeline.steps) {
+    if (step.countdown) {
+      for (let k = 0; k < step.countdown; k++) events.push({ time: step.countdownStart + k, type: 'beep' });
+      events.push({ time: step.countdownEnd, type: 'go' });
+    }
     [...step.code].forEach((char, i) => {
       const type = char === '\n' ? 'enter' : char === ' ' ? 'space' : 'key';
       events.push({ time: step.typeStart + i / TYPING_CPS, type });

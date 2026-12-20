@@ -16,6 +16,10 @@ test('there is silence before an event and sound right after it', () => {
   assert.ok(peak(out, SR, SR + 400) > 0.02);
 });
 
+test('the countdown sounds exist', () => {
+  assert.ok(SOUND_TYPES.includes('beep') && SOUND_TYPES.includes('go'));
+});
+
 test('every sound type makes noise', () => {
   for (const type of SOUND_TYPES) {
     const out = render([{ time: 0.1, type }]);

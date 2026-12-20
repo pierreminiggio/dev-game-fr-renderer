@@ -1,4 +1,4 @@
-# Listen to the sound effects, and synthesise the narration with Piper to measure it. No render needed.
+# Listen to the sound effects, and synthesise the narration to measure it. No render needed.
 name: Voice and sound check
 on:
   workflow_dispatch:
@@ -6,9 +6,14 @@ on:
       episode:
         description: Episode id (file in episodes/)
         default: 'boucle-for'
+      provider:
+        description: Voice provider (azure needs the AZURE_SPEECH_KEY and AZURE_SPEECH_REGION secrets)
+        type: choice
+        options: ['azure', 'piper']
+        default: 'azure'
       voice:
-        description: Piper voice (fr_FR-siwis-medium is on Piper's commercial-use list, CC BY 4.0)
-        default: 'fr_FR-siwis-medium'
+        description: Voice name. Leave empty for the provider default
+        default: ''
 jobs:
   sounds:
     runs-on: ubuntu-latest
@@ -30,18 +35,27 @@ jobs:
         with:
           node-version: 22
       - uses: actions/setup-python@v5
+        if: ${{ inputs.provider == 'piper' }}
         with:
           python-version: '3.12'
-      - run: pip install -r requirements-voice.txt
-      - name: 'Download the voice (always fresh, voices are retrained under the same name)'
+      - name: Piper voice (offline provider only)
+        if: ${{ inputs.provider == 'piper' }}
         env:
-          VOICE: ${{ inputs.voice }}
-        run: python3 -m piper.download_voices "$VOICE" --data-dir voices
+          VOICE: ${{ inputs.voice || 'fr_FR-siwis-medium' }}
+        run: |
+          pip install -r requirements-voice.txt
+          python3 -m piper.download_voices "$VOICE" --data-dir voices
       - name: Synthesise and measure the narration
         env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
           EPISODE: ${{ inputs.episode }}
+          PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
-        run: node scripts/voice.mjs --episode "$EPISODE" --voice "$VOICE"
+        run: |
+          args=(--episode "$EPISODE" --provider "$PROVIDER")
+          if [ -n "$VOICE" ]; then args+=(--voice "$VOICE"); fi
+          node scripts/voice.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: voice-${{ inputs.episode }}

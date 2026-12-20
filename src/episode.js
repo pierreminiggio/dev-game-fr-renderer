@@ -12,6 +12,7 @@ export function validateEpisode(ep) {
   if (!isText(ep.title)) errors.push('title is required');
   if (!isText(ep.hook)) errors.push('hook is required');
   if (!FORMATS.includes(ep.format)) errors.push('format must be 916 or 169');
+  if (ep.terms !== undefined && !(Array.isArray(ep.terms) && ep.terms.every(isText))) errors.push('terms must be a list of words');
   const duration = ep.durationSeconds;
   if (!(duration > 0 && duration < 3600)) errors.push('durationSeconds must be between 0 and 3600');
 
@@ -42,6 +43,9 @@ export function validateEpisode(ep) {
       if (seen.has(step.id)) errors.push(`Duplicate step id "${step.id}"`);
       seen.add(step.id);
       if (!isText(step.code)) errors.push(`Step "${step.id}" needs code`);
+      if (step.countdown !== undefined && !(Number.isInteger(step.countdown) && step.countdown >= 1 && step.countdown <= 10)) {
+        errors.push(`Step "${step.id}" countdown must be a whole number of seconds from 1 to 10`);
+      }
       const expect = step.expect ?? {};
       const given = ['stdout', 'error'].filter((k) => expect[k] !== undefined);
       if (given.length !== 1 || typeof expect[given[0]] !== 'string') {

@@ -60,3 +60,13 @@ test('the original episode is not modified', () => {
   assert.equal(original.durationSeconds, 999);
   assert.equal(original.chapters[1].start, 500);
 });
+
+test('a chapter with a countdown lasts for the narration, the countdown and the answer', () => {
+  const ep = episode();
+  ep.chapters[1].steps = [{ id: 'b1', code: 'print(1)', countdown: 3, expect: { stdout: '1' } }];
+  const out = retimeEpisode(ep, { hook: 2, chapters: { a: 1, b: 20, c: 1 } });
+  const length = out.chapters[2].start - out.chapters[1].start;
+  // 0.4 lead + 20 s speech + 0.8 pause + 3 s countdown + 0.4 + typing + run + output + hold
+  assert.ok(length > 0.4 + 20 + 0.8 + 3 + 0.4 + 8 / 14 + 0.6 + 0.3 + 2.5 - 1e-9);
+  assert.equal(out.chapters[1].narrationSeconds, 20);
+});

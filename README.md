@@ -14,8 +14,8 @@ npm run inspect:episode       # PNGs of key instants of the episode
 npm run verify                # runs every episode code snippet with Python and checks its output
 npm run chapters -- boucle-for   # YouTube chapter list for the description
 npm run sfx-sampler            # out/sfx-sampler.wav: one of each sound effect
-pip install -r requirements-voice.txt && python3 -m piper.download_voices fr_FR-siwis-medium --data-dir voices
-npm run voice -- --episode boucle-for   # narration (Piper), its lengths, the retimed chapters and the credit line
+AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=... npm run voice -- --episode boucle-for   # narration (Azure), lengths, retimed chapters
+npm run voice -- --episode boucle-for --provider piper   # free offline fallback (see requirements-voice.txt), French only
 ```
 
 On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,

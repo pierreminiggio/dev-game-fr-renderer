@@ -101,8 +101,7 @@
             "stdout": "0\n1\n2"
           }
         }
-      ],
-      "spoken": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le for. Python répond : erreur d’indentation. La solution : quatre espaces avant print."
+      ]
     },
     {
       "id": "somme",
@@ -122,17 +121,19 @@
     {
       "id": "defi",
       "title": "Défi : la table de 7",
-      "start": 260,
-      "narration": "À toi de jouer : affiche la table de multiplication de 7. Mets la vidéo en pause. Voici la solution.",
+      "start": 245,
+      "narration": "À toi de jouer : affiche la table de multiplication de 7, de 7 fois 1 jusqu’à 7 fois 10. Mets la vidéo en pause, essaie, puis reprends. La solution arrive dans trois secondes.",
       "steps": [
         {
           "id": "defi-table-7",
           "code": "for i in range(1, 11):\n    print(7, \"x\", i, \"=\", 7 * i)",
           "expect": {
             "stdout": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
-          }
+          },
+          "countdown": 3
         }
-      ]
+      ],
+      "spoken": "À toi de jouer : affiche la table de multiplication de sept, de sept fois un jusqu’à sept fois dix. Mets la vidéo en pause, essaie, puis reprends. La solution arrive dans trois secondes."
     },
     {
       "id": "recap",

@@ -55,6 +55,8 @@ function drawCodeScene(frame) {
   $('code').replaceChildren(...tokens);
   $('out').replaceChildren(...frame.code.output.map((line) => el('span', frame.code.isError ? 'error' : '', `${line}\n`)));
   $('narration').textContent = frame.narration;
+  $('countdown').style.display = frame.countdown ? 'flex' : 'none';
+  if (frame.countdown) $('countdown-number').textContent = String(frame.countdown.number);
   [...$('chapters').children].forEach((segment, i) => {
     segment.className = i === frame.chapter.index ? 'current' : frame.progress >= frame.chapters[i].to ? 'done' : '';
   });

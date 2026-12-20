@@ -126,3 +126,23 @@ test('floating-point noise does not break the 10-second chapter rule', () => {
   ep.chapters[2].start = 70.1; // 70.1 - 60.1 is 9.999999999999993 in floating point
   assert.deepEqual(validateEpisode(ep), []);
 });
+
+test('a countdown is a whole number of seconds from 1 to 10', () => {
+  const ok = valid();
+  ok.chapters[1].steps[0].countdown = 3;
+  assert.deepEqual(validateEpisode(ok), []);
+  for (const bad of [0, 11, 2.5, '3']) {
+    const ep = valid();
+    ep.chapters[1].steps[0].countdown = bad;
+    assert.match(validateEpisode(ep).join('\n'), /countdown/, `countdown ${bad} should be refused`);
+  }
+});
+
+test('terms, when given, is a list of words', () => {
+  const ok = valid();
+  ok.terms = ['Python', 'for'];
+  assert.deepEqual(validateEpisode(ok), []);
+  const bad = valid();
+  bad.terms = ['for', ''];
+  assert.match(validateEpisode(bad).join('\n'), /terms/);
+});

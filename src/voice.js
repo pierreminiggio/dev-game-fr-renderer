@@ -8,6 +8,14 @@ export const voiceJobs = (episode) => [
   ...episode.chapters.map((c) => ({ name: c.id, text: c.spoken ?? c.narration })),
 ];
 
+const DEFAULT_VOICES = { azure: 'fr-FR-RemyMultilingualNeural', piper: 'fr_FR-siwis-medium' };
+
+/** Azure multilingual voices can say English words inside French sentences; Piper's French voices cannot. */
+export function resolveVoice({ provider = 'azure', voice }) {
+  if (!DEFAULT_VOICES[provider]) throw new Error(`Unknown provider "${provider}" (use azure or piper)`);
+  return { provider, voice: voice || DEFAULT_VOICES[provider] };
+}
+
 /** Arguments after `python3 -m piper`; the text is sent on stdin. */
 export const piperArgs = ({ voice, dataDir, output }) => ['-m', voice, '--data-dir', dataDir, '-f', output, '--sentence-silence', '0.35'];
 
@@ -38,7 +46,9 @@ const CREDITS = {
 };
 
 /** Chapters for the YouTube description, then the voice credit. */
-export function descriptionText(episode, { voice }) {
-  const credit = CREDITS[voice] ?? [`Voix : Piper ${voice}. Vérifie la licence de la voix ${voice} avant de publier.`];
+export function descriptionText(episode, { voice, provider = 'piper' }) {
+  const credit = provider === 'azure'
+    ? [`Voix : synthèse vocale Azure AI Speech (${voice}).`]
+    : CREDITS[voice] ?? [`Voix : Piper ${voice}. Vérifie la licence de la voix ${voice} avant de publier.`];
   return [chapterMarkers(episode), '', ...credit].join('\n');
 }

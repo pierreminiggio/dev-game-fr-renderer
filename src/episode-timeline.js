@@ -1,4 +1,4 @@
-// An episode as a pure function of time: the 3D intro, then the code scene (typing, running, output).
+// An episode as a pure function of time: the 3D intro, then the code scene (typing, running, output, countdown).
 import { DURATION as INTRO_SECONDS, BASE_HOOK_SECONDS, introDelay } from './timeline.js';
 
 export { INTRO_SECONDS };
@@ -6,18 +6,46 @@ export const TYPING_CPS = 14; // characters typed per second
 export const LINE_DELAY = 0.3; // delay between output lines
 export const HOOK_AT = 0.3; // the hook line starts at this instant
 export const NARRATION_LEAD = 0.4; // a chapter's narration starts this long after the chapter starts
+const SPEECH_CPS = 14; // characters spoken per second, used until the real audio is measured
 const LEAD_IN = 0.6; // pause before typing starts
 const RUN_DELAY = 0.6; // pause between the last typed character and the run
 const HOLD = 2.5; // how long the result stays before the next step
 const FADE = 0.4; // fade from the 3D intro to the code scene
+const PAUSE_AFTER_SPEECH = 0.8; // silence between the narration and the countdown
+const COUNTDOWN_LEAD = 0.4; // pause between "go" and the first typed character
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const outputLines = (expect) => (expect.error !== undefined ? [expect.error] : expect.stdout.split('\n'));
 
-/** Seconds a code step occupies: lead-in, typing, run, output lines, hold. */
-export const stepLength = (step) =>
-  LEAD_IN + step.code.length / TYPING_CPS + RUN_DELAY + outputLines(step.expect).length * LINE_DELAY + HOLD;
-export const stepsDuration = (steps) => steps.reduce((total, step) => total + stepLength(step), 0);
+export const estimateSpeechSeconds = (text) => text.length / SPEECH_CPS;
+/** The measured narration length (set by retimeEpisode), or an estimate from the spoken text. */
+export const chapterSpeechSeconds = (chapter) => chapter.narrationSeconds ?? estimateSpeechSeconds(chapter.spoken ?? chapter.narration);
+
+/**
+ * Schedules the code steps of a chapter one after the other.
+ * A step with a countdown waits until the narration has ended (`speechEnd`), counts down, and only then types the answer.
+ * @param from where the steps may start; speechEnd: when the chapter's narration ends
+ */
+export function layoutSteps(steps, { from, speechEnd }) {
+  let cursor = from;
+  return steps.map((step) => {
+    const lines = outputLines(step.expect);
+    const countdown = step.countdown ?? 0;
+    const countdownStart = countdown ? Math.max(cursor, speechEnd + PAUSE_AFTER_SPEECH) : null;
+    const countdownEnd = countdown ? countdownStart + countdown : null;
+    const windowStart = countdown ? countdownStart : cursor;
+    const typeStart = countdown ? countdownEnd + COUNTDOWN_LEAD : cursor + LEAD_IN;
+    const typeEnd = typeStart + step.code.length / TYPING_CPS;
+    const runAt = typeEnd + RUN_DELAY;
+    const outputEnd = runAt + lines.length * LINE_DELAY;
+    const end = outputEnd + HOLD;
+    cursor = end;
+    return {
+      id: step.id, code: step.code, filename: step.filename ?? 'main.py', isError: step.expect.error !== undefined, lines,
+      countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, runAt, outputEnd, end,
+    };
+  });
+}
 
 export function buildTimeline(episode) {
   const hookSeconds = episode.hookSeconds ?? BASE_HOOK_SECONDS;
@@ -27,19 +55,10 @@ export function buildTimeline(episode) {
     index, id: c.id, title: c.title, narration: c.narration, start: c.start,
     end: episode.chapters[index + 1]?.start ?? episode.durationSeconds,
   }));
-  const steps = [];
-  episode.chapters.forEach((chapter, chapterIndex) => {
-    let cursor = chapter.start + (chapterIndex === 0 ? introSeconds : 0);
-    for (const step of chapter.steps ?? []) {
-      const lines = outputLines(step.expect);
-      const typeStart = cursor + LEAD_IN;
-      const typeEnd = typeStart + step.code.length / TYPING_CPS;
-      const runAt = typeEnd + RUN_DELAY;
-      const outputEnd = runAt + lines.length * LINE_DELAY;
-      const end = outputEnd + HOLD;
-      steps.push({ id: step.id, chapterIndex, code: step.code, filename: step.filename ?? 'main.py', isError: step.expect.error !== undefined, lines, typeStart, typeEnd, runAt, outputEnd, end });
-      cursor = end;
-    }
+  const steps = episode.chapters.flatMap((chapter, chapterIndex) => {
+    const from = chapter.start + (chapterIndex === 0 ? introSeconds : 0);
+    const speechEnd = from + NARRATION_LEAD + chapterSpeechSeconds(chapter);
+    return layoutSteps(chapter.steps ?? [], { from, speechEnd }).map((step) => ({ ...step, chapterIndex }));
   });
   return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds }, chapters, steps };
 }
@@ -49,9 +68,8 @@ export function scheduleErrors(timeline) {
   const errors = [];
   for (const chapter of timeline.chapters) {
     const mine = timeline.steps.filter((s) => s.chapterIndex === chapter.index);
-    const needed = mine.length ? mine.at(-1).end - chapter.start : 0;
     if (mine.length && mine.at(-1).end > chapter.end) {
-      errors.push(`Chapter "${chapter.id}" needs ${needed.toFixed(1)} s for its code steps but lasts ${(chapter.end - chapter.start).toFixed(1)} s`);
+      errors.push(`Chapter "${chapter.id}" needs ${(mine.at(-1).end - chapter.start).toFixed(1)} s for its code steps but lasts ${(chapter.end - chapter.start).toFixed(1)} s`);
     }
   }
   return errors;
@@ -60,13 +78,17 @@ export function scheduleErrors(timeline) {
 export function computeEpisodeFrame(timeline, time) {
   const t = clamp(time, 0, timeline.duration);
   const chapter = timeline.chapters.filter((c) => c.start <= t).at(-1);
-  const step = timeline.steps.filter((s) => s.chapterIndex === chapter.index && s.typeStart - LEAD_IN <= t).at(-1);
+  const step = timeline.steps.filter((s) => s.chapterIndex === chapter.index && s.windowStart <= t).at(-1);
 
   let code = { filename: 'main.py', typed: '', output: [], isError: false };
+  let countdown = null;
   if (step) {
     const typedCount = clamp(Math.floor((t - step.typeStart) * TYPING_CPS), 0, step.code.length);
     const shown = t >= step.runAt ? Math.min(step.lines.length, Math.floor((t - step.runAt) / LINE_DELAY) + 1) : 0;
     code = { filename: step.filename, typed: step.code.slice(0, typedCount), output: step.lines.slice(0, shown), isError: step.isError && shown > 0 };
+    if (step.countdown && t >= step.countdownStart && t < step.countdownEnd) {
+      countdown = { number: Math.ceil(step.countdownEnd - t - 1e-9), total: step.countdown };
+    }
   }
   const typing = step ? t < step.runAt : false;
   return {
@@ -78,6 +100,7 @@ export function computeEpisodeFrame(timeline, time) {
     chapter: { index: chapter.index, id: chapter.id, title: chapter.title, count: timeline.chapters.length },
     narration: chapter.narration,
     code: { ...code, cursor: typing || Math.floor(t * 2) % 2 === 0 },
+    countdown,
     chapters: timeline.chapters.map((c) => ({ title: c.title, from: c.start / timeline.duration, to: c.end / timeline.duration })),
     progress: t / timeline.duration,
   };

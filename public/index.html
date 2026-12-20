@@ -32,6 +32,10 @@
   #chapters div { height: 0.9vmin; border-radius: 0.5vmin; background: #2b3243; }
   #chapters .done { background: #7ddc7a; }
   #chapters .current { background: #ffd166; }
+  #countdown { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+               background: rgba(20, 23, 31, 0.92); }
+  #countdown .label { font-size: 4vmin; color: #aab3c5; }
+  #countdown-number { font-size: 34vmin; font-weight: 700; line-height: 1; color: #ffd166; }
   .t-keyword { color: #ff8fb1; } .t-builtin { color: #7cc4ff; } .t-string { color: #ffd166; }
   .t-number { color: #ff9f6b; } .t-comment { color: #6b7488; } .cursor { color: #ffd166; }
 </style>
@@ -45,6 +49,7 @@
     <div id="output" class="panel"><div class="label">SORTIE</div><pre id="out" class="mono"></pre></div>
     <p id="narration"></p>
     <div id="chapters"></div>
+    <div id="countdown"><div class="label">Réponse dans…</div><div id="countdown-number"></div></div>
   </div>
 </div>
 <script src="/node_modules/three/build/three.min.js"></script>

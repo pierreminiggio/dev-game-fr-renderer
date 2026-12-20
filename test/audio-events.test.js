@@ -63,3 +63,13 @@ test('a pop marks each chapter change after the first chapter', () => {
   const pops = ofType(events(), 'chapter').map((e) => e.time);
   assert.deepEqual(pops, [40, 100]);
 });
+
+test('a countdown beeps once per number, then a go sound when the answer starts', () => {
+  const ep = episode();
+  ep.chapters[1].steps[0].countdown = 3;
+  const tl = buildTimeline(ep);
+  const list = audioEvents(tl);
+  const step = tl.steps[1];
+  assert.deepEqual(ofType(list, 'beep').map((e) => +(e.time - step.countdownStart).toFixed(2)), [0, 1, 2]);
+  close(ofType(list, 'go')[0].time, step.countdownEnd);
+});

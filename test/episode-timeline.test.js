@@ -126,3 +126,53 @@ test('a longer hook line extends the intro and moves every step later', () => {
 test('without hookSeconds the intro keeps its base length', () => {
   assert.equal(timeline().intro.seconds, 7.5);
 });
+
+const challenge = (narrationSeconds) => ({
+  id: 'demo', title: 'Demo', format: '169', durationSeconds: 200, hook: 'Hook.',
+  chapters: [
+    { id: 'a', title: 'Alpha', start: 0, narration: 'A.' },
+    { id: 'b', title: 'Beta', start: 40, narration: 'x'.repeat(28), ...(narrationSeconds ? { narrationSeconds } : {}),
+      steps: [{ id: 'b1', code: 'print(7)', countdown: 3, expect: { stdout: '7' } }] },
+    { id: 'c', title: 'Gamma', start: 150, narration: 'C.' },
+  ],
+});
+
+test('a countdown step waits for the narration to end, then counts 3 seconds, then types', () => {
+  const [step] = buildTimeline(challenge(5)).steps;
+  close(step.countdownStart, 40 + 0.4 + 5 + 0.8); // chapter + lead + speech + pause
+  close(step.countdownEnd, step.countdownStart + 3);
+  close(step.typeStart, step.countdownEnd + 0.4);
+});
+
+test('without a measured narration the speech length is estimated from the text (14 characters a second)', () => {
+  const [step] = buildTimeline(challenge()).steps;
+  close(step.countdownStart, 40 + 0.4 + 2 + 0.8);
+});
+
+test('the answer is never written before the narration has ended', () => {
+  const tl = buildTimeline(challenge(5));
+  const speechEnd = 40 + 0.4 + 5;
+  for (let t = 40; t < speechEnd; t += 0.1) {
+    const code = computeEpisodeFrame(tl, t).code;
+    assert.equal(code.typed, '', `code typed at ${t.toFixed(1)} s`);
+    assert.deepEqual(code.output, []);
+  }
+});
+
+test('the frame shows the countdown numbers 3, 2, 1 and then nothing', () => {
+  const tl = buildTimeline(challenge(5));
+  const [step] = tl.steps;
+  const at = (dt) => computeEpisodeFrame(tl, step.countdownStart + dt).countdown;
+  assert.deepEqual(at(0.1), { number: 3, total: 3 });
+  assert.deepEqual(at(1.1), { number: 2, total: 3 });
+  assert.deepEqual(at(2.1), { number: 1, total: 3 });
+  assert.equal(at(3.1), null);
+  assert.equal(computeEpisodeFrame(tl, step.countdownStart - 0.1).countdown, null);
+  assert.equal(computeEpisodeFrame(tl, step.countdownStart + 1).code.typed, '');
+});
+
+test('a step without countdown is unchanged', () => {
+  const [a1] = timeline().steps;
+  assert.equal(a1.countdownStart, null);
+  assert.equal(computeEpisodeFrame(timeline(), a1.typeStart + 0.1).countdown, null);
+});

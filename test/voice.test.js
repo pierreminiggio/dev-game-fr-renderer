@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { voiceJobs, piperArgs, voiceReport, descriptionText } from '../src/voice.js';
+import { voiceJobs, piperArgs, voiceReport, descriptionText, resolveVoice } from '../src/voice.js';
 import { retimeEpisode } from '../src/retime.js';
 
 const episode = () => ({
@@ -43,4 +43,17 @@ test('descriptionText gives the chapter list then the voice credit', () => {
 
 test('descriptionText asks to check the licence of any other voice', () => {
   assert.match(descriptionText(episode(), { voice: 'fr_FR-upmc-medium' }), /licence.*fr_FR-upmc-medium/i);
+});
+
+test('resolveVoice picks a default voice for each provider', () => {
+  assert.deepEqual(resolveVoice({ provider: 'azure' }), { provider: 'azure', voice: 'fr-FR-RemyMultilingualNeural' });
+  assert.deepEqual(resolveVoice({ provider: 'piper' }), { provider: 'piper', voice: 'fr_FR-siwis-medium' });
+  assert.deepEqual(resolveVoice({ provider: 'azure', voice: 'fr-FR-VivienneMultilingualNeural' }).voice, 'fr-FR-VivienneMultilingualNeural');
+  assert.throws(() => resolveVoice({ provider: 'robot' }), /provider/i);
+});
+
+test('an Azure voice needs no dataset credit, only a mention of the synthetic voice', () => {
+  const text = descriptionText(episode(), { provider: 'azure', voice: 'fr-FR-RemyMultilingualNeural' });
+  assert.match(text, /Azure/);
+  assert.doesNotMatch(text, /SIWIS/);
 });

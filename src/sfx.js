@@ -1,5 +1,5 @@
 // Sound effects synthesised from scratch (no sound files): keys, run, output ticks, error, success, whoosh, thump.
-export const SOUND_TYPES = ['key', 'space', 'enter', 'tick', 'error', 'ding', 'whoosh', 'thump', 'chapter'];
+export const SOUND_TYPES = ['key', 'space', 'enter', 'tick', 'error', 'ding', 'whoosh', 'thump', 'chapter', 'beep', 'go'];
 const TAU = Math.PI * 2;
 
 /** Small deterministic random generator (mulberry32), so the same video always has the same sound. */
@@ -71,6 +71,8 @@ const SYNTH = {
       return Math.sin(phase) * Math.exp(-t * 10) * 0.9 + noise(rand) * Math.exp(-t * 200) * 0.2;
     });
   },
+  beep: (sr) => make(0.16, sr, (t) => Math.sin(TAU * 660 * t) * Math.min(1, t * 400) * Math.exp(-t * 16) * 0.45),
+  go: (sr) => make(0.4, sr, (t) => (Math.sin(TAU * 1046.5 * t) * 0.4 + Math.sin(TAU * 1568 * t) * 0.2) * Math.min(1, t * 400) * Math.exp(-t * 6)),
   chapter: (sr) => make(0.35, sr, (t) => {
     const note = (freq, from) => (t < from ? 0 : Math.sin(TAU * freq * (t - from)) * Math.exp(-(t - from) * 14));
     return (note(660, 0) + note(990, 0.09)) * 0.3;
