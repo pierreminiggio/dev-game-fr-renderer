@@ -1,0 +1,37 @@
+// Pure helpers used by scripts/render.mjs (frame planning, sizes, ffmpeg arguments, CLI parsing).
+export const frameCount = (duration, fps) => Math.round(duration * fps);
+
+export const frameTimes = (duration, fps) =>
+  Array.from({ length: frameCount(duration, fps) }, (_, i) => i / fps);
+
+const BASE = { 916: [1080, 1920], 169: [1920, 1080] };
+const even = (n) => Math.round(n / 2) * 2;
+
+export function dimensionsFor(format, scale = 1) {
+  const base = BASE[format];
+  if (!base) throw new Error(`Unknown format "${format}" (use 916 or 169)`);
+  return { width: even(base[0] * scale), height: even(base[1] * scale) };
+}
+
+export const ffmpegArgs = ({ fps, framesDir, output }) => [
+  '-y', '-framerate', String(fps), '-i', `${framesDir}/frame_%05d.png`,
+  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', output,
+];
+
+export function parseArgs(argv) {
+  const o = { format: '916', fps: 30, scale: 1, times: null, out: 'out' };
+  for (let i = 0; i < argv.length; i += 2) {
+    const key = argv[i];
+    const value = argv[i + 1];
+    if (key === '--format') o.format = value;
+    else if (key === '--fps') o.fps = Number(value);
+    else if (key === '--scale') o.scale = Number(value);
+    else if (key === '--times') o.times = value.split(',').map(Number);
+    else if (key === '--out') o.out = value;
+    else throw new Error(`Unknown option ${key}`);
+  }
+  if (!Number.isFinite(o.fps) || o.fps <= 0) throw new Error('Invalid fps');
+  if (!Number.isFinite(o.scale) || o.scale <= 0) throw new Error('Invalid scale');
+  if (o.times && o.times.some((t) => !Number.isFinite(t))) throw new Error('Invalid times');
+  return o;
+}

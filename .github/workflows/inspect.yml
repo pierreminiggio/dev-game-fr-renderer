@@ -1,0 +1,37 @@
+# Renders a few instants as PNG images (no video): quick visual check of a specific moment of the video.
+name: Inspect frames
+on:
+  workflow_dispatch:
+    inputs:
+      times:
+        description: Comma-separated instants in seconds
+        default: '0,2.4,3,3.5,4.5,7.5'
+      format:
+        description: Video format
+        type: choice
+        options: ['916', '169']
+        default: '916'
+      scale:
+        description: Size factor (1 = 1080p)
+        default: '0.5'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Render the requested instants
+        env:
+          TIMES: ${{ inputs.times }}
+          FORMAT: ${{ inputs.format }}
+          SCALE: ${{ inputs.scale }}
+        run: node scripts/render.mjs --times "$TIMES" --format "$FORMAT" --scale "$SCALE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inspect-frames
+          path: out/inspect/*.png

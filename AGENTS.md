@@ -1,0 +1,67 @@
+# AGENTS.md — Dev Game FR Renderer
+
+Instructions for any AI agent (or developer) working on this repository. Follow them for every change.
+
+## Project
+
+`dev-game-fr-renderer` renders the intro video of the **Dev Game FR** YouTube channel: a 3D scene
+(a room and a full-body character) is drawn frame by frame in headless Chromium, then encoded to an
+mp4 with ffmpeg. The code runs on **GitHub Actions**.
+
+- `src/timeline.js` — the video as a pure function of time (`computeFrame(t)`); no THREE, no DOM.
+- `src/framing.js`, `src/render-plan.js`, `src/static-path.js`, `src/screen.js` — small pure helpers.
+- `src/scene.js` — builds the room and character; THREE and the canvas factory are injected.
+- `src/main.js` + `public/index.html` — browser entry point exposing `window.renderAt(t)`.
+- `scripts/render.mjs` — serves the repo, drives Chromium, encodes with ffmpeg.
+- `.github/workflows/` — `test.yml` (unit tests), `inspect.yml` (PNG of chosen instants), `render.yml` (full video).
+
+Commands: `npm ci`, `npm test`. Node 22.
+
+## Delivery requirements
+
+For **every** change, deliver:
+
+1. **A zip** containing every file you **created or edited**, and nothing else, each at its exact
+   repository path so the changes can be dragged and dropped onto the repo root.
+   - Do this even if only one file changed.
+   - The zip root is the repository root: no wrapping folder, no unchanged files, no `node_modules/`, no `out/`.
+   - Include `package.json` and `package-lock.json` whenever dependencies change.
+   - Name it `dev-game-fr-renderer-<short-description>.zip`.
+2. **In the chat, a list of `rm` commands** for every file that must be deleted to apply the change
+   (paths relative to the repository root). If nothing has to be deleted, say so explicitly.
+   Deleted files are never put in the zip.
+3. A short summary of what changed and how it was verified (which tests ran, which workflows were
+   not run and should be run).
+
+## Development requirements
+
+- **Use TDD for every new feature and every fix.**
+  1. Write a failing test first and run it. It must fail for the right reason (missing behaviour, not a typo).
+  2. Write the minimum code that makes it pass.
+  3. Refactor with the tests green.
+  - A bug fix starts with a regression test that reproduces the bug.
+  - Never delete, skip or weaken a test to make it pass. Change a test only when the requirement changed.
+- Run `npm test` before delivering. All tests must pass.
+- Keep logic **pure and injectable** so it can be unit-tested in Node (`node:test`, no framework): put
+  decisions in `src/timeline.js` or small helpers; keep `src/main.js` and `scripts/render.mjs` thin.
+  Anything that needs WebGL or Chromium cannot be unit-tested, so extract every testable rule from it.
+- The video must stay **deterministic**: the frame for a time `t` depends only on `t`
+  (no `Math.random()`, no wall-clock time, no real-time animation loop).
+- Visual changes: add or extend a check that does not need a full render. Prefer the `inspect` workflow
+  (PNG of specific instants) over `render`; use the full render only to validate the final video.
+  When you add a notable instant to check, add it to the default `times` of `inspect.yml` and the `inspect` script.
+
+## Conventions
+
+- ES modules, no build step, no transpiler. Pin dependency versions exactly (`--save-exact`); `three` stays on `0.128.0`.
+- Units are metres and radians. The character faces +Z by default.
+- On-screen text is French with typographic apostrophes (’).
+- GitHub Actions: pass workflow inputs through `env:` variables, never directly inside `run:` scripts.
+- Keep functions small and name things after the video (selfie, jump, seat, screen), not after the implementation.
+
+## Definition of done
+
+- [ ] A failing test existed before each feature or fix, and `npm test` now passes.
+- [ ] The zip contains exactly the created and edited files, at their repository paths.
+- [ ] The chat message lists the `rm` commands (or says none are needed).
+- [ ] Anything that could only be verified by a workflow (inspect / render) is called out.

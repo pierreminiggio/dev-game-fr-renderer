@@ -1,0 +1,38 @@
+# Renders the full video and uploads it as a downloadable artifact.
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: Video format
+        type: choice
+        options: ['916', '169']
+        default: '916'
+      fps:
+        description: Frames per second
+        default: '30'
+      scale:
+        description: Size factor (1 = 1080p)
+        default: '1'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: ffmpeg -version | head -1
+      - name: Render
+        env:
+          FORMAT: ${{ inputs.format }}
+          FPS: ${{ inputs.fps }}
+          SCALE: ${{ inputs.scale }}
+        run: node scripts/render.mjs --format "$FORMAT" --fps "$FPS" --scale "$SCALE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-game-fr-video
+          path: out/video.mp4

@@ -1,0 +1,19 @@
+{
+  "name": "dev-game-fr-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders the Dev Game FR tutorial intro video (3D scene, headless Chromium, ffmpeg).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "render": "node scripts/render.mjs",
+    "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "three": "0.128.0"
+  }
+}

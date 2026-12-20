@@ -1,0 +1,15 @@
+# Dev Game FR Renderer
+
+Renders the Dev Game FR intro video: a character does a selfie hook, jumps to his desk, and the camera
+zooms into the code editor on his monitor (about 7.5 seconds, vertical 9:16 or horizontal 16:9).
+
+```bash
+npm ci
+npm test                      # unit tests (Node's built-in runner)
+npx playwright install chromium
+npm run inspect               # PNGs of key instants in out/inspect (needs Chromium)
+npm run render                # full video in out/video.mp4 (needs Chromium and ffmpeg)
+```
+
+On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,
+get PNGs), *Render video* (choose format, fps, size, get the mp4). See `AGENTS.md` for the working rules.
