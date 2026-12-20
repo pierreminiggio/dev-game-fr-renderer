@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { frameCount, frameTimes, dimensionsFor, ffmpegArgs, parseArgs } from '../src/render-plan.js';
+import { frameCount, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure, parseArgs } from '../src/render-plan.js';
 
 test('frameCount is duration times fps', () => {
   assert.equal(frameCount(7.5, 30), 225);
@@ -46,4 +46,21 @@ test('parseArgs reads options and the inspect times', () => {
 test('parseArgs rejects an invalid fps and unknown options', () => {
   assert.throws(() => parseArgs(['--fps', '0']), /fps/i);
   assert.throws(() => parseArgs(['--nope', '1']), /unknown/i);
+});
+
+test('ffmpegFailure explains that ffmpeg is not installed instead of just failing', () => {
+  const error = Object.assign(new Error('spawnSync ffmpeg ENOENT'), { code: 'ENOENT' });
+  assert.match(ffmpegFailure({ status: null, error }), /not installed|not found/i);
+});
+
+test('ffmpegFailure reports the exit code of a failed encode', () => {
+  assert.match(ffmpegFailure({ status: 2 }), /exit(ed)? (with )?code 2/i);
+});
+
+test('ffmpegFailure reports a killed process', () => {
+  assert.match(ffmpegFailure({ status: null, signal: 'SIGKILL' }), /SIGKILL/);
+});
+
+test('ffmpegFailure returns null when the encode succeeded', () => {
+  assert.equal(ffmpegFailure({ status: 0 }), null);
 });

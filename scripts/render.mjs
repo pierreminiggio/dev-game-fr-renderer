@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { DURATION } from '../src/timeline.js';
-import { parseArgs, frameTimes, dimensionsFor, ffmpegArgs } from '../src/render-plan.js';
+import { parseArgs, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure } from '../src/render-plan.js';
 import { resolveStaticPath, contentType } from '../src/static-path.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,7 +60,8 @@ try {
     }
     const output = path.join(opts.out, 'video.mp4');
     const ffmpeg = spawnSync('ffmpeg', ffmpegArgs({ fps: opts.fps, framesDir, output }), { stdio: 'inherit' });
-    if (ffmpeg.status !== 0) throw new Error('ffmpeg failed');
+    const problem = ffmpegFailure(ffmpeg);
+    if (problem) throw new Error(problem);
     console.log(`Wrote ${output} (${width}x${height}, ${times.length} frames)`);
   }
 } finally {

@@ -35,3 +35,12 @@ export function parseArgs(argv) {
   if (o.times && o.times.some((t) => !Number.isFinite(t))) throw new Error('Invalid times');
   return o;
 }
+
+/** Turns the result of spawnSync('ffmpeg', ...) into an error message, or null when the encode succeeded. */
+export function ffmpegFailure(result) {
+  if (result.error?.code === 'ENOENT') return 'ffmpeg is not installed or not found in PATH';
+  if (result.error) return `Could not run ffmpeg: ${result.error.message}`;
+  if (result.signal) return `ffmpeg was stopped by signal ${result.signal}`;
+  if (result.status !== 0) return `ffmpeg exited with code ${result.status}`;
+  return null;
+}
