@@ -9,6 +9,8 @@ npm test                      # unit tests (Node's built-in runner)
 npx playwright install chromium
 npm run inspect               # PNGs of key instants in out/inspect (needs Chromium)
 npm run render                # full video in out/video.mp4 (needs Chromium and ffmpeg)
+npm run render -- --episode boucle-for --fps 10 --scale 0.5   # quick low-quality test of the full episode
+npm run inspect:episode       # PNGs of key instants of the episode
 npm run verify                # runs every episode code snippet with Python and checks its output
 npm run chapters -- boucle-for   # YouTube chapter list for the description
 ```

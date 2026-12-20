@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { frameCount, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure, parseArgs } from '../src/render-plan.js';
+import { frameCount, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure, parseArgs, resolveFormat } from '../src/render-plan.js';
 
 test('frameCount is duration times fps', () => {
   assert.equal(frameCount(7.5, 30), 225);
@@ -35,12 +35,12 @@ test('ffmpegArgs encodes the numbered PNG frames to an H.264 mp4', () => {
 });
 
 test('parseArgs has sensible defaults', () => {
-  assert.deepEqual(parseArgs([]), { format: '916', fps: 30, scale: 1, times: null, out: 'out' });
+  assert.deepEqual(parseArgs([]), { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null });
 });
 
 test('parseArgs reads options and the inspect times', () => {
   const o = parseArgs(['--format', '169', '--fps', '24', '--scale', '0.5', '--times', '0,3.5', '--out', 'tmp']);
-  assert.deepEqual(o, { format: '169', fps: 24, scale: 0.5, times: [0, 3.5], out: 'tmp' });
+  assert.deepEqual(o, { format: '169', fps: 24, scale: 0.5, times: [0, 3.5], out: 'tmp', episode: null });
 });
 
 test('parseArgs rejects an invalid fps and unknown options', () => {
@@ -63,4 +63,16 @@ test('ffmpegFailure reports a killed process', () => {
 
 test('ffmpegFailure returns null when the encode succeeded', () => {
   assert.equal(ffmpegFailure({ status: 0 }), null);
+});
+
+test('parseArgs reads the episode id and refuses ids that are not safe file names', () => {
+  assert.equal(parseArgs(['--episode', 'boucle-for']).episode, 'boucle-for');
+  assert.throws(() => parseArgs(['--episode', '../secret']), /episode/i);
+  assert.throws(() => parseArgs(['--episode', 'A B']), /episode/i);
+});
+
+test('resolveFormat: an explicit format wins, then the episode format, then vertical', () => {
+  assert.equal(resolveFormat({ format: '916' }, { format: '169' }), '916');
+  assert.equal(resolveFormat({ format: null }, { format: '169' }), '169');
+  assert.equal(resolveFormat({ format: null }, null), '916');
 });

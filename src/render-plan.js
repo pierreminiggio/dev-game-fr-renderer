@@ -19,7 +19,7 @@ export const ffmpegArgs = ({ fps, framesDir, output }) => [
 ];
 
 export function parseArgs(argv) {
-  const o = { format: '916', fps: 30, scale: 1, times: null, out: 'out' };
+  const o = { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null };
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i];
     const value = argv[i + 1];
@@ -28,11 +28,13 @@ export function parseArgs(argv) {
     else if (key === '--scale') o.scale = Number(value);
     else if (key === '--times') o.times = value.split(',').map(Number);
     else if (key === '--out') o.out = value;
+    else if (key === '--episode') o.episode = value;
     else throw new Error(`Unknown option ${key}`);
   }
   if (!Number.isFinite(o.fps) || o.fps <= 0) throw new Error('Invalid fps');
   if (!Number.isFinite(o.scale) || o.scale <= 0) throw new Error('Invalid scale');
   if (o.times && o.times.some((t) => !Number.isFinite(t))) throw new Error('Invalid times');
+  if (o.episode !== null && !/^[a-z0-9-]+$/.test(o.episode)) throw new Error('Invalid episode id (lowercase letters, digits and dashes)');
   return o;
 }
 
@@ -44,3 +46,6 @@ export function ffmpegFailure(result) {
   if (result.status !== 0) return `ffmpeg exited with code ${result.status}`;
   return null;
 }
+
+/** An explicit --format wins, then the episode's own format, then vertical. */
+export const resolveFormat = (opts, episode) => opts.format ?? episode?.format ?? '916';

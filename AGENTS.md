@@ -11,9 +11,11 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 - `src/timeline.js` — the video as a pure function of time (`computeFrame(t)`); no THREE, no DOM.
 - `src/framing.js`, `src/render-plan.js`, `src/static-path.js`, `src/screen.js` — small pure helpers.
 - `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise).
+- `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
+- `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
 - `src/scene.js` — builds the room and character; THREE and the canvas factory are injected.
-- `src/main.js` + `public/index.html` — browser entry point exposing `window.renderAt(t)`.
-- `scripts/render.mjs` — serves the repo, drives Chromium, encodes with ffmpeg.
+- `src/main.js` + `public/index.html` — browser entry point exposing `window.renderAt(t)` (`?episode=<id>` for a full episode).
+- `scripts/render.mjs` — serves the repo, drives Chromium, encodes with ffmpeg (`--episode <id>`, `--times` for PNGs only).
 - `scripts/verify-snippets.mjs`, `scripts/chapters.mjs` — run every episode snippet with Python; print the YouTube chapters.
 - `.github/workflows/` — `test.yml` (unit tests), `verify-episodes.yml` (episode code runs and prints what it promises),
   `inspect.yml` (PNG of chosen instants), `render.yml` (full video).
@@ -58,6 +60,8 @@ For **every** change, deliver:
 
 - ES modules, no build step, no transpiler. Pin dependency versions exactly (`--save-exact`); `three` stays on `0.128.0`.
 - Units are metres and radians. The character faces +Z by default.
+- The code scene is laid out in `vmin` units so one stylesheet serves 9:16 and 16:9. Every chapter must leave enough time
+  for its code steps (`scheduleErrors` checks it, in tests and in `npm run verify`).
 - On-screen text is French with typographic apostrophes (’).
 - Tutorial code is never written only in a script or a scene: every code step lives in `episodes/<id>.json` with its
   expected `stdout` (or expected `error`), and `npm run verify` must pass. Episodes must also satisfy the YouTube chapter

@@ -11,10 +11,42 @@
          font: 700 calc(min(100vw, 100vh) * 0.06) / 1.2 system-ui, sans-serif; text-shadow: 0 0.1em 0.3em #000; }
   #barw { position: absolute; left: 5%; right: 5%; bottom: 5%; height: 0.6vmin; border-radius: 1vmin; background: rgba(255,255,255,.25); }
   #bar { width: 0; height: 100%; border-radius: 1vmin; background: #7ddc7a; }
+
+  /* Code scene (episodes): sizes in vmin so it works in 9:16 and 16:9 */
+  #code-scene { position: absolute; inset: 0; display: none; flex-direction: column; gap: 2.4vmin; box-sizing: border-box;
+                padding: 5vmin; background: #14171f; color: #d7dce8; font-family: system-ui, sans-serif; }
+  #code-scene header { display: flex; justify-content: space-between; align-items: baseline; }
+  #chapter-title { font-size: 4.6vmin; font-weight: 700; color: #fff; }
+  #chapter-count { font-size: 2.6vmin; color: #aab3c5; }
+  .panel { background: #0b0e14; border: 1px solid #2b3243; border-radius: 2vmin; overflow: hidden; }
+  .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace; white-space: pre; margin: 0; }
+  #editor { flex: none; }
+  #tab { padding: 1.4vmin 2.4vmin; font-size: 2.4vmin; color: #aab3c5; border-bottom: 1px solid #2b3243; }
+  #code { padding: 2.4vmin; font-size: 3.4vmin; line-height: 1.5; min-height: 10.2vmin; }
+  #output { flex: 1; padding: 1.6vmin 2.4vmin; }
+  #output .label { font-size: 2vmin; letter-spacing: 0.3vmin; color: #aab3c5; margin-bottom: 1vmin; }
+  #out { font-size: 3vmin; line-height: 1.25; color: #7ddc7a; }
+  #out .error { color: #ff5d73; }
+  #narration { margin: 0; font-size: 2.8vmin; line-height: 1.35; color: #aab3c5; min-height: 7.6vmin; }
+  #chapters { display: flex; gap: 0.8vmin; }
+  #chapters div { height: 0.9vmin; border-radius: 0.5vmin; background: #2b3243; }
+  #chapters .done { background: #7ddc7a; }
+  #chapters .current { background: #ffd166; }
+  .t-keyword { color: #ff8fb1; } .t-builtin { color: #7cc4ff; } .t-string { color: #ffd166; }
+  .t-number { color: #ff9f6b; } .t-comment { color: #6b7488; } .cursor { color: #ffd166; }
 </style>
 </head>
 <body>
-<div id="stage"><div id="cap"></div><div id="barw"><div id="bar"></div></div></div>
+<div id="stage">
+  <div id="cap"></div><div id="barw"><div id="bar"></div></div>
+  <div id="code-scene">
+    <header><div id="chapter-title"></div><div id="chapter-count"></div></header>
+    <div id="editor" class="panel"><div id="tab"></div><pre id="code" class="mono"></pre></div>
+    <div id="output" class="panel"><div class="label">SORTIE</div><pre id="out" class="mono"></pre></div>
+    <p id="narration"></p>
+    <div id="chapters"></div>
+  </div>
+</div>
 <script src="/node_modules/three/build/three.min.js"></script>
 <script type="module" src="/src/main.js"></script>
 </body>

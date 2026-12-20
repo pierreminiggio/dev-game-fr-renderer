@@ -3,14 +3,17 @@ name: Inspect frames
 on:
   workflow_dispatch:
     inputs:
+      episode:
+        description: Episode id (file in episodes/). Leave empty for the 3D intro only
+        default: 'boucle-for'
       times:
         description: Comma-separated instants in seconds
-        default: '0,2.4,3,3.5,4.5,7.5'
+        default: '3,7.4,12.1,29.1,54.6,105.5,147.1,183.6,190.5,226.4,268.7,293'
       format:
-        description: Video format
+        description: Video format (auto = the episode's own format)
         type: choice
-        options: ['916', '169']
-        default: '916'
+        options: ['auto', '916', '169']
+        default: 'auto'
       scale:
         description: Size factor (1 = 1080p)
         default: '0.5'
@@ -27,10 +30,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Render the requested instants
         env:
+          EPISODE: ${{ inputs.episode }}
           TIMES: ${{ inputs.times }}
           FORMAT: ${{ inputs.format }}
           SCALE: ${{ inputs.scale }}
-        run: node scripts/render.mjs --times "$TIMES" --format "$FORMAT" --scale "$SCALE"
+        run: |
+          args=(--times "$TIMES" --scale "$SCALE")
+          if [ "$FORMAT" != "auto" ]; then args+=(--format "$FORMAT"); fi
+          if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
+          node scripts/render.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: inspect-frames

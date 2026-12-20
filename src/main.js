@@ -1,11 +1,13 @@
-// Browser entry point: draws the frame for a given time. scripts/render.mjs calls window.renderAt(t).
+// Browser entry point. scripts/render.mjs calls window.renderAt(t).
+// Without ?episode=<id> it draws the 3D intro only; with it, the whole episode (intro, then the code scene).
 import { computeFrame, FOV } from './timeline.js';
 import { buildScene } from './scene.js';
+import { buildTimeline, computeEpisodeFrame } from './episode-timeline.js';
+import { tokenizePython } from './python-highlight.js';
 
 const THREE = window.THREE;
-const stage = document.getElementById('stage');
-const caption = document.getElementById('cap');
-const bar = document.getElementById('bar');
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -22,12 +24,47 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
-window.renderAt = (t) => {
+const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+
+function drawIntro(t) {
   const state = computeFrame(t);
   world.applyState(state);
   renderer.render(world.scene, world.camera);
-  caption.textContent = state.caption;
-  bar.style.width = `${state.progress * 100}%`;
+  $('cap').textContent = state.caption;
+  $('bar').style.width = `${state.progress * 100}%`;
+}
+
+const episodeId = new URLSearchParams(window.location.search).get('episode');
+let timeline = null;
+if (episodeId) {
+  const response = await fetch(`/episodes/${episodeId}.json`);
+  if (!response.ok) throw new Error(`Episode "${episodeId}" not found`);
+  timeline = buildTimeline(await response.json());
+  $('chapters').replaceChildren(...timeline.chapters.map((c) => Object.assign(el('div', ''), { style: `flex:${c.end - c.start}` })));
+}
+
+function drawCodeScene(frame) {
+  const scene = $('code-scene');
+  scene.style.display = frame.overlayOpacity > 0 ? 'flex' : 'none';
+  scene.style.opacity = frame.overlayOpacity;
+  $('chapter-title').textContent = frame.chapter.title;
+  $('chapter-count').textContent = `${frame.chapter.index + 1} / ${frame.chapter.count}`;
+  $('tab').textContent = frame.code.filename;
+  const tokens = tokenizePython(frame.code.typed).map((tok) => el('span', `t-${tok.type}`, tok.text));
+  if (frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
+  $('code').replaceChildren(...tokens);
+  $('out').replaceChildren(...frame.code.output.map((line) => el('span', frame.code.isError ? 'error' : '', `${line}\n`)));
+  $('narration').textContent = frame.narration;
+  [...$('chapters').children].forEach((segment, i) => {
+    segment.className = i === frame.chapter.index ? 'current' : frame.progress >= frame.chapters[i].to ? 'done' : '';
+  });
+}
+
+window.renderAt = (t) => {
+  if (!timeline) return drawIntro(t);
+  const frame = computeEpisodeFrame(timeline, t);
+  drawIntro(frame.introTime);
+  drawCodeScene(frame);
 };
 
 window.renderAt(0);

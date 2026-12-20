@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { validateEpisode, collectSnippets, compareOutput } from '../src/episode.js';
+import { buildTimeline, scheduleErrors } from '../src/episode-timeline.js';
 
 const dir = path.resolve(process.argv[2] ?? 'episodes');
 const python = process.env.PYTHON ?? 'python3';
@@ -15,7 +16,8 @@ console.log(version.error ? `Python not found (${python})` : `Using ${(version.s
 let problems = 0;
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const episode = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
-  const invalid = validateEpisode(episode);
+  const invalid = [...validateEpisode(episode)];
+  if (!invalid.length) invalid.push(...scheduleErrors(buildTimeline(episode)));
   if (invalid.length) {
     problems += invalid.length;
     invalid.forEach((e) => console.error(`✘ ${episode.id ?? file}: ${e}`));
