@@ -26,8 +26,8 @@ window.addEventListener('resize', resize);
 
 const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
 
-function drawIntro(t) {
-  const state = computeFrame(t);
+function drawIntro(t, options) {
+  const state = computeFrame(t, options);
   world.applyState(state);
   renderer.render(world.scene, world.camera);
   $('cap').textContent = state.caption;
@@ -63,7 +63,7 @@ function drawCodeScene(frame) {
 window.renderAt = (t) => {
   if (!timeline) return drawIntro(t);
   const frame = computeEpisodeFrame(timeline, t);
-  drawIntro(frame.introTime);
+  drawIntro(frame.introTime, frame.introOptions);
   drawCodeScene(frame);
 };
 

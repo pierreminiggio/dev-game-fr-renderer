@@ -117,3 +117,12 @@ test('chapterMarkers builds the YouTube description block', () => {
   ep.chapters[2].start = 65;
   assert.equal(chapterMarkers(ep), '0:00 Accroche\n0:20 Boucle\n1:05 Fin');
 });
+
+test('floating-point noise does not break the 10-second chapter rule', () => {
+  const ep = valid();
+  ep.durationSeconds = 130.1;
+  ep.chapters[0].start = 0;
+  ep.chapters[1].start = 60.1;
+  ep.chapters[2].start = 70.1; // 70.1 - 60.1 is 9.999999999999993 in floating point
+  assert.deepEqual(validateEpisode(ep), []);
+});

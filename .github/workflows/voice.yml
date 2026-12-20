@@ -1,0 +1,48 @@
+# Listen to the sound effects, and synthesise the narration with Piper to measure it. No render needed.
+name: Voice and sound check
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode id (file in episodes/)
+        default: 'boucle-for'
+      voice:
+        description: Piper voice (fr_FR-siwis-medium is on Piper's commercial-use list, CC BY 4.0)
+        default: 'fr_FR-siwis-medium'
+jobs:
+  sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sfx-sampler.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sfx-sampler
+          path: out/sfx-sampler.wav
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-voice.txt
+      - name: 'Download the voice (always fresh, voices are retrained under the same name)'
+        env:
+          VOICE: ${{ inputs.voice }}
+        run: python3 -m piper.download_voices "$VOICE" --data-dir voices
+      - name: Synthesise and measure the narration
+        env:
+          EPISODE: ${{ inputs.episode }}
+          VOICE: ${{ inputs.voice }}
+        run: node scripts/voice.mjs --episode "$EPISODE" --voice "$VOICE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ inputs.episode }}
+          path: out/voice/${{ inputs.episode }}

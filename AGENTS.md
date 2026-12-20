@@ -13,12 +13,17 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 - `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise).
 - `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
 - `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
+- `src/voice.js`, `src/retime.js`, `src/wav.js` — narration jobs for Piper, re-timing the episode on the real audio length, WAV I/O.
+- `src/sfx.js`, `src/audio-events.js`, `src/mix.js` — synthesised sound effects, which sound plays when (derived from the
+  timeline), and the ffmpeg mix (voice + effects, normalised to about -16 LUFS).
 - `src/scene.js` — builds the room and character; THREE and the canvas factory are injected.
 - `src/main.js` + `public/index.html` — browser entry point exposing `window.renderAt(t)` (`?episode=<id>` for a full episode).
 - `scripts/render.mjs` — serves the repo, drives Chromium, encodes with ffmpeg (`--episode <id>`, `--times` for PNGs only).
 - `scripts/verify-snippets.mjs`, `scripts/chapters.mjs` — run every episode snippet with Python; print the YouTube chapters.
+- `scripts/voice.mjs`, `scripts/sfx-sampler.mjs`, `scripts/lib/assemble-audio.mjs` — synthesise and measure the narration; write a sampler of the sound effects; build the audio track.
 - `.github/workflows/` — `test.yml` (unit tests), `verify-episodes.yml` (episode code runs and prints what it promises),
-  `inspect.yml` (PNG of chosen instants), `render.yml` (full video).
+  `voice.yml` (listen to the sound effects, synthesise and measure the narration), `inspect.yml` (PNG of chosen instants),
+  `render.yml` (full video with sound).
 
 Commands: `npm ci`, `npm test`, `npm run verify` (needs Python 3), `npm run chapters -- <episode-id>`. Node 22.
 
@@ -50,6 +55,11 @@ For **every** change, deliver:
 - Keep logic **pure and injectable** so it can be unit-tested in Node (`node:test`, no framework): put
   decisions in `src/timeline.js` or small helpers; keep `src/main.js` and `scripts/render.mjs` thin.
   Anything that needs WebGL or Chromium cannot be unit-tested, so extract every testable rule from it.
+- Sound is derived from the same timeline as the picture (`audioEvents`): never hard-code a sound time elsewhere.
+  Sound effects are synthesised in code (no sound files), with a seeded random generator so renders are reproducible.
+- Narration: the voice is Piper `fr_FR-siwis-medium` (on Piper's commercial-use list, CC BY 4.0). Any other voice must be
+  checked for commercial use first, and the credit line in `descriptionText` must stay in the YouTube description.
+  Pin `piper-tts` in `requirements-voice.txt`; never cache voice files (voices are retrained under the same names).
 - The video must stay **deterministic**: the frame for a time `t` depends only on `t`
   (no `Math.random()`, no wall-clock time, no real-time animation loop).
 - Visual changes: add or extend a check that does not need a full render. Prefer the `inspect` workflow

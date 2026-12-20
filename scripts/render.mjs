@@ -1,5 +1,6 @@
 // Renders the video: serves the repo locally, drives headless Chromium frame by frame, encodes with ffmpeg.
 //   node scripts/render.mjs [--episode <id>] [--format 916|169] [--fps 30] [--scale 1] [--out out]
+//   node scripts/render.mjs --episode <id> --voice-dir out/voice/<id>   (timing follows the narration, audio is mixed)
 //   node scripts/render.mjs --times 0,3.5,7.5     (inspect mode: only those instants, as PNGs, no video)
 import http from 'node:http';
 import path from 'node:path';
@@ -10,12 +11,19 @@ import { chromium } from 'playwright';
 import { DURATION } from '../src/timeline.js';
 import { parseArgs, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure, resolveFormat } from '../src/render-plan.js';
 import { resolveStaticPath, contentType } from '../src/static-path.js';
+import { retimeEpisode } from '../src/retime.js';
+import { assembleAudio } from './lib/assemble-audio.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const opts = parseArgs(process.argv.slice(2));
-const episode = opts.episode
+let episode = opts.episode
   ? JSON.parse(await readFile(path.join(root, 'episodes', `${opts.episode}.json`), 'utf8'))
   : null;
+if (episode && opts.voiceDir) {
+  // The timing follows the real narration: chapters last as long as their speech needs.
+  const durations = JSON.parse(await readFile(path.join(opts.voiceDir, 'durations.json'), 'utf8'));
+  episode = retimeEpisode(episode, durations);
+}
 const { width, height } = dimensionsFor(resolveFormat(opts, episode), opts.scale);
 const duration = episode ? episode.durationSeconds : DURATION;
 
@@ -37,6 +45,9 @@ const browser = await chromium.launch({
 let failed = false;
 try {
   const page = await browser.newPage({ viewport: { width, height } });
+  if (episode && opts.voiceDir) {
+    await page.route(`**/episodes/${opts.episode}.json`, (route) => route.fulfill({ json: episode }));
+  }
   page.on('console', (m) => console.log('[page]', m.text()));
   page.on('pageerror', (e) => { failed = true; console.error('[page error]', e); });
   await page.goto(url);
@@ -62,10 +73,16 @@ try {
       await shoot(t, path.join(framesDir, `frame_${String(i).padStart(5, '0')}.png`));
       if (i % (opts.fps * 5) === 0) console.log(`Frame ${i + 1}/${times.length}`);
     }
+    const withAudio = episode && opts.audio;
     const output = path.join(opts.out, 'video.mp4');
-    const ffmpeg = spawnSync('ffmpeg', ffmpegArgs({ fps: opts.fps, framesDir, output }), { stdio: 'inherit' });
+    const silent = withAudio ? path.join(opts.out, 'video-silent.mp4') : output;
+    const ffmpeg = spawnSync('ffmpeg', ffmpegArgs({ fps: opts.fps, framesDir, output: silent }), { stdio: 'inherit' });
     const problem = ffmpegFailure(ffmpeg);
     if (problem) throw new Error(problem);
+    if (withAudio) {
+      const { voices } = await assembleAudio({ episode, voiceDir: opts.voiceDir, silentVideo: silent, outDir: opts.out, output });
+      console.log(`Mixed sound effects and ${voices} narration track(s)`);
+    }
     console.log(`Wrote ${output} (${width}x${height}, ${times.length} frames)`);
   }
 } finally {

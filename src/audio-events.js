@@ -1,0 +1,25 @@
+// Which sound plays when: derived from the episode timeline, so sound and picture can never drift apart.
+import { TYPING_CPS, LINE_DELAY } from './episode-timeline.js';
+
+export function audioEvents(timeline) {
+  const delay = timeline.intro.delay;
+  const events = [
+    { time: 2.3 + delay, type: 'whoosh', gain: 0.8 }, // take-off
+    { time: 3.5 + delay, type: 'thump' }, // landing on the stool
+    { time: 4.2 + delay, type: 'whoosh', gain: 0.5 }, // the camera moves into the screen
+  ];
+  for (const step of timeline.steps) {
+    [...step.code].forEach((char, i) => {
+      const type = char === '\n' ? 'enter' : char === ' ' ? 'space' : 'key';
+      events.push({ time: step.typeStart + i / TYPING_CPS, type });
+    });
+    events.push({ time: step.runAt, type: 'enter' });
+    if (step.isError) events.push({ time: step.runAt, type: 'error' });
+    else {
+      step.lines.forEach((_, i) => events.push({ time: step.runAt + i * LINE_DELAY, type: 'tick' }));
+      events.push({ time: step.outputEnd, type: 'ding', gain: 0.6 });
+    }
+  }
+  for (const chapter of timeline.chapters.slice(1)) events.push({ time: chapter.start, type: 'chapter', gain: 0.7 });
+  return events.sort((a, b) => a.time - b.time);
+}

@@ -1,4 +1,4 @@
-# Renders the full video (an episode, or the 3D intro alone) and uploads it as a downloadable artifact.
+# Renders the full video (an episode, or the 3D intro alone) with sound, and uploads it as a downloadable artifact.
 # Tip: for a first test of a long episode, use fps 10 and scale 0.5.
 name: Render video
 on:
@@ -7,6 +7,9 @@ on:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
         default: 'boucle-for'
+      voice:
+        description: Piper voice for the narration. Leave empty for sound effects only
+        default: 'fr_FR-siwis-medium'
       format:
         description: Video format (auto = the episode's own format)
         type: choice
@@ -28,6 +31,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.voice != '' && inputs.episode != '' }}
+        with:
+          python-version: '3.12'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Install ffmpeg
@@ -35,9 +42,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -version
+      - name: Narration (Piper)
+        if: ${{ inputs.voice != '' && inputs.episode != '' }}
+        env:
+          EPISODE: ${{ inputs.episode }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          pip install -r requirements-voice.txt
+          python3 -m piper.download_voices "$VOICE" --data-dir voices
+          node scripts/voice.mjs --episode "$EPISODE" --voice "$VOICE"
       - name: Render
         env:
           EPISODE: ${{ inputs.episode }}
+          VOICE: ${{ inputs.voice }}
           FORMAT: ${{ inputs.format }}
           FPS: ${{ inputs.fps }}
           SCALE: ${{ inputs.scale }}
@@ -45,8 +62,11 @@ jobs:
           args=(--fps "$FPS" --scale "$SCALE")
           if [ "$FORMAT" != "auto" ]; then args+=(--format "$FORMAT"); fi
           if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
+          if [ -n "$EPISODE" ] && [ -n "$VOICE" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
           node scripts/render.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: dev-game-fr-video
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/voice/*/description.txt

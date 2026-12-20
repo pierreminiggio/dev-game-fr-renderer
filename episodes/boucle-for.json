@@ -9,7 +9,7 @@
       "id": "accroche",
       "title": "Accroche",
       "start": 0,
-      "narration": "Tu as déjà copié la même ligne dix fois ? Python le fait pour toi. Regarde : trois lignes, et le travail est fait.",
+      "narration": "Regarde : trois lignes, et le travail est fait.",
       "steps": [
         {
           "id": "accroche-resultat",
@@ -63,7 +63,8 @@
             "stdout": "1\n2\n3\n4\n5"
           }
         }
-      ]
+      ],
+      "spoken": "range de trois donne zéro, un, deux : on commence à zéro et on s’arrête avant trois. Avec range de un, six, on commence à un et on s’arrête avant six, donc de un à cinq."
     },
     {
       "id": "liste",
@@ -100,7 +101,8 @@
             "stdout": "0\n1\n2"
           }
         }
-      ]
+      ],
+      "spoken": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le for. Python répond : erreur d’indentation. La solution : quatre espaces avant print."
     },
     {
       "id": "somme",

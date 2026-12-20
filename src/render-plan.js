@@ -18,8 +18,14 @@ export const ffmpegArgs = ({ fps, framesDir, output }) => [
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', output,
 ];
 
+const parseSwitch = (value) => {
+  if (value === 'on') return true;
+  if (value === 'off') return false;
+  throw new Error('Invalid audio value (use on or off)');
+};
+
 export function parseArgs(argv) {
-  const o = { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null };
+  const o = { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null, voiceDir: null, audio: true };
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i];
     const value = argv[i + 1];
@@ -29,6 +35,8 @@ export function parseArgs(argv) {
     else if (key === '--times') o.times = value.split(',').map(Number);
     else if (key === '--out') o.out = value;
     else if (key === '--episode') o.episode = value;
+    else if (key === '--voice-dir') o.voiceDir = value;
+    else if (key === '--audio') o.audio = parseSwitch(value);
     else throw new Error(`Unknown option ${key}`);
   }
   if (!Number.isFinite(o.fps) || o.fps <= 0) throw new Error('Invalid fps');

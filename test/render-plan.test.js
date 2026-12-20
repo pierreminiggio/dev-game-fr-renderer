@@ -35,12 +35,12 @@ test('ffmpegArgs encodes the numbered PNG frames to an H.264 mp4', () => {
 });
 
 test('parseArgs has sensible defaults', () => {
-  assert.deepEqual(parseArgs([]), { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null });
+  assert.deepEqual(parseArgs([]), { format: null, fps: 30, scale: 1, times: null, out: 'out', episode: null, voiceDir: null, audio: true });
 });
 
 test('parseArgs reads options and the inspect times', () => {
   const o = parseArgs(['--format', '169', '--fps', '24', '--scale', '0.5', '--times', '0,3.5', '--out', 'tmp']);
-  assert.deepEqual(o, { format: '169', fps: 24, scale: 0.5, times: [0, 3.5], out: 'tmp', episode: null });
+  assert.deepEqual(o, { format: '169', fps: 24, scale: 0.5, times: [0, 3.5], out: 'tmp', episode: null, voiceDir: null, audio: true });
 });
 
 test('parseArgs rejects an invalid fps and unknown options', () => {
@@ -75,4 +75,12 @@ test('resolveFormat: an explicit format wins, then the episode format, then vert
   assert.equal(resolveFormat({ format: '916' }, { format: '169' }), '916');
   assert.equal(resolveFormat({ format: null }, { format: '169' }), '169');
   assert.equal(resolveFormat({ format: null }, null), '916');
+});
+
+test('parseArgs reads the voice folder and can switch the audio off', () => {
+  const o = parseArgs(['--voice-dir', 'out/voice/demo', '--audio', 'off']);
+  assert.equal(o.voiceDir, 'out/voice/demo');
+  assert.equal(o.audio, false);
+  assert.equal(parseArgs(['--audio', 'on']).audio, true);
+  assert.throws(() => parseArgs(['--audio', 'maybe']), /audio/i);
 });

@@ -1,6 +1,7 @@
 // Episode data: validation, the code snippets to check, and the YouTube chapter list. Pure, no I/O.
 const FORMATS = ['916', '169'];
 const MIN_CHAPTER_SECONDS = 10;
+const EPSILON = 1e-6; // chapter times are decimals: tolerate floating-point noise
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const stepsOf = (chapter) => chapter.steps ?? [];
@@ -26,12 +27,12 @@ export function validateEpisode(ep) {
     if (i === 0) return;
     const previous = chapters[i - 1].start;
     if (chapter.start <= previous) errors.push(`Chapters must be in increasing order ("${name}")`);
-    else if (chapter.start - previous < MIN_CHAPTER_SECONDS) {
+    else if (chapter.start - previous < MIN_CHAPTER_SECONDS - EPSILON) {
       errors.push(`Chapter "${chapters[i - 1].id}" must last at least 10 seconds (next starts ${chapter.start - previous} s later)`);
     }
   });
   const last = chapters.at(-1);
-  if (last && duration - last.start < MIN_CHAPTER_SECONDS) {
+  if (last && duration - last.start < MIN_CHAPTER_SECONDS - EPSILON) {
     errors.push(`Chapter "${last.id}" must start at least 10 seconds before the video duration`);
   }
 

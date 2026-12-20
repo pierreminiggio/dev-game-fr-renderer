@@ -112,3 +112,17 @@ test('times outside the episode are clamped', () => {
   assert.deepEqual(computeEpisodeFrame(tl, -5), computeEpisodeFrame(tl, 0));
   assert.deepEqual(computeEpisodeFrame(tl, 999), computeEpisodeFrame(tl, 120));
 });
+
+test('a longer hook line extends the intro and moves every step later', () => {
+  const ep = { ...episode(), hookSeconds: 4 };
+  const tl = buildTimeline(ep);
+  close(tl.intro.seconds, 7.5 + 1.9);
+  close(tl.steps[0].typeStart, 7.5 + 1.9 + 0.6);
+  const frame = computeEpisodeFrame(tl, 8);
+  assert.equal(frame.mode, 'intro');
+  assert.deepEqual(frame.introOptions, { delay: 1.9, hook: 'Hook.', hookSeconds: 4 });
+});
+
+test('without hookSeconds the intro keeps its base length', () => {
+  assert.equal(timeline().intro.seconds, 7.5);
+});

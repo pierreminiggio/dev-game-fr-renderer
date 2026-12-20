@@ -13,6 +13,9 @@ npm run render -- --episode boucle-for --fps 10 --scale 0.5   # quick low-qualit
 npm run inspect:episode       # PNGs of key instants of the episode
 npm run verify                # runs every episode code snippet with Python and checks its output
 npm run chapters -- boucle-for   # YouTube chapter list for the description
+npm run sfx-sampler            # out/sfx-sampler.wav: one of each sound effect
+pip install -r requirements-voice.txt && python3 -m piper.download_voices fr_FR-siwis-medium --data-dir voices
+npm run voice -- --episode boucle-for   # narration (Piper), its lengths, the retimed chapters and the credit line
 ```
 
 On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,
