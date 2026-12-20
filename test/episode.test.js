@@ -1,0 +1,119 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateEpisode, collectSnippets, compareOutput, chapterMarkers } from '../src/episode.js';
+
+const valid = () => ({
+  id: 'demo',
+  title: 'Demo',
+  format: '169',
+  durationSeconds: 120,
+  hook: 'Une phrase.',
+  chapters: [
+    { id: 'a', title: 'Accroche', start: 0, narration: 'Texte.' },
+    { id: 'b', title: 'Boucle', start: 20, narration: 'Texte.', steps: [{ id: 'b1', code: 'print(1)', expect: { stdout: '1' } }] },
+    { id: 'c', title: 'Fin', start: 90, narration: 'Texte.' },
+  ],
+});
+
+test('a well-formed episode has no validation errors', () => {
+  assert.deepEqual(validateEpisode(valid()), []);
+});
+
+test('required text fields are checked', () => {
+  const ep = valid();
+  ep.title = '';
+  delete ep.hook;
+  const errors = validateEpisode(ep).join('\n');
+  assert.match(errors, /title/);
+  assert.match(errors, /hook/);
+});
+
+test('format must be 916 or 169', () => {
+  const ep = valid();
+  ep.format = '43';
+  assert.match(validateEpisode(ep).join('\n'), /format/);
+});
+
+test('YouTube chapters: at least three, the first at 0:00', () => {
+  const few = valid();
+  few.chapters = few.chapters.slice(0, 2);
+  assert.match(validateEpisode(few).join('\n'), /at least 3 chapters/i);
+  const late = valid();
+  late.chapters[0].start = 2;
+  assert.match(validateEpisode(late).join('\n'), /first chapter .* 0/i);
+});
+
+test('YouTube chapters: each lasts at least 10 seconds and fits in the video', () => {
+  const close = valid();
+  close.chapters[1].start = 5;
+  assert.match(validateEpisode(close).join('\n'), /at least 10 seconds/i);
+  const over = valid();
+  over.chapters[2].start = 120;
+  assert.match(validateEpisode(over).join('\n'), /duration/i);
+});
+
+test('chapters must be in increasing order', () => {
+  const ep = valid();
+  ep.chapters[2].start = 10;
+  assert.match(validateEpisode(ep).join('\n'), /order|at least 10 seconds/i);
+});
+
+test('step ids are unique across the episode', () => {
+  const ep = valid();
+  ep.chapters[2].steps = [{ id: 'b1', code: 'print(2)', expect: { stdout: '2' } }];
+  assert.match(validateEpisode(ep).join('\n'), /duplicate step id "b1"/i);
+});
+
+test('a step needs code and exactly one expectation', () => {
+  const noCode = valid();
+  noCode.chapters[1].steps[0].code = '';
+  assert.match(validateEpisode(noCode).join('\n'), /code/);
+  const both = valid();
+  both.chapters[1].steps[0].expect = { stdout: '1', error: 'X' };
+  assert.match(validateEpisode(both).join('\n'), /exactly one of stdout or error/i);
+  const none = valid();
+  none.chapters[1].steps[0].expect = {};
+  assert.match(validateEpisode(none).join('\n'), /exactly one of stdout or error/i);
+});
+
+test('collectSnippets lists every step in video order with its chapter', () => {
+  assert.deepEqual(collectSnippets(valid()), [
+    { chapterId: 'b', id: 'b1', code: 'print(1)', expect: { stdout: '1' } },
+  ]);
+});
+
+test('compareOutput accepts matching stdout, ignoring trailing newlines and CRLF', () => {
+  const snippet = { id: 's', expect: { stdout: '0\n1\n2' } };
+  assert.equal(compareOutput(snippet, { status: 0, stdout: '0\r\n1\r\n2\r\n', stderr: '' }), null);
+});
+
+test('compareOutput reports a different output with both texts', () => {
+  const message = compareOutput({ id: 's', expect: { stdout: '15' } }, { status: 0, stdout: '14\n', stderr: '' });
+  assert.match(message, /"s"/);
+  assert.match(message, /15/);
+  assert.match(message, /14/);
+});
+
+test('compareOutput reports a crash when the code was expected to run', () => {
+  const message = compareOutput({ id: 's', expect: { stdout: '1' } }, { status: 1, stdout: '', stderr: 'NameError: x' });
+  assert.match(message, /NameError/);
+});
+
+test('compareOutput accepts the expected error and rejects a missing one', () => {
+  const snippet = { id: 'e', expect: { error: "IndentationError: expected an indented block" } };
+  const stderr = "  File \"<stdin>\", line 2\nIndentationError: expected an indented block after 'for' statement on line 1\n";
+  assert.equal(compareOutput(snippet, { status: 1, stdout: '', stderr }), null);
+  assert.match(compareOutput(snippet, { status: 0, stdout: '', stderr: '' }), /expected an error/i);
+  assert.match(compareOutput(snippet, { status: 1, stdout: '', stderr: 'NameError: x' }), /IndentationError/);
+});
+
+test('compareOutput reports when Python itself could not run', () => {
+  const error = new Error('spawnSync python3 ENOENT');
+  assert.match(compareOutput({ id: 's', expect: { stdout: '1' } }, { status: null, error }), /could not run python/i);
+});
+
+test('chapterMarkers builds the YouTube description block', () => {
+  const ep = valid();
+  ep.chapters[2].start = 65;
+  assert.equal(chapterMarkers(ep), '0:00 Accroche\n0:20 Boucle\n1:05 Fin');
+});

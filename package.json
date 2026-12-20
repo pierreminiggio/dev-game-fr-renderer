@@ -10,7 +10,9 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "render": "node scripts/render.mjs",
-    "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5"
+    "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5",
+    "verify": "node scripts/verify-snippets.mjs",
+    "chapters": "node scripts/chapters.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",

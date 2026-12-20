@@ -1,0 +1,33 @@
+# Runs every code snippet of every episode with Python and compares the output with what the episode promises.
+# No render needed: it is the quick check that the tutorial code is correct.
+name: Verify episode code
+on:
+  push:
+    paths:
+      - 'episodes/**'
+      - 'src/episode.js'
+      - 'scripts/verify-snippets.mjs'
+      - '.github/workflows/verify-episodes.yml'
+  pull_request:
+    paths:
+      - 'episodes/**'
+      - 'src/episode.js'
+      - 'scripts/verify-snippets.mjs'
+      - '.github/workflows/verify-episodes.yml'
+  workflow_dispatch:
+    inputs:
+      python-version:
+        description: Python version used to run the snippets
+        default: '3.12'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version || '3.12' }}
+      - run: npm run verify

@@ -1,0 +1,86 @@
+// Episode data: validation, the code snippets to check, and the YouTube chapter list. Pure, no I/O.
+const FORMATS = ['916', '169'];
+const MIN_CHAPTER_SECONDS = 10;
+
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+const stepsOf = (chapter) => chapter.steps ?? [];
+
+export function validateEpisode(ep) {
+  const errors = [];
+  if (!isText(ep.id) || !/^[a-z0-9-]+$/.test(ep.id)) errors.push('id is required (lowercase letters, digits and dashes)');
+  if (!isText(ep.title)) errors.push('title is required');
+  if (!isText(ep.hook)) errors.push('hook is required');
+  if (!FORMATS.includes(ep.format)) errors.push('format must be 916 or 169');
+  const duration = ep.durationSeconds;
+  if (!(duration > 0 && duration < 3600)) errors.push('durationSeconds must be between 0 and 3600');
+
+  const chapters = Array.isArray(ep.chapters) ? ep.chapters : [];
+  if (chapters.length < 3) errors.push('An episode needs at least 3 chapters (YouTube chapters)');
+  if (chapters.length > 0 && chapters[0].start !== 0) errors.push('The first chapter must start at 0 (YouTube requires 0:00)');
+
+  chapters.forEach((chapter, i) => {
+    const name = chapter.id ?? `#${i + 1}`;
+    if (!isText(chapter.id)) errors.push(`Chapter #${i + 1} needs an id`);
+    if (!isText(chapter.title)) errors.push(`Chapter "${name}" needs a title`);
+    if (!isText(chapter.narration)) errors.push(`Chapter "${name}" needs a narration`);
+    if (i === 0) return;
+    const previous = chapters[i - 1].start;
+    if (chapter.start <= previous) errors.push(`Chapters must be in increasing order ("${name}")`);
+    else if (chapter.start - previous < MIN_CHAPTER_SECONDS) {
+      errors.push(`Chapter "${chapters[i - 1].id}" must last at least 10 seconds (next starts ${chapter.start - previous} s later)`);
+    }
+  });
+  const last = chapters.at(-1);
+  if (last && duration - last.start < MIN_CHAPTER_SECONDS) {
+    errors.push(`Chapter "${last.id}" must start at least 10 seconds before the video duration`);
+  }
+
+  const seen = new Set();
+  for (const chapter of chapters) {
+    for (const step of stepsOf(chapter)) {
+      if (seen.has(step.id)) errors.push(`Duplicate step id "${step.id}"`);
+      seen.add(step.id);
+      if (!isText(step.code)) errors.push(`Step "${step.id}" needs code`);
+      const expect = step.expect ?? {};
+      const given = ['stdout', 'error'].filter((k) => expect[k] !== undefined);
+      if (given.length !== 1 || typeof expect[given[0]] !== 'string') {
+        errors.push(`Step "${step.id}" needs exactly one of stdout or error in expect`);
+      }
+    }
+  }
+  return errors;
+}
+
+/** Every code step of the episode, in video order. */
+export const collectSnippets = (ep) =>
+  ep.chapters.flatMap((chapter) =>
+    stepsOf(chapter).map((step) => ({ chapterId: chapter.id, id: step.id, code: step.code, expect: step.expect })),
+  );
+
+const normalize = (s) => s.replace(/\r\n/g, '\n').trimEnd();
+
+/**
+ * Compares what Python did with what the episode promises.
+ * @param result the shape returned by child_process.spawnSync
+ * @returns {string|null} a human-readable problem, or null when the snippet behaves as expected
+ */
+export function compareOutput(snippet, result) {
+  const id = snippet.id;
+  if (result.error) return `Step "${id}": could not run Python (${result.error.message})`;
+  const stderr = (result.stderr ?? '').trim();
+  const { stdout, error } = snippet.expect;
+  if (error !== undefined) {
+    if (result.status === 0) return `Step "${id}": expected an error containing "${error}" but the code ran without error`;
+    if (!stderr.includes(error)) return `Step "${id}": expected "${error}" but got: ${stderr.split('\n').at(-1)}`;
+    return null;
+  }
+  if (result.status !== 0) return `Step "${id}" crashed (exit ${result.status}): ${stderr}`;
+  const got = normalize(result.stdout ?? '');
+  if (got !== normalize(stdout)) return `Step "${id}": expected output\n${normalize(stdout)}\nbut got\n${got}`;
+  return null;
+}
+
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
+
+/** The chapter list to paste in the YouTube description. */
+export const chapterMarkers = (ep) => ep.chapters.map((c) => `${clock(c.start)} ${c.title}`).join('\n');

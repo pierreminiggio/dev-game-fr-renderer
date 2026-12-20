@@ -1,0 +1,142 @@
+{
+  "id": "boucle-for",
+  "title": "Boucle for en Python : le tutoriel simple pour débutants",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Tu as déjà copié la même ligne dix fois ? Python le fait pour toi.",
+  "chapters": [
+    {
+      "id": "accroche",
+      "title": "Accroche",
+      "start": 0,
+      "narration": "Tu as déjà copié la même ligne dix fois ? Python le fait pour toi. Regarde : trois lignes, et le travail est fait.",
+      "steps": [
+        {
+          "id": "accroche-resultat",
+          "code": "for i in range(3):\n    print(i)",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 20,
+      "narration": "Imagine que tu doives afficher Bonjour cinq fois. Tu peux copier la ligne cinq fois, mais c’est long, et si tu veux changer le texte, il faut tout modifier.",
+      "steps": [
+        {
+          "id": "probleme-copie",
+          "code": "print(\"Bonjour\")\nprint(\"Bonjour\")\nprint(\"Bonjour\")\nprint(\"Bonjour\")\nprint(\"Bonjour\")",
+          "expect": {
+            "stdout": "Bonjour\nBonjour\nBonjour\nBonjour\nBonjour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "premiere-boucle",
+      "title": "Ta première boucle for",
+      "start": 50,
+      "narration": "Une boucle for répète un bloc de code. Ici, i prend la valeur 0, puis 1, puis 2. Le bloc décalé sous la ligne for est ce qui est répété.",
+      "steps": [
+        {
+          "id": "boucle-simple",
+          "code": "for i in range(3):\n    print(i)",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "title": "range() expliqué",
+      "start": 100,
+      "narration": "range(3) donne 0, 1, 2 : on commence à 0 et on s’arrête avant 3. Avec range(1, 6), on commence à 1 et on s’arrête avant 6, donc de 1 à 5.",
+      "steps": [
+        {
+          "id": "range-1-6",
+          "code": "for i in range(1, 6):\n    print(i)",
+          "expect": {
+            "stdout": "1\n2\n3\n4\n5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "title": "Parcourir une liste",
+      "start": 140,
+      "narration": "Une boucle for peut aussi parcourir une liste. À chaque tour, la variable prend la valeur de l’élément suivant.",
+      "steps": [
+        {
+          "id": "liste-prenoms",
+          "code": "for prenom in [\"Léa\", \"Tom\", \"Inès\"]:\n    print(\"Bonjour\", prenom)",
+          "expect": {
+            "stdout": "Bonjour Léa\nBonjour Tom\nBonjour Inès"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indentation",
+      "title": "Le piège de l’indentation",
+      "start": 180,
+      "narration": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le for. Python répond IndentationError. La solution : quatre espaces avant print.",
+      "steps": [
+        {
+          "id": "indentation-erreur",
+          "code": "for i in range(3):\nprint(i)",
+          "expect": {
+            "error": "IndentationError: expected an indented block after 'for' statement"
+          }
+        },
+        {
+          "id": "indentation-correction",
+          "code": "for i in range(3):\n    print(i)",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "somme",
+      "title": "Additionner de 1 à 5",
+      "start": 220,
+      "narration": "On peut utiliser une boucle pour calculer. On part d’un total à 0, et à chaque tour on ajoute la valeur de i. À la fin, le total vaut 15.",
+      "steps": [
+        {
+          "id": "somme-1-5",
+          "code": "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)",
+          "expect": {
+            "stdout": "15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la table de 7",
+      "start": 260,
+      "narration": "À toi de jouer : affiche la table de multiplication de 7. Mets la vidéo en pause. Voici la solution.",
+      "steps": [
+        {
+          "id": "defi-table-7",
+          "code": "for i in range(1, 11):\n    print(7, \"x\", i, \"=\", 7 * i)",
+          "expect": {
+            "stdout": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 290,
+      "narration": "Récap : for répète un bloc, range donne les nombres, et l’indentation compte. Dans le prochain épisode : la boucle while."
+    }
+  ]
+}

@@ -10,12 +10,15 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 
 - `src/timeline.js` — the video as a pure function of time (`computeFrame(t)`); no THREE, no DOM.
 - `src/framing.js`, `src/render-plan.js`, `src/static-path.js`, `src/screen.js` — small pure helpers.
+- `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise).
 - `src/scene.js` — builds the room and character; THREE and the canvas factory are injected.
 - `src/main.js` + `public/index.html` — browser entry point exposing `window.renderAt(t)`.
 - `scripts/render.mjs` — serves the repo, drives Chromium, encodes with ffmpeg.
-- `.github/workflows/` — `test.yml` (unit tests), `inspect.yml` (PNG of chosen instants), `render.yml` (full video).
+- `scripts/verify-snippets.mjs`, `scripts/chapters.mjs` — run every episode snippet with Python; print the YouTube chapters.
+- `.github/workflows/` — `test.yml` (unit tests), `verify-episodes.yml` (episode code runs and prints what it promises),
+  `inspect.yml` (PNG of chosen instants), `render.yml` (full video).
 
-Commands: `npm ci`, `npm test`. Node 22.
+Commands: `npm ci`, `npm test`, `npm run verify` (needs Python 3), `npm run chapters -- <episode-id>`. Node 22.
 
 ## Delivery requirements
 
@@ -56,6 +59,9 @@ For **every** change, deliver:
 - ES modules, no build step, no transpiler. Pin dependency versions exactly (`--save-exact`); `three` stays on `0.128.0`.
 - Units are metres and radians. The character faces +Z by default.
 - On-screen text is French with typographic apostrophes (’).
+- Tutorial code is never written only in a script or a scene: every code step lives in `episodes/<id>.json` with its
+  expected `stdout` (or expected `error`), and `npm run verify` must pass. Episodes must also satisfy the YouTube chapter
+  rules (at least 3 chapters, first at 0:00, each at least 10 seconds).
 - GitHub Actions: pass workflow inputs through `env:` variables, never directly inside `run:` scripts.
 - Keep functions small and name things after the video (selfie, jump, seat, screen), not after the implementation.
 

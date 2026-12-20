@@ -9,6 +9,8 @@ npm test                      # unit tests (Node's built-in runner)
 npx playwright install chromium
 npm run inspect               # PNGs of key instants in out/inspect (needs Chromium)
 npm run render                # full video in out/video.mp4 (needs Chromium and ffmpeg)
+npm run verify                # runs every episode code snippet with Python and checks its output
+npm run chapters -- boucle-for   # YouTube chapter list for the description
 ```
 
 On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,
