@@ -5,6 +5,7 @@ const EPSILON = 1e-6; // chapter times are decimals: tolerate floating-point noi
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const stepsOf = (chapter) => chapter.steps ?? [];
+const listsNumbersWithCommas = (text) => /\d\s*,\s*\d/.test(text.replace(/`[^`]*`/g, '')); // code between backticks may contain commas
 
 export function validateEpisode(ep) {
   const errors = [];
@@ -25,6 +26,9 @@ export function validateEpisode(ep) {
     if (!isText(chapter.id)) errors.push(`Chapter #${i + 1} needs an id`);
     if (!isText(chapter.title)) errors.push(`Chapter "${name}" needs a title`);
     if (!isText(chapter.narration)) errors.push(`Chapter "${name}" needs a narration`);
+    if ([chapter.narration, chapter.spoken].some((t) => typeof t === 'string' && listsNumbersWithCommas(t))) {
+      errors.push(`Chapter "${name}" lists numbers with commas: say "puis" between outputs (0, puis 1, puis 2)`);
+    }
     if (i === 0) return;
     const previous = chapters[i - 1].start;
     if (chapter.start <= previous) errors.push(`Chapters must be in increasing order ("${name}")`);

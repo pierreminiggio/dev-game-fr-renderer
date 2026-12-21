@@ -4,6 +4,7 @@ import { computeFrame, FOV } from './timeline.js';
 import { buildScene } from './scene.js';
 import { buildTimeline, computeEpisodeFrame } from './episode-timeline.js';
 import { tokenizePython } from './python-highlight.js';
+import { splitNarration } from './narration.js';
 
 const THREE = window.THREE;
 const $ = (id) => document.getElementById(id);
@@ -43,6 +44,12 @@ if (episodeId) {
   $('chapters').replaceChildren(...timeline.chapters.map((c) => Object.assign(el('div', ''), { style: `flex:${c.end - c.start}` })));
 }
 
+function codeElement(code) {
+  const element = el('code', 'inline-code', '');
+  element.replaceChildren(...tokenizePython(code).map((tok) => el('span', `t-${tok.type}`, tok.text)));
+  return element;
+}
+
 function drawCodeScene(frame) {
   const scene = $('code-scene');
   scene.style.display = frame.overlayOpacity > 0 ? 'flex' : 'none';
@@ -54,7 +61,12 @@ function drawCodeScene(frame) {
   if (frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
   $('code').replaceChildren(...tokens);
   $('out').replaceChildren(...frame.code.output.map((line) => el('span', frame.code.isError ? 'error' : '', `${line}\n`)));
-  $('narration').textContent = frame.narration;
+  $('narration').replaceChildren(
+    ...splitNarration(frame.narration).map((part) =>
+      part.type === 'text'
+        ? document.createTextNode(part.text)
+        : codeElement(part.text)),
+  );
   $('countdown').style.display = frame.countdown ? 'flex' : 'none';
   if (frame.countdown) $('countdown-number').textContent = String(frame.countdown.number);
   [...$('chapters').children].forEach((segment, i) => {

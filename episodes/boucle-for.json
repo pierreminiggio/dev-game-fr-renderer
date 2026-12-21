@@ -39,7 +39,7 @@
       "id": "premiere-boucle",
       "title": "Ta première boucle for",
       "start": 50,
-      "narration": "Une boucle for répète un bloc de code. Ici, i prend la valeur 0, puis 1, puis 2. Le bloc décalé sous la ligne for est ce qui est répété.",
+      "narration": "Une boucle `for` répète un bloc de code. Ici, `i` prend la valeur 0, puis 1, puis 2. Le bloc décalé sous la ligne `for` est ce qui est répété.",
       "steps": [
         {
           "id": "boucle-simple",
@@ -54,7 +54,7 @@
       "id": "range",
       "title": "range() expliqué",
       "start": 100,
-      "narration": "range(3) donne 0, 1, 2 : on commence à 0 et on s’arrête avant 3. Avec range(1, 6), on commence à 1 et on s’arrête avant 6, donc de 1 à 5.",
+      "narration": "`range(3)` donne 0, puis 1, puis 2 : on commence à 0 et on s’arrête avant 3. Avec `range(1, 6)`, on commence à 1 et on s’arrête avant 6, donc de 1 à 5.",
       "steps": [
         {
           "id": "range-1-6",
@@ -63,14 +63,13 @@
             "stdout": "1\n2\n3\n4\n5"
           }
         }
-      ],
-      "spoken": "range de trois donne zéro, un, deux : on commence à zéro et on s’arrête avant trois. Avec range de un, six, on commence à un et on s’arrête avant six, donc de un à cinq."
+      ]
     },
     {
       "id": "liste",
       "title": "Parcourir une liste",
       "start": 140,
-      "narration": "Une boucle for peut aussi parcourir une liste. À chaque tour, la variable prend la valeur de l’élément suivant.",
+      "narration": "Une boucle `for` peut aussi parcourir une liste. À chaque tour, la variable prend la valeur de l’élément suivant.",
       "steps": [
         {
           "id": "liste-prenoms",
@@ -85,7 +84,7 @@
       "id": "indentation",
       "title": "Le piège de l’indentation",
       "start": 180,
-      "narration": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le for. Python répond IndentationError. La solution : quatre espaces avant print.",
+      "narration": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le `for`. Python répond `IndentationError`. La solution : quatre espaces avant `print`.",
       "steps": [
         {
           "id": "indentation-erreur",
@@ -107,7 +106,7 @@
       "id": "somme",
       "title": "Additionner de 1 à 5",
       "start": 220,
-      "narration": "On peut utiliser une boucle pour calculer. On part d’un total à 0, et à chaque tour on ajoute la valeur de i. À la fin, le total vaut 15.",
+      "narration": "On peut utiliser une boucle pour calculer. On part d’un total à 0, et à chaque tour on ajoute la valeur de `i`. À la fin, le total vaut 15.",
       "steps": [
         {
           "id": "somme-1-5",
@@ -132,14 +131,13 @@
           },
           "countdown": 3
         }
-      ],
-      "spoken": "À toi de jouer : affiche la table de multiplication de sept, de sept fois un jusqu’à sept fois dix. Mets la vidéo en pause, essaie, puis reprends. La solution arrive dans trois secondes."
+      ]
     },
     {
       "id": "recap",
       "title": "Récap et prochain épisode",
       "start": 290,
-      "narration": "Récap : for répète un bloc, range donne les nombres, et l’indentation compte. Dans le prochain épisode : la boucle while."
+      "narration": "Récap : `for` répète un bloc, `range` donne les nombres, et l’indentation compte. Dans le prochain épisode : la boucle `while`."
     }
   ]
 }

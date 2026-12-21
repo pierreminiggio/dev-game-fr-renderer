@@ -8,6 +8,7 @@ import { readFileSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import path from 'node:path';
 import { voiceJobs, piperArgs, resolveVoice, voiceReport, descriptionText } from '../src/voice.js';
 import { toSsml, episodeTerms } from '../src/speech.js';
+import { plainNarration } from '../src/narration.js';
 import { synthesizeAzure } from '../src/azure-tts.js';
 import { retimeEpisode } from '../src/retime.js';
 import { wavInfo } from '../src/wav.js';
@@ -37,7 +38,7 @@ async function synthesize(job, output) {
     return;
   }
   const python = process.env.PYTHON ?? 'python3';
-  const run = spawnSync(python, ['-m', 'piper', ...piperArgs({ voice, dataDir: values['data-dir'], output })], { input: job.text, encoding: 'utf8' });
+  const run = spawnSync(python, ['-m', 'piper', ...piperArgs({ voice, dataDir: values['data-dir'], output })], { input: plainNarration(job.text), encoding: 'utf8' });
   if (run.error || run.status !== 0) throw new Error(`Piper failed on "${job.name}": ${run.error?.message ?? run.stderr}`);
 }
 

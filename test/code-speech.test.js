@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { speakCode } from '../src/code-speech.js';
+
+// English parts are shown between < >, French parts as they are.
+const say = (code) => speakCode(code).map((s) => (s.lang === 'en' ? `<${s.text}>` : s.text)).join('');
+
+test('range with one argument: "range de 3"', () => {
+  assert.equal(say('range(3)'), '<range> de 3');
+});
+
+test('range with two arguments: "range de 1 à 6", never a "virgule"', () => {
+  assert.equal(say('range(1, 6)'), '<range> de 1 à 6');
+});
+
+test('range with a step', () => {
+  assert.equal(say('range(0, 10, 2)'), '<range> de 0 à 10 par pas de 2');
+});
+
+test('a native function is spoken in English, every comma between parameters is said "virgule"', () => {
+  assert.equal(say('print("Bonjour", prenom)'), '<print> de Bonjour virgule prenom');
+  assert.equal(say('print("Bonjour", prenom, 3)'), '<print> de Bonjour virgule prenom virgule 3');
+});
+
+test('a single parameter has no "virgule"', () => {
+  assert.equal(say('len(x)'), '<len> de x');
+});
+
+test('a function without parameters is just its name', () => {
+  assert.equal(say('input()'), '<input>');
+});
+
+test('a custom function with a French name stays French, underscores become spaces', () => {
+  assert.equal(say('afficher_bonjour("Léa", 3)'), 'afficher bonjour de Léa virgule 3');
+});
+
+test('nested native calls are each spoken in English', () => {
+  assert.equal(say('print(len(x))'), '<print> de <len> de x');
+});
+
+test('keywords and built-ins alone are English, error names are split in two English words', () => {
+  assert.equal(say('for'), '<for>');
+  assert.equal(say('IndentationError'), '<Indentation Error>');
+});
+
+test('a variable name is French', () => {
+  assert.equal(say('i'), 'i');
+  assert.equal(say('prenom'), 'prenom');
+});
+
+test('a snippet that is not a single call is spoken word by word', () => {
+  assert.equal(say('for i in range(3):'), '<for> i <in> <range> 3');
+});

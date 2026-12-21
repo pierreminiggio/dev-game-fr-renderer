@@ -13,6 +13,7 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 - `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise).
 - `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
 - `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
+- `src/narration.js`, `src/code-speech.js` — inline code in narration (between backticks) and how it is read aloud.
 - `src/voice.js`, `src/speech.js`, `src/azure-tts.js`, `src/retime.js`, `src/wav.js` — narration jobs and voice providers (Azure, Piper), SSML with
   English programming terms, re-timing the episode on the real audio length, WAV I/O.
 - `src/sfx.js`, `src/audio-events.js`, `src/mix.js` — synthesised sound effects, which sound plays when (derived from the
@@ -64,6 +65,13 @@ For **every** change, deliver:
   `fr_FR-siwis-medium` is on Piper's commercial-use list, CC BY 4.0, so its credit line must stay in the description).
   Secrets live in GitHub (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) and must never be logged or written to files.
   Pin `piper-tts` in `requirements-voice.txt`; never cache Piper voice files (voices are retrained under the same names).
+- Narration writing rules (enforced by tests and `validateEpisode`, so a violation fails `npm test`):
+  - Code quoted in a narration goes between backticks. It is shown in colour in the subtitle and read by `code-speech.js`:
+    `range(1, 6)` is "range de 1 à 6"; a built-in function or keyword is said in English; a function invented by the author with a
+    French name is said in French; every comma between the parameters of another call is said "virgule".
+  - Never list outputs with commas: write "0, puis 1, puis 2".
+  - English words use the American accent (`en-US`), with a short pause before and after (`PAUSE_BEFORE_MS`, `PAUSE_AFTER_MS`).
+    "Python" is pronounced in French and is not in `DEFAULT_TERMS`. Do not write a `spoken` override unless the narration cannot say it.
 - Narration is always spoken before it is acted upon: a step with `countdown` waits for the end of the chapter's narration,
   then counts down on screen (a beep per number) before the answer is typed.
 - The video must stay **deterministic**: the frame for a time `t` depends only on `t`

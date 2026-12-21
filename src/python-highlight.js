@@ -1,6 +1,6 @@
 // A tiny Python tokenizer for syntax colouring. It must work on half-typed code (unclosed strings).
-const KEYWORDS = new Set(['and', 'as', 'def', 'elif', 'else', 'for', 'if', 'import', 'in', 'not', 'or', 'return', 'while', 'True', 'False', 'None']);
-const BUILTINS = new Set(['print', 'range', 'len', 'input', 'int', 'str', 'float', 'list', 'sum']);
+export const KEYWORDS = new Set(['and', 'as', 'def', 'elif', 'else', 'for', 'if', 'import', 'in', 'not', 'or', 'return', 'while', 'True', 'False', 'None']);
+export const BUILTINS = new Set(['print', 'range', 'len', 'input', 'int', 'str', 'float', 'list', 'sum']);
 
 const PATTERNS = [
   ['comment', /#[^\n]*/y],

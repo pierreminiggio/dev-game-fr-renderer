@@ -1,0 +1,85 @@
+// How inline code is read aloud in a French narration (Python code).
+//  - built-in names and keywords are English; names invented by the author (French) stay French
+//  - range(a, b) is "range de a à b"; any other call is "name de arg virgule arg" (every comma between parameters is said)
+import { KEYWORDS, BUILTINS } from './python-highlight.js';
+
+const EXCEPTIONS = new Set(['IndentationError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError']);
+const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word);
+/** IndentationError -> "Indentation Error", afficher_bonjour -> "afficher bonjour" */
+export const words = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+const en = (text) => ({ text, lang: 'en' });
+const fr = (text) => ({ text, lang: 'fr' });
+
+/** Joins neighbouring segments of the same language and drops empty ones. */
+export function mergeSegments(segments) {
+  const out = [];
+  for (const segment of segments) {
+    if (segment.text === '') continue;
+    const last = out.at(-1);
+    if (last && last.lang === segment.lang) last.text += segment.text;
+    else out.push({ ...segment });
+  }
+  return out;
+}
+
+function splitArgs(source) {
+  const args = [];
+  let depth = 0;
+  let quote = null;
+  let current = '';
+  for (const char of source) {
+    if (quote) {
+      current += char;
+      if (char === quote) quote = null;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+      current += char;
+    } else if (char === ',' && depth === 0) {
+      args.push(current.trim());
+      current = '';
+    } else {
+      if ('([{'.includes(char)) depth++;
+      if (')]}'.includes(char)) depth--;
+      current += char;
+    }
+  }
+  if (current.trim() !== '') args.push(current.trim());
+  return args;
+}
+
+function callSegments(name, args) {
+  const head = isNative(name) ? en(words(name)) : fr(words(name));
+  if (args.length === 0) return [head];
+  const spoken = args.map((arg) => speakCode(arg));
+  if (name === 'range' && args.length <= 3) {
+    const [a, b, c] = spoken;
+    if (!b) return [head, fr(' de '), ...a];
+    if (!c) return [head, fr(' de '), ...a, fr(' à '), ...b];
+    return [head, fr(' de '), ...a, fr(' à '), ...b, fr(' par pas de '), ...c];
+  }
+  return [head, fr(' de '), ...spoken.flatMap((arg, i) => (i === 0 ? arg : [fr(' virgule '), ...arg]))];
+}
+
+const TOKEN = /[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,/gu;
+
+function tokenSegments(source) {
+  const parts = [];
+  for (const [token] of source.matchAll(TOKEN)) {
+    if (token === ',') parts.push(fr('virgule'));
+    else if (/^["']/.test(token)) parts.push(fr(token.slice(1, -1)));
+    else if (/^\d/.test(token)) parts.push(fr(token));
+    else parts.push(isNative(token) ? en(words(token)) : fr(words(token)));
+    parts.push(fr(' '));
+  }
+  const merged = mergeSegments(parts);
+  const last = merged.at(-1);
+  if (last) last.text = last.text.trimEnd();
+  return mergeSegments(merged);
+}
+
+/** @returns {{text:string, lang:'fr'|'en'}[]} */
+export function speakCode(code) {
+  const source = code.trim();
+  const call = /^([\p{L}_][\p{L}\p{N}_]*)\((.*)\)$/su.exec(source);
+  return mergeSegments(call ? callSegments(call[1], splitArgs(call[2])) : tokenSegments(source));
+}

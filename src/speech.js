@@ -1,6 +1,16 @@
-// Turns narration text into SSML where programming terms are pronounced in English inside a French sentence.
+// Turns narration text into SSML for a multilingual French voice:
+//  - programming words (and the inline code between backticks) are pronounced in American English,
+//    with a short pause around them so that they are not swallowed
+//  - the language name "Python" is deliberately not in the list: it is pronounced in French
+import { splitNarration } from './narration.js';
+import { speakCode, mergeSegments, words } from './code-speech.js';
+
+export const ACCENT = 'en-US';
+export const PAUSE_BEFORE_MS = 200;
+export const PAUSE_AFTER_MS = 250;
+
 export const DEFAULT_TERMS = [
-  'Python', 'for', 'while', 'if', 'elif', 'else', 'print', 'range', 'input', 'list', 'string', 'int', 'float',
+  'for', 'while', 'if', 'elif', 'else', 'print', 'range', 'input', 'list', 'string', 'int', 'float',
   'return', 'def', 'import', 'True', 'False', 'None', 'IndentationError', 'NameError', 'SyntaxError', 'TypeError',
 ];
 
@@ -9,12 +19,31 @@ export const episodeTerms = (episode) => [...new Set([...DEFAULT_TERMS, ...(epis
 const escapeXml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** French SSML for a multilingual voice; each term is wrapped in an English `<lang>` element. */
+function proseSegments(text, terms) {
+  if (!terms.length) return [{ text, lang: 'fr' }];
+  const names = [...terms].sort((a, b) => b.length - a.length).map(escapeRegExp);
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}_])(${names.join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
+  const segments = [];
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    segments.push({ text: text.slice(last, match.index), lang: 'fr' }, { text: words(match[0]), lang: 'en' });
+    last = match.index + match[0].length;
+  }
+  segments.push({ text: text.slice(last), lang: 'fr' });
+  return segments;
+}
+
+/** @returns {{text:string, lang:'fr'|'en'}[]} */
+export function speechSegments(text, { terms }) {
+  return mergeSegments(
+    splitNarration(text).flatMap((part) => (part.type === 'code' ? speakCode(part.text) : proseSegments(part.text, terms))),
+  );
+}
+
+const english = (text) =>
+  `<break time="${PAUSE_BEFORE_MS}ms"/><lang xml:lang="${ACCENT}">${escapeXml(text)}</lang><break time="${PAUSE_AFTER_MS}ms"/>`;
+
 export function toSsml(text, { voice, terms }) {
-  const escaped = escapeXml(text);
-  const words = [...terms].sort((a, b) => b.length - a.length).map(escapeRegExp);
-  const marked = words.length
-    ? escaped.replace(new RegExp(`(?<![\\p{L}\\p{N}_])(${words.join('|')})(?![\\p{L}\\p{N}_])`, 'gu'), '<lang xml:lang="en-US">$1</lang>')
-    : escaped;
-  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR"><voice name="${voice}">${marked}</voice></speak>`;
+  const body = speechSegments(text, { terms }).map((s) => (s.lang === 'en' ? english(s.text) : escapeXml(s.text))).join('');
+  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR"><voice name="${voice}">${body}</voice></speak>`;
 }

@@ -146,3 +146,15 @@ test('terms, when given, is a list of words', () => {
   bad.terms = ['for', ''];
   assert.match(validateEpisode(bad).join('\n'), /terms/);
 });
+
+test('numbers are never listed with commas in the narration: "puis" is used instead', () => {
+  const bad = valid();
+  bad.chapters[1].narration = 'range(3) donne 0, 1, 2';
+  assert.match(validateEpisode(bad).join('\n'), /puis/);
+  const spokenBad = valid();
+  spokenBad.chapters[1].spoken = 'donne 0,1';
+  assert.match(validateEpisode(spokenBad).join('\n'), /puis/);
+  const ok = valid();
+  ok.chapters[1].narration = 'range(3) donne 0, puis 1, puis 2, et `range(1, 6)` donne 1 à 5';
+  assert.deepEqual(validateEpisode(ok), []);
+});

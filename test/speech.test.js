@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toSsml, episodeTerms, DEFAULT_TERMS } from '../src/speech.js';
+import { toSsml, episodeTerms, DEFAULT_TERMS, ACCENT, PAUSE_BEFORE_MS, PAUSE_AFTER_MS } from '../src/speech.js';
 
 const body = (ssml) => ssml.replace(/^<speak[^>]*><voice name="[^"]*">/, '').replace(/<\/voice><\/speak>$/, '');
 const options = { voice: 'fr-FR-RemyMultilingualNeural', terms: DEFAULT_TERMS };
-const en = (word) => `<lang xml:lang="en-US">${word}</lang>`;
+const en = (word) => `<break time="${PAUSE_BEFORE_MS}ms"/><lang xml:lang="en-US">${word}</lang><break time="${PAUSE_AFTER_MS}ms"/>`;
 
 test('the SSML is a French document with the chosen voice', () => {
   const ssml = toSsml('Bonjour.', options);
@@ -12,13 +12,20 @@ test('the SSML is a French document with the chosen voice', () => {
   assert.match(ssml, /<voice name="fr-FR-RemyMultilingualNeural">Bonjour\.<\/voice><\/speak>$/);
 });
 
-test('programming terms are spoken in English, the rest stays French', () => {
+test('English words use the American accent', () => {
+  assert.equal(ACCENT, 'en-US');
+  assert.match(toSsml('une boucle for', options), /<lang xml:lang="en-US">for<\/lang>/);
+});
+
+test('English words are surrounded by a short pause so they are not swallowed', () => {
+  assert.ok(PAUSE_BEFORE_MS >= 150 && PAUSE_AFTER_MS >= 200);
   assert.equal(body(toSsml('Une boucle for répète un bloc.', options)), `Une boucle ${en('for')} répète un bloc.`);
 });
 
-test('Python, error names and several terms in one sentence are all marked', () => {
+test('Python is pronounced in French, error names in English as separate words', () => {
   const out = body(toSsml('Python répond IndentationError sur le print.', options));
-  assert.equal(out, `${en('Python')} répond ${en('IndentationError')} sur le ${en('print')}.`);
+  assert.equal(out, `Python répond ${en('Indentation Error')} sur le ${en('print')}.`);
+  assert.ok(!DEFAULT_TERMS.includes('Python'));
 });
 
 test('a term inside a longer word is left alone', () => {
@@ -35,11 +42,27 @@ test('special XML characters are escaped', () => {
 
 test('an episode adds its own terms to the default list', () => {
   const terms = episodeTerms({ terms: ['framework'] });
-  assert.ok(terms.includes('framework') && terms.includes('Python'));
+  assert.ok(terms.includes('framework') && terms.includes('for'));
   assert.deepEqual(episodeTerms({}), DEFAULT_TERMS);
   assert.equal(body(toSsml('un framework', { ...options, terms })), `un ${en('framework')}`);
 });
 
-test('the default list holds the words of the first episode', () => {
-  for (const word of ['Python', 'for', 'while', 'print', 'range', 'IndentationError']) assert.ok(DEFAULT_TERMS.includes(word), word);
+test('the default list holds the programming words of the first episode', () => {
+  for (const word of ['for', 'while', 'print', 'range', 'IndentationError']) assert.ok(DEFAULT_TERMS.includes(word), word);
+});
+
+test('inline code is spoken with the code rules: range de 1 à 6, native names in English', () => {
+  assert.equal(body(toSsml('Avec `range(1, 6)`, on commence', options)), `Avec ${en('range')} de 1 à 6, on commence`);
+});
+
+test('every comma between the parameters of a function is said "virgule"', () => {
+  assert.equal(body(toSsml('Tape `print("Bonjour", prenom)`.', options)), `Tape ${en('print')} de Bonjour virgule prenom.`);
+});
+
+test('a custom French function stays in French, with no English markup', () => {
+  assert.equal(body(toSsml('Appelle `dire_bonjour("Léa")`.', options)), 'Appelle dire bonjour de Léa.');
+});
+
+test('text coming from code is escaped too', () => {
+  assert.equal(body(toSsml('`print("a<b")`', options)), `${en('print')} de a&lt;b`);
 });
