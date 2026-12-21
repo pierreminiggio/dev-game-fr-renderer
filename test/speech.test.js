@@ -18,8 +18,8 @@ test('English words use the American accent', () => {
 });
 
 test('English words are surrounded by a short pause: enough not to be swallowed, not enough to break the sentence', () => {
-  assert.ok(PAUSE_BEFORE_MS >= 50 && PAUSE_BEFORE_MS <= 120, `before: ${PAUSE_BEFORE_MS} ms`);
-  assert.ok(PAUSE_AFTER_MS >= 50 && PAUSE_AFTER_MS <= 150, `after: ${PAUSE_AFTER_MS} ms`);
+  assert.ok(PAUSE_BEFORE_MS >= 50 && PAUSE_BEFORE_MS <= 60, `before: ${PAUSE_BEFORE_MS} ms`);
+  assert.ok(PAUSE_AFTER_MS >= 50 && PAUSE_AFTER_MS <= 60, `after: ${PAUSE_AFTER_MS} ms`);
   assert.equal(body(toSsml('Une boucle for répète un bloc.', options)), `Une boucle ${en('for')} répète un bloc.`);
 });
 
