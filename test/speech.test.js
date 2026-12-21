@@ -17,8 +17,9 @@ test('English words use the American accent', () => {
   assert.match(toSsml('une boucle for', options), /<lang xml:lang="en-US">for<\/lang>/);
 });
 
-test('English words are surrounded by a short pause so they are not swallowed', () => {
-  assert.ok(PAUSE_BEFORE_MS >= 150 && PAUSE_AFTER_MS >= 200);
+test('English words are surrounded by a short pause: enough not to be swallowed, not enough to break the sentence', () => {
+  assert.ok(PAUSE_BEFORE_MS >= 50 && PAUSE_BEFORE_MS <= 120, `before: ${PAUSE_BEFORE_MS} ms`);
+  assert.ok(PAUSE_AFTER_MS >= 50 && PAUSE_AFTER_MS <= 150, `after: ${PAUSE_AFTER_MS} ms`);
   assert.equal(body(toSsml('Une boucle for répète un bloc.', options)), `Une boucle ${en('for')} répète un bloc.`);
 });
 

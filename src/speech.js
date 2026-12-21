@@ -6,8 +6,8 @@ import { splitNarration } from './narration.js';
 import { speakCode, mergeSegments, words } from './code-speech.js';
 
 export const ACCENT = 'en-US';
-export const PAUSE_BEFORE_MS = 200;
-export const PAUSE_AFTER_MS = 250;
+export const PAUSE_BEFORE_MS = 100;
+export const PAUSE_AFTER_MS = 120;
 
 export const DEFAULT_TERMS = [
   'for', 'while', 'if', 'elif', 'else', 'print', 'range', 'input', 'list', 'string', 'int', 'float',
