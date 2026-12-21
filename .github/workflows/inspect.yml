@@ -5,10 +5,10 @@ on:
     inputs:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
-        default: 'boucle-for'
+        default: '1-boucle-for'
       times:
         description: Comma-separated instants in seconds
-        default: '3,7.4,12.1,29.1,54.6,105.5,147.1,183.6,190.5,226.4,268.7,293'
+        default: '3,7.4,16.3,35.6,64.4,115.2,151.9,188.5,195.3,231.3,264.8,274.7'
       format:
         description: Video format (auto = the episode's own format)
         type: choice

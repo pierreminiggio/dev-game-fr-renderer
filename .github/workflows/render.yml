@@ -6,7 +6,7 @@ on:
     inputs:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
-        default: 'boucle-for'
+        default: '1-boucle-for'
       provider:
         description: Narration voice (azure needs the AZURE_SPEECH_KEY and AZURE_SPEECH_REGION secrets; none = sound effects only)
         type: choice

@@ -1,29 +1,14 @@
 {
-  "id": "boucle-for",
+  "id": "1-boucle-for",
   "title": "Boucle for en Python : le tutoriel simple pour débutants",
   "format": "169",
   "durationSeconds": 300,
-  "hook": "Tu as déjà copié la même ligne dix fois ? Python le fait pour toi.",
+  "hook": "Tu as déjà copié la même ligne 5 fois ? Python le fait pour toi.",
   "chapters": [
-    {
-      "id": "accroche",
-      "title": "Accroche",
-      "start": 0,
-      "narration": "Regarde : trois lignes, et le travail est fait.",
-      "steps": [
-        {
-          "id": "accroche-resultat",
-          "code": "for i in range(3):\n    print(i)",
-          "expect": {
-            "stdout": "0\n1\n2"
-          }
-        }
-      ]
-    },
     {
       "id": "probleme",
       "title": "Le problème",
-      "start": 20,
+      "start": 0,
       "narration": "Imagine que tu doives afficher Bonjour cinq fois. Tu peux copier la ligne cinq fois, mais c’est long, et si tu veux changer le texte, il faut tout modifier.",
       "steps": [
         {
@@ -36,10 +21,25 @@
       ]
     },
     {
+      "id": "solution",
+      "title": "La solution : une boucle for",
+      "start": 30,
+      "narration": "Avec une boucle `for`, on écrit la ligne une seule fois, et Python la répète. Ici, `range(5)` veut dire cinq tours.",
+      "steps": [
+        {
+          "id": "for-bonjour",
+          "code": "for i in range(5):\n    print(\"Bonjour\")",
+          "expect": {
+            "stdout": "Bonjour\nBonjour\nBonjour\nBonjour\nBonjour"
+          }
+        }
+      ]
+    },
+    {
       "id": "premiere-boucle",
       "title": "Ta première boucle for",
-      "start": 50,
-      "narration": "Une boucle `for` répète un bloc de code. Ici, `i` prend la valeur 0, puis 1, puis 2. Le bloc décalé sous la ligne `for` est ce qui est répété.",
+      "start": 60,
+      "narration": "Une boucle `for` répète un bloc de code. Ici, `range(3)` donne 0, puis 1, puis 2 : on commence à 0 et on s’arrête avant 3. La variable `i` prend ces valeurs à tour de rôle. Le bloc décalé sous la ligne `for` est ce qui est répété.",
       "steps": [
         {
           "id": "boucle-simple",
@@ -53,8 +53,8 @@
     {
       "id": "range",
       "title": "range() expliqué",
-      "start": 100,
-      "narration": "`range(3)` donne 0, puis 1, puis 2 : on commence à 0 et on s’arrête avant 3. Avec `range(1, 6)`, on commence à 1 et on s’arrête avant 6, donc de 1 à 5.",
+      "start": 110,
+      "narration": "Avec `range(1, 6)`, on commence à 1 et on s’arrête avant 6, donc de 1 à 5.",
       "steps": [
         {
           "id": "range-1-6",
@@ -68,7 +68,7 @@
     {
       "id": "liste",
       "title": "Parcourir une liste",
-      "start": 140,
+      "start": 145,
       "narration": "Une boucle `for` peut aussi parcourir une liste. À chaque tour, la variable prend la valeur de l’élément suivant.",
       "steps": [
         {
@@ -83,7 +83,7 @@
     {
       "id": "indentation",
       "title": "Le piège de l’indentation",
-      "start": 180,
+      "start": 185,
       "narration": "Voici l’erreur que tout le monde fait : oublier de décaler la ligne sous le `for`. Python répond `IndentationError`. La solution : quatre espaces avant `print`.",
       "steps": [
         {
@@ -105,7 +105,7 @@
     {
       "id": "somme",
       "title": "Additionner de 1 à 5",
-      "start": 220,
+      "start": 225,
       "narration": "On peut utiliser une boucle pour calculer. On part d’un total à 0, et à chaque tour on ajoute la valeur de `i`. À la fin, le total vaut 15.",
       "steps": [
         {
@@ -120,7 +120,7 @@
     {
       "id": "defi",
       "title": "Défi : la table de 7",
-      "start": 245,
+      "start": 250,
       "narration": "À toi de jouer : affiche la table de multiplication de 7, de 7 fois 1 jusqu’à 7 fois 10. Mets la vidéo en pause, essaie, puis reprends. La solution arrive dans trois secondes.",
       "steps": [
         {

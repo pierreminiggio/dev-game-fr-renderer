@@ -47,7 +47,7 @@ test('the total duration is recomputed and the result is a valid, schedulable ep
 });
 
 test('the real episode can be retimed with realistic narration lengths', () => {
-  const real = JSON.parse(readFileSync(new URL('../episodes/boucle-for.json', import.meta.url), 'utf8'));
+  const real = JSON.parse(readFileSync(new URL('../episodes/1-boucle-for.json', import.meta.url), 'utf8'));
   const chapters = Object.fromEntries(real.chapters.map((c) => [c.id, 12]));
   const ep = retimeEpisode(real, { hook: 4, chapters });
   assert.deepEqual(validateEpisode(ep), []);

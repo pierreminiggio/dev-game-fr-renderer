@@ -1,5 +1,5 @@
 // Prints the YouTube chapter list of an episode, ready to paste in the description.
-//   node scripts/chapters.mjs boucle-for
+//   node scripts/chapters.mjs 1-boucle-for
 import { readFileSync } from 'node:fs';
 import { chapterMarkers } from '../src/episode.js';
 

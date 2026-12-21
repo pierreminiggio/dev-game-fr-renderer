@@ -9,13 +9,13 @@ npm test                      # unit tests (Node's built-in runner)
 npx playwright install chromium
 npm run inspect               # PNGs of key instants in out/inspect (needs Chromium)
 npm run render                # full video in out/video.mp4 (needs Chromium and ffmpeg)
-npm run render -- --episode boucle-for --fps 10 --scale 0.5   # quick low-quality test of the full episode
+npm run render -- --episode 1-boucle-for --fps 10 --scale 0.5   # quick low-quality test of the full episode
 npm run inspect:episode       # PNGs of key instants of the episode
 npm run verify                # runs every episode code snippet with Python and checks its output
-npm run chapters -- boucle-for   # YouTube chapter list for the description
+npm run chapters -- 1-boucle-for   # YouTube chapter list for the description
 npm run sfx-sampler            # out/sfx-sampler.wav: one of each sound effect
-AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=... npm run voice -- --episode boucle-for   # narration (Azure), lengths, retimed chapters
-npm run voice -- --episode boucle-for --provider piper   # free offline fallback (see requirements-voice.txt), French only
+AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=... npm run voice -- --episode 1-boucle-for   # narration (Azure), lengths, retimed chapters
+npm run voice -- --episode 1-boucle-for --provider piper   # free offline fallback (see requirements-voice.txt), French only
 ```
 
 On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,

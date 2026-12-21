@@ -1,5 +1,5 @@
 // Synthesises the narration, measures it, and writes what the render needs.
-//   node scripts/voice.mjs --episode boucle-for [--provider azure|piper] [--voice <name>] [--out out/voice/<id>]
+//   node scripts/voice.mjs --episode 1-boucle-for [--provider azure|piper] [--voice <name>] [--out out/voice/<id>]
 // azure (default): needs AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. Programming terms are spoken in English.
 // piper: offline and free, but a French-only voice: it cannot say English terms (pip install -r requirements-voice.txt first).
 import { parseArgs } from 'node:util';

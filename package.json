@@ -13,7 +13,7 @@
     "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5",
     "verify": "node scripts/verify-snippets.mjs",
     "chapters": "node scripts/chapters.mjs",
-    "inspect:episode": "node scripts/render.mjs --episode boucle-for --times 3,7.4,12.1,29.1,54.6,105.5,147.1,183.6,190.5,226.4,268.7,293 --scale 0.5",
+    "inspect:episode": "node scripts/render.mjs --episode 1-boucle-for --times 3,7.4,16.3,35.6,64.4,115.2,151.9,188.5,195.3,231.3,264.8,274.7 --scale 0.5",
     "voice": "node scripts/voice.mjs",
     "sfx-sampler": "node scripts/sfx-sampler.mjs"
   },

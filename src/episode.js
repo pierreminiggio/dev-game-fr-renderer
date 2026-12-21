@@ -1,4 +1,6 @@
 // Episode data: validation, the code snippets to check, and the YouTube chapter list. Pure, no I/O.
+import { splitNarration } from './narration.js';
+
 const FORMATS = ['916', '169'];
 const MIN_CHAPTER_SECONDS = 10;
 const EPSILON = 1e-6; // chapter times are decimals: tolerate floating-point noise
@@ -23,6 +25,13 @@ export function validateEpisode(ep) {
 
   chapters.forEach((chapter, i) => {
     const name = chapter.id ?? `#${i + 1}`;
+    // What is said about a piece of code must be said while that code is on screen.
+    const shown = stepsOf(chapter).map((step) => String(step.code ?? '').replace(/\s+/g, ''));
+    for (const part of splitNarration(String(chapter.narration ?? ''))) {
+      if (part.type === 'code' && part.text.includes('(') && !shown.some((code) => code.includes(part.text.replace(/\s+/g, '')))) {
+        errors.push(`Chapter "${name}" talks about \`${part.text}\` but none of its code steps shows it`);
+      }
+    }
     if (!isText(chapter.id)) errors.push(`Chapter #${i + 1} needs an id`);
     if (!isText(chapter.title)) errors.push(`Chapter "${name}" needs a title`);
     if (!isText(chapter.narration)) errors.push(`Chapter "${name}" needs a narration`);

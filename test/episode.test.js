@@ -156,5 +156,25 @@ test('numbers are never listed with commas in the narration: "puis" is used inst
   assert.match(validateEpisode(spokenBad).join('\n'), /puis/);
   const ok = valid();
   ok.chapters[1].narration = 'range(3) donne 0, puis 1, puis 2, et `range(1, 6)` donne 1 à 5';
+  ok.chapters[1].steps[0].code = 'for i in range(1, 6): print(i)';
   assert.deepEqual(validateEpisode(ok), []);
+});
+
+test('a chapter only quotes code that its own slides show', () => {
+  const bad = valid();
+  bad.chapters[1].narration = 'Ici, `range(3)` donne 0, puis 1, puis 2.'; // the slide of this chapter shows print(1)
+  assert.match(validateEpisode(bad).join('\n'), /range\(3\).*none of its code steps/);
+});
+
+test('quoted code is found in a slide whatever the spacing, and plain words need no slide', () => {
+  const ok = valid();
+  ok.chapters[1].narration = 'Avec `range(1,6)` et `for`, on compte.';
+  ok.chapters[1].steps[0].code = 'for i in range(1, 6):\n    print(i)';
+  assert.deepEqual(validateEpisode(ok), []);
+});
+
+test('a chapter without slides cannot quote a call', () => {
+  const bad = valid();
+  bad.chapters[2].narration = 'Retiens `range(3)`.';
+  assert.match(validateEpisode(bad).join('\n'), /"c".*range\(3\)/);
 });
