@@ -178,3 +178,16 @@ test('a chapter without slides cannot quote a call', () => {
   bad.chapters[2].narration = 'Retiens `range(3)`.';
   assert.match(validateEpisode(bad).join('\n'), /"c".*range\(3\)/);
 });
+
+test('ready, when given, must be true or false', () => {
+  for (const ok of [true, false]) {
+    const ep = valid();
+    ep.ready = ok;
+    assert.deepEqual(validateEpisode(ep), []);
+  }
+  for (const bad of ['true', 1, null]) {
+    const ep = valid();
+    ep.ready = bad;
+    assert.match(validateEpisode(ep).join('\n'), /ready/, `ready ${JSON.stringify(bad)} should be refused`);
+  }
+});

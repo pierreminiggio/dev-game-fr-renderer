@@ -14,6 +14,7 @@ export function validateEpisode(ep) {
   if (!isText(ep.id) || !/^[a-z0-9-]+$/.test(ep.id)) errors.push('id is required (lowercase letters, digits and dashes)');
   if (!isText(ep.title)) errors.push('title is required');
   if (!isText(ep.hook)) errors.push('hook is required');
+  if (ep.ready !== undefined && typeof ep.ready !== 'boolean') errors.push('ready must be true or false');
   if (!FORMATS.includes(ep.format)) errors.push('format must be 916 or 169');
   if (ep.terms !== undefined && !(Array.isArray(ep.terms) && ep.terms.every(isText))) errors.push('terms must be a list of words');
   const duration = ep.durationSeconds;

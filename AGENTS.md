@@ -65,6 +65,10 @@ For **every** change, deliver:
   `fr_FR-siwis-medium` is on Piper's commercial-use list, CC BY 4.0, so its credit line must stay in the description).
   Secrets live in GitHub (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) and must never be logged or written to files.
   Pin `piper-tts` in `requirements-voice.txt`; never cache Piper voice files (voices are retrained under the same names).
+- Episode flag `ready` (`true` or `false`, optional, in `episodes/<id>.json`): it tells the **content manager** that the
+  episode is ready to be posted. Set it to `true` only when the episode is finished (script, code steps, timing and credits
+  all reviewed). Absent or `false` means "not ready". The renderer itself ignores it; `validateEpisode` only checks that it
+  is a boolean.
 - Narration writing rules (enforced by tests and `validateEpisode`, so a violation fails `npm test`):
   - Code quoted in a narration goes between backticks. It is shown in colour in the subtitle and read by `code-speech.js`:
     `range(1, 6)` is "range de 1 à 6"; a built-in function or keyword is said in English; a function invented by the author with a

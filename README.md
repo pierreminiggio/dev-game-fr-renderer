@@ -20,3 +20,9 @@ npm run voice -- --episode 1-boucle-for --provider piper   # free offline fallba
 
 On GitHub, use the **Actions** tab: *Tests* (runs automatically), *Inspect frames* (choose instants,
 get PNGs), *Render video* (choose format, fps, size, get the mp4). See `AGENTS.md` for the working rules.
+
+## Episode files
+
+Each episode is a JSON file in `episodes/` (see `episodes/1-boucle-for.json`): hook line, chapters with narration, and the
+code steps with the output they promise. The optional `ready` flag (`true` / `false`) is read by the content manager:
+`true` means the episode is ready to be posted.

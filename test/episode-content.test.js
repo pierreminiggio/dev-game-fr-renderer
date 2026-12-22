@@ -12,6 +12,10 @@ test('the episode is numbered', () => {
   assert.equal(episode.id, '1-boucle-for');
 });
 
+test('the episode is flagged ready for the content manager', () => {
+  assert.equal(episode.ready, true);
+});
+
 test('the hook talks about copying the same line 5 times, like the first slide', () => {
   assert.match(episode.hook, /5 fois/);
   const first = episode.chapters[0].steps[0];
