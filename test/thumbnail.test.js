@@ -20,3 +20,9 @@ test('a missing field or an unknown pose is an error', () => {
   assert.throws(() => thumbnailSpec({}), /thumbnail/);
   assert.throws(() => thumbnailSpec({ thumbnail: { number: 1, label: 'L', keyword: 'k', output: 'o', tagline: 't', pose: 'fly' } }), /pose/);
 });
+
+test('the thumbnail is set in Roboto and Roboto Mono', () => {
+  const page = readFileSync(new URL('../public/thumbnail.html', import.meta.url), 'utf8');
+  assert.match(page, /family=Roboto\+Mono:wght@700&family=Roboto:wght@500;900/);
+  assert.doesNotMatch(page, /Rubik|JetBrains/);
+});
