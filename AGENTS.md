@@ -69,6 +69,9 @@ For **every** change, deliver:
   episode is ready to be posted. Set it to `true` only when the episode is finished (script, code steps, timing and credits
   all reviewed). Absent or `false` means "not ready". The renderer itself ignores it; `validateEpisode` only checks that it
   is a boolean.
+- The artifact of `render.yml` is **flat**: `scripts/collect-artifact.mjs` copies `video.mp4` and `description.txt` into `out/publish/`
+  and only those files are uploaded. The content manager's downloader package loses files that sit in sub-folders of an artifact.
+  Never upload `out/voice/...` or any other nested path; a test checks the workflow.
 - Narration writing rules (enforced by tests and `validateEpisode`, so a violation fails `npm test`):
   - Code quoted in a narration goes between backticks. It is shown in colour in the subtitle and read by `code-speech.js`:
     `range(1, 6)` is "range de 1 à 6"; a built-in function or keyword is said in English; a function invented by the author with a

@@ -79,9 +79,12 @@ jobs:
           if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
           if [ -n "$EPISODE" ] && [ "$PROVIDER" != "none" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
           node scripts/render.mjs "${args[@]}"
+      - name: Collect the files to publish (flat, because the downloader of the content manager loses sub-folders)
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: node scripts/collect-artifact.mjs --episode "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:
           name: dev-game-fr-video
-          path: |
-            out/video.mp4
-            out/voice/*/description.txt
+          path: out/publish/*
+          if-no-files-found: error
