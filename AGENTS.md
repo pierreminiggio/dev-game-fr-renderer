@@ -25,7 +25,9 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 - `scripts/voice.mjs`, `scripts/sfx-sampler.mjs`, `scripts/lib/assemble-audio.mjs` — synthesise and measure the narration; write a sampler of the sound effects; build the audio track.
 - `.github/workflows/` — `test.yml` (unit tests), `verify-episodes.yml` (episode code runs and prints what it promises),
   `voice.yml` (listen to the sound effects, synthesise and measure the narration), `inspect.yml` (PNG of chosen instants),
-  `render.yml` (full video with sound).
+  `render.yml` (full video with sound), `thumbnail.yml` (thumbnail alone), `metadata.yml` (title, description, subtitles alone).
+- `src/metadata.js`, `src/subtitles.js` — title and description (from the episode's `seo` entry; a description has no `<` or `>`), SRT from the
+  narration. `src/thumbnail.js`, `src/thumbnail-page.js`, `public/thumbnail.html`, `scripts/thumbnail.mjs` — thumbnail (from `thumbnail`).
 
 Commands: `npm ci`, `npm test`, `npm run verify` (needs Python 3), `npm run chapters -- <episode-id>`. Node 22.
 
@@ -62,14 +64,15 @@ For **every** change, deliver:
 - Narration: default provider is Azure AI Speech with a *multilingual* French voice, because only those can say English
   programming terms inside a French sentence (`<lang xml:lang="en-US">`, see `src/speech.js`). The list of terms is
   `DEFAULT_TERMS`, extended per episode with `terms`. Piper stays as a free offline fallback (French only, no English terms;
-  `fr_FR-siwis-medium` is on Piper's commercial-use list, CC BY 4.0, so its credit line must stay in the description).
+  `fr_FR-siwis-medium` is on Piper's commercial-use list, CC BY 4.0, so it needs attribution. The description never mentions the voice:
+  `voice.mjs` prints the attribution as a warning, and it must be published elsewhere if a Piper video is posted).
   Secrets live in GitHub (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) and must never be logged or written to files.
   Pin `piper-tts` in `requirements-voice.txt`; never cache Piper voice files (voices are retrained under the same names).
 - Episode flag `ready` (`true` or `false`, optional, in `episodes/<id>.json`): it tells the **content manager** that the
   episode is ready to be posted. Set it to `true` only when the episode is finished (script, code steps, timing and credits
   all reviewed). Absent or `false` means "not ready". The renderer itself ignores it; `validateEpisode` only checks that it
   is a boolean.
-- The artifact of `render.yml` is **flat**: `scripts/collect-artifact.mjs` copies `video.mp4` and `description.txt` into `out/publish/`
+- The artifact of `render.yml` is **flat**: `scripts/collect-artifact.mjs` copies `video.mp4`, `thumbnail.jpg`, `title.txt`, `description.txt` and `subtitles.srt` into `out/publish/`
   and only those files are uploaded. The content manager's downloader package loses files that sit in sub-folders of an artifact.
   Never upload `out/voice/...` or any other nested path; a test checks the workflow.
 - Narration writing rules (enforced by tests and `validateEpisode`, so a violation fails `npm test`):

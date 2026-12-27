@@ -1,0 +1,59 @@
+# Writes only the title, description and subtitles of an episode. The narration is synthesised to measure the timings.
+name: Video texts
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode id (file in episodes/)
+        default: '2-boucle-while'
+      provider:
+        description: Voice used to measure the timings. Use the same as for the render
+        type: choice
+        options: ['azure', 'piper']
+        default: 'azure'
+      voice:
+        description: Voice name. Leave empty for the provider default
+        default: ''
+      cta:
+        description: First line of the description. Leave empty for the default
+        default: ''
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.provider == 'piper' }}
+        with:
+          python-version: '3.12'
+      - name: Piper voice (offline provider only)
+        if: ${{ inputs.provider == 'piper' }}
+        env:
+          VOICE: ${{ inputs.voice || 'fr_FR-siwis-medium' }}
+        run: |
+          pip install -r requirements-voice.txt
+          python3 -m piper.download_voices "$VOICE" --data-dir voices
+      - name: Narration
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          EPISODE: ${{ inputs.episode }}
+          PROVIDER: ${{ inputs.provider }}
+          VOICE: ${{ inputs.voice }}
+          CTA: ${{ inputs.cta }}
+        run: |
+          args=(--episode "$EPISODE" --provider "$PROVIDER" --cta "$CTA")
+          if [ -n "$VOICE" ]; then args+=(--voice "$VOICE"); fi
+          node scripts/voice.mjs "${args[@]}"
+      - name: Collect the files to publish
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: node scripts/collect-artifact.mjs --episode "$EPISODE" --only metadata
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texts-${{ inputs.episode }}
+          path: out/publish/*
+          if-no-files-found: error

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { voiceJobs, piperArgs, voiceReport, descriptionText, resolveVoice } from '../src/voice.js';
+import { voiceJobs, piperArgs, voiceReport, voiceCredits, resolveVoice } from '../src/voice.js';
 import { retimeEpisode } from '../src/retime.js';
 
 const episode = () => ({
@@ -34,17 +34,6 @@ test('voiceReport is a markdown table with the narration length of each chapter 
   assert.match(report, /hook.*3\.0/i);
 });
 
-test('descriptionText gives the chapter list then the voice credit', () => {
-  const text = descriptionText(episode(), { voice: 'fr_FR-siwis-medium' });
-  assert.ok(text.startsWith('0:00 Alpha\n0:40 Beta\n1:40 Gamma'));
-  assert.match(text, /SIWIS/);
-  assert.match(text, /CC BY 4\.0/);
-});
-
-test('descriptionText asks to check the licence of any other voice', () => {
-  assert.match(descriptionText(episode(), { voice: 'fr_FR-upmc-medium' }), /licence.*fr_FR-upmc-medium/i);
-});
-
 test('resolveVoice picks a default voice for each provider', () => {
   assert.deepEqual(resolveVoice({ provider: 'azure' }), { provider: 'azure', voice: 'fr-FR-RemyMultilingualNeural' });
   assert.deepEqual(resolveVoice({ provider: 'piper' }), { provider: 'piper', voice: 'fr_FR-siwis-medium' });
@@ -52,8 +41,9 @@ test('resolveVoice picks a default voice for each provider', () => {
   assert.throws(() => resolveVoice({ provider: 'robot' }), /provider/i);
 });
 
-test('an Azure voice needs no dataset credit, only a mention of the synthetic voice', () => {
-  const text = descriptionText(episode(), { provider: 'azure', voice: 'fr-FR-RemyMultilingualNeural' });
-  assert.match(text, /Azure/);
-  assert.doesNotMatch(text, /SIWIS/);
+
+test('a Piper voice has an attribution to keep, an Azure voice has none', () => {
+  assert.match(voiceCredits({ provider: 'piper', voice: 'fr_FR-siwis-medium' }), /CC BY 4\.0/);
+  assert.match(voiceCredits({ provider: 'piper', voice: 'fr_FR-upmc-medium' }), /licence/);
+  assert.equal(voiceCredits({ provider: 'azure', voice: 'x' }), null);
 });

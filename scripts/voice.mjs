@@ -6,17 +6,19 @@ import { parseArgs } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
-import { voiceJobs, piperArgs, resolveVoice, voiceReport, descriptionText } from '../src/voice.js';
+import { voiceJobs, piperArgs, resolveVoice, voiceReport, voiceCredits } from '../src/voice.js';
 import { toSsml, episodeTerms } from '../src/speech.js';
 import { plainNarration } from '../src/narration.js';
 import { synthesizeAzure } from '../src/azure-tts.js';
+import { descriptionText, titleText } from '../src/metadata.js';
+import { subtitlesSrt } from '../src/subtitles.js';
 import { retimeEpisode } from '../src/retime.js';
 import { wavInfo } from '../src/wav.js';
 
 const { values } = parseArgs({
   options: {
     episode: { type: 'string' }, provider: { type: 'string', default: 'azure' }, voice: { type: 'string' },
-    'data-dir': { type: 'string', default: 'voices' }, out: { type: 'string' },
+    'data-dir': { type: 'string', default: 'voices' }, out: { type: 'string' }, cta: { type: 'string', default: '' },
   },
 });
 if (!values.episode || !/^[a-z0-9-]+$/.test(values.episode)) throw new Error('Usage: node scripts/voice.mjs --episode <id>');
@@ -54,7 +56,11 @@ for (const job of voiceJobs(episode)) {
 
 const retimed = retimeEpisode(episode, durations);
 const report = voiceReport(episode, retimed, durations);
-const description = descriptionText(retimed, { voice, provider });
+const description = descriptionText(retimed, { cta: values.cta });
+writeFileSync(path.join(outDir, 'title.txt'), `${titleText(retimed)}\n`);
+writeFileSync(path.join(outDir, 'subtitles.srt'), subtitlesSrt(retimed, durations));
+const credits = voiceCredits({ provider, voice });
+if (credits) console.warn(`Attribution required by the voice (not added to the description): ${credits}`);
 writeFileSync(path.join(outDir, 'durations.json'), `${JSON.stringify(durations, null, 2)}\n`);
 writeFileSync(path.join(outDir, 'report.md'), `${report}\n`);
 writeFileSync(path.join(outDir, 'description.txt'), `${description}\n`);

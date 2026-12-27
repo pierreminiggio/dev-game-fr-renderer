@@ -1,0 +1,32 @@
+# Renders only the thumbnail of an episode.
+name: Render thumbnail
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode id (file in episodes/)
+        default: '2-boucle-while'
+jobs:
+  thumbnail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Thumbnail
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: node scripts/thumbnail.mjs --episode "$EPISODE"
+      - name: Collect the files to publish
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: node scripts/collect-artifact.mjs --episode "$EPISODE" --only thumbnail
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thumbnail-${{ inputs.episode }}
+          path: out/publish/*
+          if-no-files-found: error

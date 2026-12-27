@@ -1,5 +1,4 @@
-// Voice synthesis helpers (Piper): what to say, how to call Piper, a report, and the YouTube description.
-import { chapterMarkers } from './episode.js';
+// Voice synthesis helpers (Piper): what to say, how to call Piper, a report, and the credits a voice requires.
 import { introDelay } from './timeline.js';
 
 /** The texts to synthesise: the hook line, then one narration per chapter (the `spoken` text if there is one). */
@@ -38,17 +37,9 @@ export function voiceReport(episode, retimed, durations) {
   ].join('\n');
 }
 
-const CREDITS = {
-  'fr_FR-siwis-medium': [
-    'Voix : Piper fr_FR-siwis-medium, jeu de données SIWIS (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)',
-    'Jeu de données Hi-Fi TTS (CC BY 4.0)',
-  ],
+/** Attribution owed for a voice. It is not part of the description; null when nothing is required. */
+export const voiceCredits = ({ provider, voice }) => {
+  if (provider !== 'piper') return null;
+  if (voice === 'fr_FR-siwis-medium') return 'Piper fr_FR-siwis-medium, SIWIS dataset (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)';
+  return `Piper ${voice}: check the licence of this voice before publishing.`;
 };
-
-/** Chapters for the YouTube description, then the voice credit. */
-export function descriptionText(episode, { voice, provider = 'piper' }) {
-  const credit = provider === 'azure'
-    ? [`Voix : synthèse vocale Azure AI Speech (${voice}).`]
-    : CREDITS[voice] ?? [`Voix : Piper ${voice}. Vérifie la licence de la voix ${voice} avant de publier.`];
-  return [chapterMarkers(episode), '', ...credit].join('\n');
-}

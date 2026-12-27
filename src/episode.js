@@ -111,7 +111,7 @@ function compareEndless({ id, expect }, result) {
   return `Step "${id}": expected it to only print "${expect.infinite}" forever`;
 }
 
-const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 /** The chapter list to paste in the YouTube description. */
 export const chapterMarkers = (ep) => ep.chapters.map((c) => `${clock(c.start)} ${c.title}`).join('\n');

@@ -132,5 +132,35 @@
       "start": 290,
       "narration": "Récap : `while` répète tant que la condition est vraie, et il faut la faire évoluer. Dans le prochain épisode : la condition `if`."
     }
-  ]
+  ],
+  "seo": {
+    "summary": "Boucle while en Python : un tutoriel en français pour débutants. Apprends à répéter du code tant qu’une condition est vraie, à éviter la boucle infinie et à choisir entre for et while.",
+    "points": [
+      "écrire une boucle while avec une condition",
+      "faire un compteur et un compte à rebours",
+      "éviter la boucle infinie",
+      "choisir entre for et while",
+      "résoudre un exercice avec une boucle while"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 2,
+    "label": "La boucle",
+    "keyword": "while",
+    "output": "0 0 0 0 0 0…",
+    "tagline": "Elle ne s’arrête jamais ?!",
+    "pose": "cheer",
+    "screen": [
+      "while i < 3:",
+      "    print(i)",
+      "0",
+      "0",
+      "0"
+    ]
+  }
 }

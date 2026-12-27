@@ -13,6 +13,7 @@ npm run render -- --episode 1-boucle-for --fps 10 --scale 0.5   # quick low-qual
 npm run inspect:episode       # PNGs of key instants of the episode
 npm run verify                # runs every episode code snippet with Python and checks its output
 npm run chapters -- 1-boucle-for   # YouTube chapter list for the description
+node scripts/thumbnail.mjs --episode 1-boucle-for   # out/thumbnail.jpg (needs Chromium)
 npm run sfx-sampler            # out/sfx-sampler.wav: one of each sound effect
 AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=... npm run voice -- --episode 1-boucle-for   # narration (Azure), lengths, retimed chapters
 npm run voice -- --episode 1-boucle-for --provider piper   # free offline fallback (see requirements-voice.txt), French only

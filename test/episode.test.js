@@ -191,3 +191,7 @@ test('ready, when given, must be true or false', () => {
     assert.match(validateEpisode(ep).join('\n'), /ready/, `ready ${JSON.stringify(bad)} should be refused`);
   }
 });
+
+test('a chapter starting just before a minute never reads 0:60', () => {
+  assert.equal(chapterMarkers({ chapters: [{ title: 'A', start: 59.7 }] }), '0:59 A');
+});

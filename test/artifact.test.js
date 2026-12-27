@@ -42,3 +42,36 @@ test('the render workflow uploads a flat artifact: files at the root, no sub-fol
   assert.match(workflow, /scripts\/collect-artifact\.mjs/);
   assert.match(upload, /if-no-files-found:\s*error/);
 });
+
+const all = () => true;
+const names = (only) => publishFiles({ episode: '1-boucle-for', exists: all, only }).map((f) => f.to.replace('out/publish/', ''));
+
+test('an episode render publishes the video, the thumbnail and the texts', () => {
+  assert.deepEqual(names(), ['video.mp4', 'thumbnail.jpg', 'title.txt', 'description.txt', 'subtitles.srt']);
+});
+
+test('the thumbnail and the texts can be published alone', () => {
+  assert.deepEqual(names('thumbnail'), ['thumbnail.jpg']);
+  assert.deepEqual(names('metadata'), ['title.txt', 'description.txt', 'subtitles.srt']);
+  assert.throws(() => publishFiles({ episode: '1-boucle-for', exists: has(), only: 'thumbnail' }), /thumbnail/);
+  assert.throws(() => publishFiles({ episode: '1-boucle-for', exists: has(), only: 'metadata' }), /title/);
+});
+
+const workflow = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), 'utf8');
+
+test('every workflow that writes a description takes the call to action, through env', () => {
+  for (const name of ['render', 'voice', 'metadata']) {
+    assert.match(workflow(name), /\n      cta:\n/, name);
+    assert.match(workflow(name), /CTA: \$\{\{ inputs\.cta \}\}/, name);
+    assert.match(workflow(name), /--cta "\$CTA"/, name);
+  }
+});
+
+test('the thumbnail and metadata workflows upload a flat artifact without rendering the video', () => {
+  for (const name of ['thumbnail', 'metadata']) {
+    assert.match(workflow(name), /path: out\/publish\/\*/, name);
+    assert.match(workflow(name), new RegExp(`--only ${name}`), name);
+    assert.doesNotMatch(workflow(name), /render\.mjs/, name);
+  }
+  assert.match(workflow('render'), /scripts\/thumbnail\.mjs/);
+});

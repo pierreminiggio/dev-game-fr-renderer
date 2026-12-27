@@ -140,5 +140,28 @@
       "start": 290,
       "narration": "Récap : `for` répète un bloc, `range` donne les nombres, et l’indentation compte. Dans le prochain épisode : la boucle `while`."
     }
-  ]
+  ],
+  "seo": {
+    "summary": "Boucle for en Python : un tutoriel en français pour débutants. Apprends à répéter du code avec for et range(), à parcourir une liste et à éviter l’erreur d’indentation (IndentationError).",
+    "points": [
+      "écrire ta première boucle for en Python",
+      "utiliser la fonction range()",
+      "parcourir une liste",
+      "corriger une IndentationError",
+      "additionner des nombres avec une boucle"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 1,
+    "label": "La boucle",
+    "keyword": "for",
+    "output": "0  1  2",
+    "tagline": "Arrête de copier-coller !",
+    "pose": "wave"
+  }
 }

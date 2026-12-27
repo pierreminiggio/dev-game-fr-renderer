@@ -26,6 +26,9 @@ on:
       scale:
         description: Size factor (1 = 1080p)
         default: '1'
+      cta:
+        description: First line of the description. Leave empty for the default
+        default: ''
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -62,8 +65,9 @@ jobs:
           EPISODE: ${{ inputs.episode }}
           PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
+          CTA: ${{ inputs.cta }}
         run: |
-          args=(--episode "$EPISODE" --provider "$PROVIDER")
+          args=(--episode "$EPISODE" --provider "$PROVIDER" --cta "$CTA")
           if [ -n "$VOICE" ]; then args+=(--voice "$VOICE"); fi
           node scripts/voice.mjs "${args[@]}"
       - name: Render
@@ -79,6 +83,11 @@ jobs:
           if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
           if [ -n "$EPISODE" ] && [ "$PROVIDER" != "none" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
           node scripts/render.mjs "${args[@]}"
+      - name: Thumbnail
+        if: ${{ inputs.episode != '' }}
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: node scripts/thumbnail.mjs --episode "$EPISODE"
       - name: Collect the files to publish (flat, because the downloader of the content manager loses sub-folders)
         env:
           EPISODE: ${{ inputs.episode }}

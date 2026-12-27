@@ -14,6 +14,9 @@ on:
       voice:
         description: Voice name. Leave empty for the provider default
         default: ''
+      cta:
+        description: First line of the description. Leave empty for the default
+        default: ''
 jobs:
   sounds:
     runs-on: ubuntu-latest
@@ -52,8 +55,9 @@ jobs:
           EPISODE: ${{ inputs.episode }}
           PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
+          CTA: ${{ inputs.cta }}
         run: |
-          args=(--episode "$EPISODE" --provider "$PROVIDER")
+          args=(--episode "$EPISODE" --provider "$PROVIDER" --cta "$CTA")
           if [ -n "$VOICE" ]; then args+=(--voice "$VOICE"); fi
           node scripts/voice.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
