@@ -1,0 +1,136 @@
+{
+  "id": "2-boucle-while",
+  "ready": false,
+  "title": "Boucle while en Python : répéter sans savoir combien de fois",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Et si tu ne sais pas combien de fois il faut répéter ?",
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Tu as 10 euros, et tu veux les doubler jusqu’à dépasser 100. Combien de fois faut-il le faire ? Sans le savoir à l’avance, on recopie la ligne en comptant à la main.",
+      "steps": [
+        {
+          "id": "probleme-copie",
+          "code": "montant = 10\nmontant = montant * 2\nmontant = montant * 2\nmontant = montant * 2\nmontant = montant * 2\nprint(montant)",
+          "expect": {
+            "stdout": "160"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "title": "La solution : une boucle while",
+      "start": 30,
+      "narration": "Avec une boucle `while`, Python répète tant que la condition est vraie. Ici, tant que le montant est inférieur à 100, on le double. Dès que ce n’est plus vrai, la boucle s’arrête.",
+      "steps": [
+        {
+          "id": "while-doubler",
+          "code": "montant = 10\nwhile montant < 100:\n    montant = montant * 2\nprint(montant)",
+          "expect": {
+            "stdout": "160"
+          }
+        }
+      ]
+    },
+    {
+      "id": "premiere-boucle",
+      "title": "Ta première boucle while",
+      "start": 80,
+      "narration": "Voici un compteur. La variable `i` commence à 0. Tant qu’elle est inférieure à 3, on l’affiche, puis on lui ajoute 1. On obtient 0, puis 1, puis 2, comme avec `range` dans l’épisode sur la boucle `for`.",
+      "steps": [
+        {
+          "id": "compteur",
+          "code": "i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compte-a-rebours",
+      "title": "Compte à rebours",
+      "start": 125,
+      "narration": "On peut aussi compter à l’envers. La ligne sans décalage n’est exécutée qu’une fois, après la boucle.",
+      "steps": [
+        {
+          "id": "rebours",
+          "code": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Décollage !\")",
+          "expect": {
+            "stdout": "3\n2\n1\nDécollage !"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boucle-infinie",
+      "title": "Le piège : la boucle infinie",
+      "start": 155,
+      "narration": "Attention au piège : si tu oublies d’ajouter 1, la variable `i` reste à 0, la condition reste vraie, et la boucle ne s’arrête jamais. Il faut alors arrêter le programme de force. La solution : toujours modifier la variable de la condition.",
+      "steps": [
+        {
+          "id": "infinie-erreur",
+          "code": "i = 0\nwhile i < 3:\n    print(i)",
+          "expect": {
+            "infinite": "0"
+          }
+        },
+        {
+          "id": "infinie-correction",
+          "code": "i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-ou-while",
+      "title": "for ou while ?",
+      "start": 210,
+      "narration": "Alors, `for` ou `while` ? Si tu connais le nombre de tours, prends `for`. Si tu attends qu’une condition change, prends `while`.",
+      "steps": [
+        {
+          "id": "avec-for",
+          "code": "for i in range(3):\n    print(i)",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        },
+        {
+          "id": "avec-while",
+          "code": "i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1",
+          "expect": {
+            "stdout": "0\n1\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : dépasser 50",
+      "start": 255,
+      "narration": "À toi de jouer : additionne 1, puis 2, puis 3, jusqu’à ce que le total dépasse 50. Affiche le dernier nombre ajouté et le total. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "defi-total",
+          "code": "total = 0\ni = 0\nwhile total <= 50:\n    i = i + 1\n    total = total + i\nprint(i, total)",
+          "expect": {
+            "stdout": "10 55"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 290,
+      "narration": "Récap : `while` répète tant que la condition est vraie, et il faut la faire évoluer. Dans le prochain épisode : la condition `if`."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 
 - `src/timeline.js` — the video as a pure function of time (`computeFrame(t)`); no THREE, no DOM.
 - `src/framing.js`, `src/render-plan.js`, `src/static-path.js`, `src/screen.js` — small pure helpers.
-- `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise).
+- `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise: `stdout`, `error`, or `infinite` for a loop that never ends).
 - `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
 - `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
 - `src/narration.js`, `src/code-speech.js` — inline code in narration (between backticks) and how it is read aloud.
@@ -95,7 +95,7 @@ For **every** change, deliver:
   for its code steps (`scheduleErrors` checks it, in tests and in `npm run verify`).
 - On-screen text is French with typographic apostrophes (’).
 - Tutorial code is never written only in a script or a scene: every code step lives in `episodes/<id>.json` with its
-  expected `stdout` (or expected `error`), and `npm run verify` must pass. Episodes must also satisfy the YouTube chapter
+  expected `stdout` (or expected `error`, or the line printed forever in `infinite`), and `npm run verify` must pass. Episodes must also satisfy the YouTube chapter
   rules (at least 3 chapters, first at 0:00, each at least 10 seconds).
 - GitHub Actions: pass workflow inputs through `env:` variables, never directly inside `run:` scripts.
 - Keep functions small and name things after the video (selfie, jump, seat, screen), not after the implementation.

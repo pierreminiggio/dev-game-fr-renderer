@@ -7,6 +7,10 @@ export const LINE_DELAY = 0.3; // delay between output lines
 export const HOOK_AT = 0.3; // the hook line starts at this instant
 export const NARRATION_LEAD = 0.4; // a chapter's narration starts this long after the chapter starts
 const SPEECH_CPS = 14; // characters spoken per second, used until the real audio is measured
+export const INFINITE_SECONDS = 4; // an endless program runs this long on screen, then is stopped
+const INFINITE_RATE = 20; // lines counted per second while it runs
+const INFINITE_VISIBLE = 4; // lines shown before the counter takes over
+const STOPPED = '■ Arrêt forcé (KeyboardInterrupt)';
 const LEAD_IN = 0.6; // pause before typing starts
 const RUN_DELAY = 0.6; // pause between the last typed character and the run
 const HOLD = 2.5; // how long the result stays before the next step
@@ -15,7 +19,17 @@ const PAUSE_AFTER_SPEECH = 0.8; // silence between the narration and the countdo
 const COUNTDOWN_LEAD = 0.4; // pause between "go" and the first typed character
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const outputLines = (expect) => (expect.error !== undefined ? [expect.error] : expect.stdout.split('\n'));
+const outputLines = (expect) => {
+  if (expect.infinite !== undefined) return [expect.infinite];
+  return expect.error !== undefined ? [expect.error] : expect.stdout.split('\n');
+};
+
+function endlessOutput(line, elapsed) {
+  const count = Math.floor(elapsed * INFINITE_RATE) + 1;
+  const shown = Array(Math.min(count, INFINITE_VISIBLE)).fill(line);
+  if (count > INFINITE_VISIBLE) shown.push(`… déjà ${count} fois`);
+  return shown;
+}
 
 export const estimateSpeechSeconds = (text) => text.length / SPEECH_CPS;
 /** The measured narration length (set by retimeEpisode), or an estimate from the spoken text. */
@@ -37,12 +51,13 @@ export function layoutSteps(steps, { from, speechEnd }) {
     const typeStart = countdown ? countdownEnd + COUNTDOWN_LEAD : cursor + LEAD_IN;
     const typeEnd = typeStart + step.code.length / TYPING_CPS;
     const runAt = typeEnd + RUN_DELAY;
-    const outputEnd = runAt + lines.length * LINE_DELAY;
+    const stopAt = step.expect.infinite !== undefined ? runAt + INFINITE_SECONDS : null;
+    const outputEnd = stopAt ?? runAt + lines.length * LINE_DELAY;
     const end = outputEnd + HOLD;
     cursor = end;
     return {
       id: step.id, code: step.code, filename: step.filename ?? 'main.py', isError: step.expect.error !== undefined, lines,
-      countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, runAt, outputEnd, end,
+      countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, runAt, stopAt, outputEnd, end,
     };
   });
 }
@@ -85,7 +100,14 @@ export function computeEpisodeFrame(timeline, time) {
   if (step) {
     const typedCount = clamp(Math.floor((t - step.typeStart) * TYPING_CPS), 0, step.code.length);
     const shown = t >= step.runAt ? Math.min(step.lines.length, Math.floor((t - step.runAt) / LINE_DELAY) + 1) : 0;
-    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output: step.lines.slice(0, shown), isError: step.isError && shown > 0 };
+    let output = step.lines.slice(0, shown);
+    let isError = step.isError && shown > 0;
+    if (step.stopAt !== null && t >= step.runAt) {
+      isError = t >= step.stopAt;
+      output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
+      if (isError) output.push(STOPPED);
+    }
+    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError };
     if (step.countdown && t >= step.countdownStart && t < step.countdownEnd) {
       countdown = { number: Math.ceil(step.countdownEnd - t - 1e-9), total: step.countdown };
     }

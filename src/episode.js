@@ -61,9 +61,12 @@ export function validateEpisode(ep) {
         errors.push(`Step "${step.id}" countdown must be a whole number of seconds from 1 to 10`);
       }
       const expect = step.expect ?? {};
-      const given = ['stdout', 'error'].filter((k) => expect[k] !== undefined);
+      const given = ['stdout', 'error', 'infinite'].filter((k) => expect[k] !== undefined);
       if (given.length !== 1 || typeof expect[given[0]] !== 'string') {
-        errors.push(`Step "${step.id}" needs exactly one of stdout or error in expect`);
+        errors.push(`Step "${step.id}" needs exactly one of stdout or error (or infinite) in expect`);
+      }
+      if (expect.infinite !== undefined && !(isText(expect.infinite) && !expect.infinite.includes('\n'))) {
+        errors.push(`Step "${step.id}" infinite must be the single line that is printed forever`);
       }
     }
   }
@@ -85,6 +88,7 @@ const normalize = (s) => s.replace(/\r\n/g, '\n').trimEnd();
  */
 export function compareOutput(snippet, result) {
   const id = snippet.id;
+  if (snippet.expect.infinite !== undefined) return compareEndless(snippet, result);
   if (result.error) return `Step "${id}": could not run Python (${result.error.message})`;
   const stderr = (result.stderr ?? '').trim();
   const { stdout, error } = snippet.expect;
@@ -97,6 +101,14 @@ export function compareOutput(snippet, result) {
   const got = normalize(result.stdout ?? '');
   if (got !== normalize(stdout)) return `Step "${id}": expected output\n${normalize(stdout)}\nbut got\n${got}`;
   return null;
+}
+
+// Python is killed by the timeout (or by the output limit): that is the expected outcome.
+function compareEndless({ id, expect }, result) {
+  if (!['ETIMEDOUT', 'ENOBUFS'].includes(result.error?.code)) return `Step "${id}": the code should never end, but it did`;
+  const complete = (result.stdout ?? '').replace(/\r\n/g, '\n').split('\n').slice(0, -1); // the last piece may be cut
+  if (complete.length >= 2 && complete.every((line) => line === expect.infinite)) return null;
+  return `Step "${id}": expected it to only print "${expect.infinite}" forever`;
 }
 
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;

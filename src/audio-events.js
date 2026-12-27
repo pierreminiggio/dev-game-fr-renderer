@@ -1,6 +1,8 @@
 // Which sound plays when: derived from the episode timeline, so sound and picture can never drift apart.
 import { TYPING_CPS, LINE_DELAY } from './episode-timeline.js';
 
+export const TYPING_GAIN = 0.3; // about -10 dB: the keys must stay well under the voice
+
 export function audioEvents(timeline) {
   const delay = timeline.intro.delay;
   const events = [
@@ -15,10 +17,13 @@ export function audioEvents(timeline) {
     }
     [...step.code].forEach((char, i) => {
       const type = char === '\n' ? 'enter' : char === ' ' ? 'space' : 'key';
-      events.push({ time: step.typeStart + i / TYPING_CPS, type });
+      events.push({ time: step.typeStart + i / TYPING_CPS, type, gain: TYPING_GAIN });
     });
     events.push({ time: step.runAt, type: 'enter' });
-    if (step.isError) events.push({ time: step.runAt, type: 'error' });
+    if (step.stopAt !== null) {
+      for (let t = step.runAt; t < step.stopAt; t += LINE_DELAY) events.push({ time: t, type: 'tick' });
+      events.push({ time: step.stopAt, type: 'error' });
+    } else if (step.isError) events.push({ time: step.runAt, type: 'error' });
     else {
       step.lines.forEach((_, i) => events.push({ time: step.runAt + i * LINE_DELAY, type: 'tick' }));
       events.push({ time: step.outputEnd, type: 'ding', gain: 0.6 });

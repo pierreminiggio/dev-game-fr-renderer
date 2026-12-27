@@ -5,7 +5,7 @@ on:
     inputs:
       episode:
         description: Episode id (file in episodes/)
-        default: '1-boucle-for'
+        default: '2-boucle-while'
       provider:
         description: Voice provider (azure needs the AZURE_SPEECH_KEY and AZURE_SPEECH_REGION secrets)
         type: choice

@@ -24,7 +24,11 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     continue;
   }
   for (const snippet of collectSnippets(episode)) {
-    const result = spawnSync(python, ['-I', '-'], { input: snippet.code, encoding: 'utf8', timeout: 10_000, env });
+    const endless = snippet.expect.infinite !== undefined;
+    // -u: unbuffered, so the lines printed before the program is killed are captured
+    const result = spawnSync(python, ['-I', '-u', '-'], {
+      input: snippet.code, encoding: 'utf8', timeout: endless ? 1_000 : 10_000, maxBuffer: 1024 * 1024, env,
+    });
     const problem = compareOutput(snippet, result);
     if (problem) {
       problems += 1;
