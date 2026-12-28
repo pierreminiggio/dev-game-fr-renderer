@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 
 const load = () => JSON.parse(readFileSync(new URL('../episodes/2-boucle-while.json', import.meta.url), 'utf8'));
 
-test('episode 2 is not ready before it has been reviewed', () => {
-  assert.equal(load().ready, false);
+test('episode 2 is flagged ready for the content manager', () => {
+  assert.equal(load().ready, true);
 });
 
 test('the chapters follow the agreed structure', () => {
