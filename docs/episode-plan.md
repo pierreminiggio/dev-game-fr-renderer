@@ -2,7 +2,7 @@
 
 Follows episodes 1 (`for`) and 2 (`while`). Each episode only uses what earlier ones have taught.
 
-Same format as before: 16:9, about 5 minutes, about 8 chapters
+Same format as before: 16:9, about 8 chapters (roughly 2 minutes once timed on the narration, like episodes 1 and 2)
 (problem → solution → first example → variations → classic trap → challenge with `countdown: 3` → recap announcing the next one).
 
 | # | File id | Title | Engine work first |
@@ -20,15 +20,14 @@ Same format as before: 16:9, about 5 minutes, about 8 chapters
 
 ## Engine work (each one with TDD, before writing the episode that needs it)
 
-- **A. Operators read aloud.** `code-speech.js` drops `<`, `>=`, `==`, `!=`, `%`, `=`. Today `age >= 18` is read "age 18".
-- **B. `input()` support.** `verify-snippets.mjs` sends the code on stdin, so `input()` raises `EOFError`. Steps need
-  the typed answers (for example `stdin`), the verifier must feed them, and the screen must show them being typed.
+- **A. Operators read aloud.** Done: `age >= 18` is read "age supérieur ou égal à 18", and `=` and `==` sound different.
+- **B. `input()` support.** Done: a step lists its answers in `stdin`, and its `stdout` shows them as a terminal would.
 - **C. Methods read aloud.** `notes.append(12)` is read entirely in French; `append`, `upper` and `items` should be English.
 - **D. f-strings read aloud.** `f"Salut {prenom}"` is read "f Salut {prenom}".
 - **E. New keywords.** `try` and `except` are missing from `KEYWORDS` (colouring and accent) and `DEFAULT_TERMS`.
   Add `KeyError` and `IndexError` too (for episodes 7 and 10).
 
-## 3. La condition if
+## 3. La condition if (written, awaiting review)
 
 - **Hook:** « Et si ton programme devait prendre une décision ? »
 - **Chapters:** le problème · `if` · `else` · comparer (`==`, `<`, `>=`) · `elif` · le piège : `=` au lieu de `==` · défi · récap
@@ -43,17 +42,18 @@ for i in range(1, 5):
 ```
 Output: `1 impair / 2 pair / 3 impair / 4 pair`
 
-## 4. input()
+## 4. input() (written, awaiting review)
 
 - **Hook:** « Jusqu’ici, ton programme ne t’écoute pas. »
 - **Chapters:** le problème · `input` · garder la réponse · le piège : la réponse est du texte (`TypeError`) · `int` · avec un `if` · défi · récap
-- **Challenge:** demander l’âge et afficher l’âge dans 10 ans.
+- **Challenge:** demander deux nombres et afficher leur total (l’âge dans 10 ans sert déjà d’exemple).
 
 ```python
-age = int(input("Ton âge ? "))
-print("Dans 10 ans :", age + 10)
+a = int(input("Nombre 1 ? "))
+b = int(input("Nombre 2 ? "))
+print("Total :", a + b)
 ```
-Typed: `20` · Output: `Ton âge ? Dans 10 ans : 30`
+Typed: `8, 5` · Output: `Nombre 1 ? 8 / Nombre 2 ? 5 / Total : 13`
 
 ## 5. Texte et f-strings
 
@@ -83,7 +83,7 @@ while nombre != secret:
     essais = essais + 1
 print("Trouvé en", essais, "essais")
 ```
-Typed: `3, 9, 7` · Output: `Ton essai ? Ton essai ? Ton essai ? Trouvé en 3 essais`
+Typed: `3, 9, 7` · Output: `Ton essai ? 3 / Ton essai ? 9 / Ton essai ? 7 / Trouvé en 3 essais`
 
 ## 7. Les listes
 
@@ -161,7 +161,7 @@ while True:
         print("Un nombre, s’il te plaît")
 print(age)
 ```
-Typed: `abc, 20` · Output: `Ton âge ? Un nombre, s’il te plaît / Ton âge ? 20`
+Typed: `abc, 20` · Output: `Ton âge ? abc / Un nombre, s’il te plaît / Ton âge ? 20 / 20`
 `break` and `True` as a loop condition must be taught in this episode (and `break` added with work E).
 
 ## 12. Projet : le quiz
@@ -178,7 +178,7 @@ for question, reponse in quiz.items():
         score = score + 1
 print(f"Score : {score}/{len(quiz)}")
 ```
-Typed: `4, Paris` · Output: `2 + 2 ? Capitale de la France ? Score : 2/2`
+Typed: `4, Paris` · Output: `2 + 2 ? 4 / Capitale de la France ? Paris / Score : 2/2`
 
 ## Before marking any of these ready
 

@@ -51,3 +51,24 @@ test('a variable name is French', () => {
 test('a snippet that is not a single call is spoken word by word', () => {
   assert.equal(say('for i in range(3):'), '<for> i <in> <range> 3');
 });
+
+test('comparison operators are said, never dropped', () => {
+  assert.equal(say('age >= 18'), 'age supérieur ou égal à 18');
+  assert.equal(say('age <= 18'), 'age inférieur ou égal à 18');
+  assert.equal(say('montant < 100'), 'montant inférieur à 100');
+  assert.equal(say('n > 0'), 'n supérieur à 0');
+  assert.equal(say('x != 3'), 'x différent de 3');
+});
+
+test('= and == sound different, so that the trap can be explained', () => {
+  assert.equal(say('age = 12'), 'age égal 12');
+  assert.equal(say('x == 3'), 'x double égal 3');
+  assert.equal(say('='), 'égal');
+  assert.equal(say('=='), 'double égal');
+});
+
+test('arithmetic operators are said, also inside a call', () => {
+  assert.equal(say('n % 2 == 0'), 'n modulo 2 double égal 0');
+  assert.equal(say('a + b - c * d / e'), 'a plus b moins c fois d divisé par e');
+  assert.equal(say('print(7 * i)'), '<print> de 7 fois i');
+});

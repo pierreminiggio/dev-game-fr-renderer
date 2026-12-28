@@ -25,5 +25,6 @@ get PNGs), *Render video* (choose format, fps, size, get the mp4). See `AGENTS.m
 ## Episode files
 
 Each episode is a JSON file in `episodes/` (see `episodes/1-boucle-for.json`): hook line, chapters with narration, and the
-code steps with the output they promise. The optional `ready` flag (`true` / `false`) is read by the content manager:
+code steps with the output they promise. A step that calls `input()` lists the typed answers in `stdin`
+(for example `["20"]`); its `stdout` is what a terminal shows, so each prompt line ends with its answer. The optional `ready` flag (`true` / `false`) is read by the content manager:
 `true` means the episode is ready to be posted.

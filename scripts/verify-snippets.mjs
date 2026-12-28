@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { validateEpisode, collectSnippets, compareOutput } from '../src/episode.js';
+import { validateEpisode, collectSnippets, compareOutput, pythonRun } from '../src/episode.js';
 import { buildTimeline, scheduleErrors } from '../src/episode-timeline.js';
 
 const dir = path.resolve(process.argv[2] ?? 'episodes');
@@ -25,9 +25,9 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   }
   for (const snippet of collectSnippets(episode)) {
     const endless = snippet.expect.infinite !== undefined;
-    // -u: unbuffered, so the lines printed before the program is killed are captured
-    const result = spawnSync(python, ['-I', '-u', '-'], {
-      input: snippet.code, encoding: 'utf8', timeout: endless ? 1_000 : 10_000, maxBuffer: 1024 * 1024, env,
+    const { args, input } = pythonRun(snippet);
+    const result = spawnSync(python, args, {
+      input, encoding: 'utf8', timeout: endless ? 1_000 : 10_000, maxBuffer: 1024 * 1024, env,
     });
     const problem = compareOutput(snippet, result);
     if (problem) {
