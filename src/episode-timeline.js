@@ -1,9 +1,11 @@
 // An episode as a pure function of time: the 3D intro, then the code scene (typing, running, output, countdown).
+import { answerLines } from './episode.js';
 import { DURATION as INTRO_SECONDS, BASE_HOOK_SECONDS, introDelay } from './timeline.js';
 
 export { INTRO_SECONDS };
 export const TYPING_CPS = 14; // characters typed per second
 export const LINE_DELAY = 0.3; // delay between output lines
+export const ANSWER_PAUSE = 0.8; // a prompt waits this long before its answer is typed
 export const HOOK_AT = 0.3; // the hook line starts at this instant
 export const NARRATION_LEAD = 0.4; // a chapter's narration starts this long after the chapter starts
 const SPEECH_CPS = 14; // characters spoken per second, used until the real audio is measured
@@ -21,8 +23,38 @@ const COUNTDOWN_LEAD = 0.4; // pause between "go" and the first typed character
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const outputLines = (expect) => {
   if (expect.infinite !== undefined) return [expect.infinite];
-  return expect.error !== undefined ? [expect.error] : expect.stdout.split('\n');
+  const printed = expect.stdout === undefined ? [] : expect.stdout.split('\n');
+  return expect.error === undefined ? printed : [...printed, expect.error];
 };
+
+/** When each output line appears, and when the answer of each input() prompt is typed. */
+function scheduleOutput(lines, stdin, runAt) {
+  const rows = answerLines(lines, stdin);
+  const answers = [];
+  let cursor = runAt;
+  const lineTimes = lines.map((line, index) => {
+    const appearsAt = cursor;
+    const text = stdin[rows.indexOf(index)];
+    if (text !== undefined) {
+      const start = appearsAt + ANSWER_PAUSE;
+      cursor = start + text.length / TYPING_CPS;
+      answers.push({ line: index, text, start, end: cursor });
+    }
+    cursor += LINE_DELAY;
+    return appearsAt;
+  });
+  return { lineTimes, answers, outputEnd: cursor };
+}
+
+/** The output panel at time t: a prompt being answered ends with a cursor. */
+function visibleOutput(step, t) {
+  return step.lines.filter((_, i) => step.lineTimes[i] <= t).map((line, i) => {
+    const answer = step.answers.find((a) => a.line === i);
+    if (!answer || t >= answer.end) return line;
+    const typed = clamp(Math.floor((t - answer.start) * TYPING_CPS), 0, answer.text.length);
+    return `${line.slice(0, line.length - answer.text.length)}${answer.text.slice(0, typed)}█`;
+  });
+}
 
 function endlessOutput(line, elapsed) {
   const count = Math.floor(elapsed * INFINITE_RATE) + 1;
@@ -52,12 +84,15 @@ export function layoutSteps(steps, { from, speechEnd }) {
     const typeEnd = typeStart + step.code.length / TYPING_CPS;
     const runAt = typeEnd + RUN_DELAY;
     const stopAt = step.expect.infinite !== undefined ? runAt + INFINITE_SECONDS : null;
-    const outputEnd = stopAt ?? runAt + lines.length * LINE_DELAY;
+    const schedule = scheduleOutput(lines, step.stdin ?? [], runAt);
+    const outputEnd = stopAt ?? schedule.outputEnd;
+    const errorFrom = step.expect.error !== undefined ? lines.length - 1 : 0;
     const end = outputEnd + HOLD;
     cursor = end;
     return {
       id: step.id, code: step.code, filename: step.filename ?? 'main.py', isError: step.expect.error !== undefined, lines,
       countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, runAt, stopAt, outputEnd, end,
+      errorFrom, lineTimes: schedule.lineTimes, answers: schedule.answers,
     };
   });
 }
@@ -95,19 +130,18 @@ export function computeEpisodeFrame(timeline, time) {
   const chapter = timeline.chapters.filter((c) => c.start <= t).at(-1);
   const step = timeline.steps.filter((s) => s.chapterIndex === chapter.index && s.windowStart <= t).at(-1);
 
-  let code = { filename: 'main.py', typed: '', output: [], isError: false };
+  let code = { filename: 'main.py', typed: '', output: [], isError: false, errorFrom: 0 };
   let countdown = null;
   if (step) {
     const typedCount = clamp(Math.floor((t - step.typeStart) * TYPING_CPS), 0, step.code.length);
-    const shown = t >= step.runAt ? Math.min(step.lines.length, Math.floor((t - step.runAt) / LINE_DELAY) + 1) : 0;
-    let output = step.lines.slice(0, shown);
-    let isError = step.isError && shown > 0;
+    let output = visibleOutput(step, t);
+    let isError = step.isError && output.length > step.errorFrom;
     if (step.stopAt !== null && t >= step.runAt) {
       isError = t >= step.stopAt;
       output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
       if (isError) output.push(STOPPED);
     }
-    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError };
+    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError, errorFrom: step.errorFrom };
     if (step.countdown && t >= step.countdownStart && t < step.countdownEnd) {
       countdown = { number: Math.ceil(step.countdownEnd - t - 1e-9), total: step.countdown };
     }

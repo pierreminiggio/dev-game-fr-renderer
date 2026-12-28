@@ -23,10 +23,18 @@ export function audioEvents(timeline) {
     if (step.stopAt !== null) {
       for (let t = step.runAt; t < step.stopAt; t += LINE_DELAY) events.push({ time: t, type: 'tick' });
       events.push({ time: step.stopAt, type: 'error' });
-    } else if (step.isError) events.push({ time: step.runAt, type: 'error' });
-    else {
-      step.lines.forEach((_, i) => events.push({ time: step.runAt + i * LINE_DELAY, type: 'tick' }));
-      events.push({ time: step.outputEnd, type: 'ding', gain: 0.6 });
+    } else {
+      for (const { text, start, end } of step.answers) {
+        [...text].forEach((_, i) => events.push({ time: start + i / TYPING_CPS, type: 'key', gain: TYPING_GAIN }));
+        events.push({ time: end, type: 'enter' });
+      }
+      // A dialogue already makes its own sounds: only plain output lines tick.
+      if (step.isError) events.push({ time: step.lineTimes.at(-1), type: 'error' });
+      else {
+        const answered = new Set(step.answers.map((a) => a.line));
+        step.lineTimes.forEach((time, i) => { if (!answered.has(i)) events.push({ time, type: 'tick' }); });
+        events.push({ time: step.outputEnd, type: 'ding', gain: 0.6 });
+      }
     }
   }
   for (const chapter of timeline.chapters.slice(1)) events.push({ time: chapter.start, type: 'chapter', gain: 0.7 });

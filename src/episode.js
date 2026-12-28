@@ -62,9 +62,12 @@ export function validateEpisode(ep) {
       }
       const expect = step.expect ?? {};
       const given = ['stdout', 'error', 'infinite'].filter((k) => expect[k] !== undefined);
-      if (given.length !== 1 || typeof expect[given[0]] !== 'string') {
+      // With typed answers, `stdout` may describe the dialogue that happens before the expected `error`.
+      const dialogue = step.stdin !== undefined && given.join() === 'stdout,error';
+      if (!(given.length === 1 || dialogue) || !given.every((k) => typeof expect[k] === 'string')) {
         errors.push(`Step "${step.id}" needs exactly one of stdout or error (or infinite) in expect`);
       }
+      errors.push(...stdinErrors(step));
       if (expect.infinite !== undefined && !(isText(expect.infinite) && !expect.infinite.includes('\n'))) {
         errors.push(`Step "${step.id}" infinite must be the single line that is printed forever`);
       }
@@ -73,11 +76,53 @@ export function validateEpisode(ep) {
   return errors;
 }
 
+/**
+ * Where each typed answer shows in the expected output: the next line that ends with it.
+ * @returns {number[]} one line index per answer, -1 when no line shows it
+ */
+export function answerLines(lines, answers) {
+  let from = 0;
+  return answers.map((answer) => {
+    const index = lines.findIndex((line, i) => i >= from && line.endsWith(answer));
+    if (index >= 0) from = index + 1;
+    return index;
+  });
+}
+
+function stdinErrors({ id, stdin, expect = {} }) {
+  if (stdin === undefined) return [];
+  if (!(Array.isArray(stdin) && stdin.length > 0 && stdin.every((a) => isText(a) && !a.includes('\n')))) {
+    return [`Step "${id}" stdin must be a list of typed answers, one line each`];
+  }
+  if (typeof expect.stdout !== 'string' || answerLines(expect.stdout.split('\n'), stdin).includes(-1)) {
+    return [`Step "${id}" stdout must show each typed answer at the end of its prompt line`];
+  }
+  return [];
+}
+
 /** Every code step of the episode, in video order. */
 export const collectSnippets = (ep) =>
   ep.chapters.flatMap((chapter) =>
-    stepsOf(chapter).map((step) => ({ chapterId: chapter.id, id: step.id, code: step.code, expect: step.expect })),
+    stepsOf(chapter).map((step) => ({ chapterId: chapter.id, id: step.id, code: step.code, expect: step.expect, ...(step.stdin && { stdin: step.stdin }) })),
   );
+
+// A piped input() does not echo what is typed: this does, so that the output reads like a terminal.
+const ECHOING_RUNNER = `
+import builtins, sys
+ask = builtins.input
+def echoing_input(prompt=''):
+    answer = ask(prompt)
+    print(answer)
+    return answer
+builtins.input = echoing_input
+exec(compile(sys.argv[1], 'main.py', 'exec'), {'__name__': '__main__', '__builtins__': builtins})
+`;
+
+/** How to run a snippet: -u (unbuffered) keeps the lines printed before an endless program is killed. */
+export const pythonRun = ({ code, stdin = [] }) => ({
+  args: ['-I', '-u', '-c', ECHOING_RUNNER, code],
+  input: stdin.map((answer) => `${answer}\n`).join(''),
+});
 
 const normalize = (s) => s.replace(/\r\n/g, '\n').trimEnd();
 
@@ -95,9 +140,8 @@ export function compareOutput(snippet, result) {
   if (error !== undefined) {
     if (result.status === 0) return `Step "${id}": expected an error containing "${error}" but the code ran without error`;
     if (!stderr.includes(error)) return `Step "${id}": expected "${error}" but got: ${stderr.split('\n').at(-1)}`;
-    return null;
-  }
-  if (result.status !== 0) return `Step "${id}" crashed (exit ${result.status}): ${stderr}`;
+    if (stdout === undefined) return null;
+  } else if (result.status !== 0) return `Step "${id}" crashed (exit ${result.status}): ${stderr}`;
   const got = normalize(result.stdout ?? '');
   if (got !== normalize(stdout)) return `Step "${id}": expected output\n${normalize(stdout)}\nbut got\n${got}`;
   return null;

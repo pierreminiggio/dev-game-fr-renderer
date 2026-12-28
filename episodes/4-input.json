@@ -1,0 +1,165 @@
+{
+  "id": "4-input",
+  "ready": false,
+  "title": "input() en Python : ton programme te pose des questions",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Jusqu’ici, ton programme ne t’écoute pas.",
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Ce programme dit bonjour à Léa, et seulement à Léa. Pour saluer quelqu’un d’autre, il faut modifier le code.",
+      "steps": [
+        {
+          "id": "prenom-fixe",
+          "code": "prenom = \"Léa\"\nprint(\"Bonjour\", prenom)",
+          "expect": {
+            "stdout": "Bonjour Léa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "title": "Poser une question : input",
+      "start": 41,
+      "narration": "Avec `input`, le programme affiche une question, puis attend que tu tapes une réponse et que tu valides.",
+      "steps": [
+        {
+          "id": "question",
+          "code": "input(\"Ton prénom ? \")\nprint(\"Merci\")",
+          "expect": {
+            "stdout": "Ton prénom ? Tom\nMerci"
+          },
+          "stdin": [
+            "Tom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garder",
+      "title": "Garder la réponse",
+      "start": 75,
+      "narration": "Pour réutiliser la réponse, on la range dans une variable. Le message change selon ce que tu tapes.",
+      "steps": [
+        {
+          "id": "bonjour",
+          "code": "prenom = input(\"Ton prénom ? \")\nprint(\"Bonjour\", prenom)",
+          "expect": {
+            "stdout": "Ton prénom ? Inès\nBonjour Inès"
+          },
+          "stdin": [
+            "Inès"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piege-texte",
+      "title": "Le piège : la réponse est du texte",
+      "start": 109,
+      "narration": "Attention : la réponse est toujours du texte, même quand on tape un nombre. Ajouter 10 à du texte provoque `TypeError`.",
+      "steps": [
+        {
+          "id": "age-texte",
+          "code": "age = input(\"Ton âge ? \")\nprint(age + 10)",
+          "stdin": [
+            "20"
+          ],
+          "expect": {
+            "stdout": "Ton âge ? 20",
+            "error": "TypeError: can only concatenate str (not \"int\") to str"
+          }
+        }
+      ]
+    },
+    {
+      "id": "int",
+      "title": "Transformer en nombre : int",
+      "start": 143,
+      "narration": "La solution : `int` transforme le texte en nombre entier. Maintenant, le calcul fonctionne.",
+      "steps": [
+        {
+          "id": "age-nombre",
+          "code": "age = int(input(\"Ton âge ? \"))\nprint(\"Dans 10 ans :\", age + 10)",
+          "expect": {
+            "stdout": "Ton âge ? 20\nDans 10 ans : 30"
+          },
+          "stdin": [
+            "20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avec-if",
+      "title": "Répondre avec un if",
+      "start": 177,
+      "narration": "Avec la condition `if` de l’épisode précédent, le programme réagit à ta réponse.",
+      "steps": [
+        {
+          "id": "majeur",
+          "code": "age = int(input(\"Ton âge ? \"))\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")",
+          "expect": {
+            "stdout": "Ton âge ? 15\nMineur"
+          },
+          "stdin": [
+            "15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : additionner deux nombres",
+      "start": 213,
+      "narration": "À toi de jouer : demande deux nombres, puis affiche leur total. N’oublie pas de les transformer en nombres. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "defi-addition",
+          "code": "a = int(input(\"Nombre 1 ? \"))\nb = int(input(\"Nombre 2 ? \"))\nprint(\"Total :\", a + b)",
+          "expect": {
+            "stdout": "Nombre 1 ? 8\nNombre 2 ? 5\nTotal : 13"
+          },
+          "stdin": [
+            "8",
+            "5"
+          ],
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 264,
+      "narration": "Récap : `input` pose une question et renvoie du texte, et `int` en fait un nombre. Dans le prochain épisode : écrire des messages propres avec les f-strings."
+    }
+  ],
+  "seo": {
+    "summary": "input() en Python : un tutoriel en français pour débutants. Apprends à poser des questions, à récupérer la réponse et à la transformer en nombre avec int().",
+    "points": [
+      "poser une question avec input()",
+      "ranger la réponse dans une variable",
+      "corriger une TypeError",
+      "convertir un texte en nombre avec int()",
+      "réagir à la réponse avec if"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 4,
+    "label": "La fonction",
+    "keyword": "input",
+    "output": "Ton âge ? 20",
+    "tagline": "Ton code te parle !",
+    "pose": "cheer"
+  }
+}

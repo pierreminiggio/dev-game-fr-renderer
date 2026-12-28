@@ -60,7 +60,7 @@ function drawCodeScene(frame) {
   const tokens = tokenizePython(frame.code.typed).map((tok) => el('span', `t-${tok.type}`, tok.text));
   if (frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
   $('code').replaceChildren(...tokens);
-  $('out').replaceChildren(...frame.code.output.map((line) => el('span', frame.code.isError ? 'error' : '', `${line}\n`)));
+  $('out').replaceChildren(...frame.code.output.map((line, i) => el('span', frame.code.isError && i >= frame.code.errorFrom ? 'error' : '', `${line}\n`)));
   $('narration').replaceChildren(
     ...splitNarration(frame.narration).map((part) =>
       part.type === 'text'

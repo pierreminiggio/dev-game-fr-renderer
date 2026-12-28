@@ -60,12 +60,19 @@ function callSegments(name, args) {
   return [head, fr(' de '), ...spoken.flatMap((arg, i) => (i === 0 ? arg : [fr(' virgule '), ...arg]))];
 }
 
-const TOKEN = /[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,/gu;
+// `=` and `==` must sound different. Longer operators come first in TOKEN.
+const OPERATORS = {
+  '==': 'double égal', '!=': 'différent de', '<=': 'inférieur ou égal à', '>=': 'supérieur ou égal à',
+  '**': 'puissance', '//': 'division entière par', '<': 'inférieur à', '>': 'supérieur à', '=': 'égal',
+  '+': 'plus', '-': 'moins', '*': 'fois', '/': 'divisé par', '%': 'modulo',
+};
+const TOKEN = /[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
 
 function tokenSegments(source) {
   const parts = [];
   for (const [token] of source.matchAll(TOKEN)) {
     if (token === ',') parts.push(fr('virgule'));
+    else if (Object.hasOwn(OPERATORS, token)) parts.push(fr(OPERATORS[token]));
     else if (/^["']/.test(token)) parts.push(fr(token.slice(1, -1)));
     else if (/^\d/.test(token)) parts.push(fr(token));
     else parts.push(isNative(token) ? en(words(token)) : fr(words(token)));

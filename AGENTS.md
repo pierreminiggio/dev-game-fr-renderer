@@ -10,7 +10,7 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 
 - `src/timeline.js` — the video as a pure function of time (`computeFrame(t)`); no THREE, no DOM.
 - `src/framing.js`, `src/render-plan.js`, `src/static-path.js`, `src/screen.js` — small pure helpers.
-- `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise: `stdout`, `error`, or `infinite` for a loop that never ends).
+- `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise: `stdout`, `error`, or `infinite` for a loop that never ends; `stdin` for the answers typed at `input()` prompts, shown in `stdout` as a terminal would, which may then precede an `error`).
 - `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
 - `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
 - `src/narration.js`, `src/code-speech.js` — inline code in narration (between backticks) and how it is read aloud.

@@ -1,0 +1,152 @@
+{
+  "id": "3-condition-if",
+  "ready": false,
+  "title": "La condition if en Python : apprendre à ton code à choisir",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Et si ton programme devait prendre une décision ?",
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Tu veux afficher Majeur seulement si la personne a 18 ans ou plus. Avec ce que l’on connaît, le message s’affiche toujours, même à 12 ans.",
+      "steps": [
+        {
+          "id": "toujours-affiche",
+          "code": "age = 12\nprint(\"Majeur\")",
+          "expect": {
+            "stdout": "Majeur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "if",
+      "title": "La condition if",
+      "start": 43,
+      "narration": "Avec `if`, la ligne décalée ne s’exécute que si la condition est vraie. Ici, `age >= 18` est faux, donc rien ne s’affiche à part la dernière ligne.",
+      "steps": [
+        {
+          "id": "if-simple",
+          "code": "age = 12\nif age >= 18:\n    print(\"Majeur\")\nprint(\"Fin\")",
+          "expect": {
+            "stdout": "Fin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "else",
+      "title": "Sinon : else",
+      "start": 77,
+      "narration": "Et sinon ? Le mot `else` donne le code à exécuter quand la condition est fausse.",
+      "steps": [
+        {
+          "id": "if-else",
+          "code": "age = 12\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")",
+          "expect": {
+            "stdout": "Mineur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparer",
+      "title": "Comparer deux valeurs",
+      "start": 109,
+      "narration": "Pour comparer, on écrit `==` pour tester l’égalité, `<` pour plus petit, et `>=` pour plus grand ou égal. Le résultat vaut `True` ou `False`.",
+      "steps": [
+        {
+          "id": "comparaisons",
+          "code": "n = 5\nprint(n == 5)\nprint(n < 3)\nprint(n >= 5)",
+          "expect": {
+            "stdout": "True\nFalse\nTrue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elif",
+      "title": "Plusieurs cas : elif",
+      "start": 143,
+      "narration": "Avec `elif`, on ajoute d’autres cas. Python les teste dans l’ordre et s’arrête au premier qui est vrai.",
+      "steps": [
+        {
+          "id": "mention",
+          "code": "note = 14\nif note >= 16:\n    print(\"Très bien\")\nelif note >= 12:\n    print(\"Bien\")\nelse:\n    print(\"À revoir\")",
+          "expect": {
+            "stdout": "Bien"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-egal",
+      "title": "Le piège : = au lieu de ==",
+      "start": 178,
+      "narration": "Le piège classique : un seul `=` sert à donner une valeur, pas à comparer. Python affiche `SyntaxError`. Pour comparer, il en faut deux : `==`.",
+      "steps": [
+        {
+          "id": "egal-erreur",
+          "code": "x = 3\nif x = 3:\n    print(\"Trois\")",
+          "expect": {
+            "error": "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+          }
+        },
+        {
+          "id": "egal-correction",
+          "code": "x = 3\nif x == 3:\n    print(\"Trois\")",
+          "expect": {
+            "stdout": "Trois"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : pair ou impair",
+      "start": 213,
+      "narration": "À toi de jouer : pour les nombres de 1 à 4, affiche s’ils sont pairs ou impairs. Indice : `%` donne le reste d’une division, et un nombre pair a un reste de 0. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "defi-pair",
+          "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(i, \"pair\")\n    else:\n        print(i, \"impair\")",
+          "expect": {
+            "stdout": "1 impair\n2 pair\n3 impair\n4 pair"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : `if` teste une condition, `elif` ajoute des cas, `else` prend le reste. Dans le prochain épisode : poser des questions avec `input`."
+    }
+  ],
+  "seo": {
+    "summary": "La condition if en Python : un tutoriel en français pour débutants. Apprends à comparer des valeurs et à exécuter du code selon le résultat avec if, elif et else.",
+    "points": [
+      "écrire une condition avec if",
+      "utiliser else et elif",
+      "comparer des valeurs",
+      "éviter la confusion entre = et ==",
+      "savoir si un nombre est pair ou impair"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 3,
+    "label": "La condition",
+    "keyword": "if",
+    "output": "Majeur ? Mineur ?",
+    "tagline": "Ton code décide !",
+    "pose": "wave"
+  }
+}
