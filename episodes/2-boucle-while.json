@@ -5,6 +5,12 @@
   "format": "169",
   "durationSeconds": 300,
   "hook": "Et si tu ne sais pas combien de fois il faut répéter ?",
+  "intro": {
+    "caption": "La boucle while : c’est parti.",
+    "filename": "boucle.py",
+    "code": "i = 0\nwhile i < 3:\n    print(i)\n    i = i + 1",
+    "stdout": "0\n1\n2"
+  },
   "chapters": [
     {
       "id": "probleme",

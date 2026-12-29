@@ -14,8 +14,22 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(1);
 stage.insertBefore(renderer.domElement, stage.firstChild);
 
+const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+
+const episodeId = new URLSearchParams(window.location.search).get('episode');
+let timeline = null;
+let screen; // what the monitor shows during the intro
+if (episodeId) {
+  const response = await fetch(`/episodes/${episodeId}.json`);
+  if (!response.ok) throw new Error(`Episode "${episodeId}" not found`);
+  const episode = await response.json();
+  screen = episode.intro;
+  timeline = buildTimeline(episode);
+  $('chapters').replaceChildren(...timeline.chapters.map((c) => Object.assign(el('div', ''), { style: `flex:${c.end - c.start}` })));
+}
+
 const createCanvas = (width, height) => Object.assign(document.createElement('canvas'), { width, height });
-const world = buildScene(THREE, { createCanvas, fov: FOV });
+const world = buildScene(THREE, { createCanvas, fov: FOV, screen });
 
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -25,7 +39,6 @@ function resize() {
 resize();
 window.addEventListener('resize', resize);
 
-const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
 
 function drawIntro(t, options) {
   const state = computeFrame(t, options);
@@ -33,15 +46,6 @@ function drawIntro(t, options) {
   renderer.render(world.scene, world.camera);
   $('cap').textContent = state.caption;
   $('bar').style.width = `${state.progress * 100}%`;
-}
-
-const episodeId = new URLSearchParams(window.location.search).get('episode');
-let timeline = null;
-if (episodeId) {
-  const response = await fetch(`/episodes/${episodeId}.json`);
-  if (!response.ok) throw new Error(`Episode "${episodeId}" not found`);
-  timeline = buildTimeline(await response.json());
-  $('chapters').replaceChildren(...timeline.chapters.map((c) => Object.assign(el('div', ''), { style: `flex:${c.end - c.start}` })));
 }
 
 function codeElement(code) {

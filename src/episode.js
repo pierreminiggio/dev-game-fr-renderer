@@ -1,5 +1,6 @@
 // Episode data: validation, the code snippets to check, and the YouTube chapter list. Pure, no I/O.
 import { splitNarration } from './narration.js';
+import { SCREEN_LIMITS, screenOutput } from './screen.js';
 
 const FORMATS = ['916', '169'];
 const MIN_CHAPTER_SECONDS = 10;
@@ -17,6 +18,7 @@ export function validateEpisode(ep) {
   if (ep.ready !== undefined && typeof ep.ready !== 'boolean') errors.push('ready must be true or false');
   if (!FORMATS.includes(ep.format)) errors.push('format must be 916 or 169');
   if (ep.terms !== undefined && !(Array.isArray(ep.terms) && ep.terms.every(isText))) errors.push('terms must be a list of words');
+  if (ep.intro !== undefined) errors.push(...introErrors(ep.intro));
   const duration = ep.durationSeconds;
   if (!(duration > 0 && duration < 3600)) errors.push('durationSeconds must be between 0 and 3600');
 
@@ -100,11 +102,21 @@ function stdinErrors({ id, stdin, expect = {} }) {
   return [];
 }
 
-/** Every code step of the episode, in video order. */
-export const collectSnippets = (ep) =>
-  ep.chapters.flatMap((chapter) =>
+function introErrors({ caption, filename, code, stdout }) {
+  if (![caption, filename, code, stdout].every(isText)) return ['intro needs a caption, a filename, code and its stdout'];
+  const lines = code.split('\n');
+  const { codeLines, codeColumns, outputColumns } = SCREEN_LIMITS;
+  const fits = lines.length <= codeLines && lines.every((l) => l.length <= codeColumns) && screenOutput(stdout).length <= outputColumns;
+  return fits ? [] : [`intro code must fit the monitor: ${codeLines} lines of ${codeColumns} characters, output ${outputColumns}`];
+}
+
+const introSnippets = ({ intro }) =>
+  intro ? [{ chapterId: 'intro', id: 'intro', code: intro.code, expect: { stdout: intro.stdout }, ...(intro.stdin && { stdin: intro.stdin }) }] : [];
+
+/** Every code snippet of the episode, in video order. */
+export const collectSnippets = (ep) => [...introSnippets(ep), ...ep.chapters.flatMap((chapter) =>
     stepsOf(chapter).map((step) => ({ chapterId: chapter.id, id: step.id, code: step.code, expect: step.expect, ...(step.stdin && { stdin: step.stdin }) })),
-  );
+  )];
 
 // A piped input() does not echo what is typed: this does, so that the output reads like a terminal.
 const ECHOING_RUNNER = `

@@ -31,9 +31,10 @@ export const introDelay = (hookSeconds) => Math.round(Math.max(0, hookSeconds + 
 
 /**
  * @param time seconds since the start of the intro
- * @param options delay: extra selfie seconds (see introDelay); hook: caption text; hookSeconds: how long the voice speaks
+ * @param options delay: extra selfie seconds (see introDelay); hook: caption text; hookSeconds: how long the voice speaks;
+ *   topic: caption announcing the subject, once seated
  */
-export function computeFrame(time, { delay = 0, hook = CAPTIONS[0][1], hookSeconds = BASE_HOOK_SECONDS } = {}) {
+export function computeFrame(time, { delay = 0, hook = CAPTIONS[0][1], hookSeconds = BASE_HOOK_SECONDS, topic = CAPTIONS[2][1] } = {}) {
   const real = clamp(time, 0, DURATION + delay);
   // `t` is the position in the choreography: it is held at HOLD_AT while the hook line is still being spoken.
   const t = real <= HOLD_AT ? real : real <= HOLD_AT + delay ? HOLD_AT : real - delay;
@@ -66,7 +67,7 @@ export function computeFrame(time, { delay = 0, hook = CAPTIONS[0][1], hookSecon
     }
   }
 
-  const caption = [[0, hook], ...CAPTIONS.slice(1)].filter(([from]) => t >= from).at(-1)[1];
+  const caption = [[0, hook], CAPTIONS[1], [CAPTIONS[2][0], topic]].filter(([from]) => t >= from).at(-1)[1];
   return {
     t,
     progress: t / DURATION,

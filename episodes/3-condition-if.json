@@ -5,6 +5,12 @@
   "format": "169",
   "durationSeconds": 300,
   "hook": "Et si ton programme devait prendre une décision ?",
+  "intro": {
+    "caption": "La condition if : c’est parti.",
+    "filename": "condition.py",
+    "code": "age = 20\nif age >= 18:\n    print(\"Majeur\")",
+    "stdout": "Majeur"
+  },
   "chapters": [
     {
       "id": "probleme",

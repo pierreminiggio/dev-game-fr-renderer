@@ -9,9 +9,11 @@ export const ACCENT = 'en-US';
 export const PAUSE_BEFORE_MS = 60;
 export const PAUSE_AFTER_MS = 60;
 
+// `range` and `import` are not listed: they are also French words ("on la range dans une variable"),
+// so they are read as code only when written between backticks.
 export const DEFAULT_TERMS = [
-  'for', 'while', 'if', 'elif', 'else', 'print', 'range', 'input', 'list', 'string', 'int', 'float',
-  'return', 'def', 'import', 'True', 'False', 'None', 'IndentationError', 'NameError', 'SyntaxError', 'TypeError',
+  'for', 'while', 'if', 'elif', 'else', 'print', 'input', 'list', 'string', 'int', 'float',
+  'return', 'def', 'True', 'False', 'None', 'IndentationError', 'NameError', 'SyntaxError', 'TypeError',
 ];
 
 export const episodeTerms = (episode) => [...new Set([...DEFAULT_TERMS, ...(episode.terms ?? [])])];

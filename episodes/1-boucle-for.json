@@ -5,6 +5,12 @@
   "format": "169",
   "durationSeconds": 300,
   "hook": "Tu as déjà copié la même ligne 5 fois ? Python le fait pour toi.",
+  "intro": {
+    "caption": "Les boucles for : c’est parti.",
+    "filename": "boucle.py",
+    "code": "for i in range(3):\n    print(i)",
+    "stdout": "0\n1\n2"
+  },
   "chapters": [
     {
       "id": "probleme",

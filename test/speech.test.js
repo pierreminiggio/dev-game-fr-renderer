@@ -34,7 +34,7 @@ test('a term inside a longer word is left alone', () => {
 });
 
 test('a term at the start or end of the text, next to punctuation, is marked', () => {
-  assert.equal(body(toSsml('for, range.', options)), `${en('for')}, ${en('range')}.`);
+  assert.equal(body(toSsml('for, while.', options)), `${en('for')}, ${en('while')}.`);
 });
 
 test('special XML characters are escaped', () => {
@@ -49,7 +49,16 @@ test('an episode adds its own terms to the default list', () => {
 });
 
 test('the default list holds the programming words of the first episode', () => {
-  for (const word of ['for', 'while', 'print', 'range', 'IndentationError']) assert.ok(DEFAULT_TERMS.includes(word), word);
+  for (const word of ['for', 'while', 'print', 'IndentationError']) assert.ok(DEFAULT_TERMS.includes(word), word);
+});
+
+test('a French word spelled like a keyword stays French outside backticks', () => {
+  const sentence = 'On la range dans une variable, et on en importe une autre : range, import.';
+  assert.equal(body(toSsml(sentence, options)), sentence);
+});
+
+test('the same words are English when they are written as code', () => {
+  assert.equal(body(toSsml('`range` et `import`', options)), `${en('range')} et ${en('import')}`);
 });
 
 test('inline code is spoken with the code rules: range de 1 à 6, native names in English', () => {

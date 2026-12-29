@@ -4,7 +4,7 @@ import { paintEditor, SCREEN_SIZE } from './screen.js';
 /** The character's feet sink slightly below the floor in the model, so he is lifted by this much. */
 export const FLOOR_OFFSET = 0.03;
 
-export function buildScene(THREE, { createCanvas, fov }) {
+export function buildScene(THREE, { createCanvas, fov, screen }) {
   var scene = new THREE.Scene();
   scene.background = new THREE.Color(0x14171f);
   var cam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.05, 60);
@@ -166,7 +166,7 @@ export function buildScene(THREE, { createCanvas, fov }) {
   cyl(0.03, 0.4, 0x3a4358, 2, 0.25, -1.95);
   box(0.5, 0.06, 0.5, 0x3a4358, 2, 0.46, -1.95);
   var cv = createCanvas(SCREEN_SIZE.width, SCREEN_SIZE.height);
-  paintEditor(cv.getContext('2d'));
+  paintEditor(cv.getContext('2d'), screen);
   var tex = new THREE.CanvasTexture(cv);
   var scr = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.52), new THREE.MeshBasicMaterial({ map: tex }));
   scr.position.set(2, 1.25, -3.478);

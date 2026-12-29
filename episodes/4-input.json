@@ -5,6 +5,15 @@
   "format": "169",
   "durationSeconds": 300,
   "hook": "Jusqu’ici, ton programme ne t’écoute pas.",
+  "intro": {
+    "caption": "La fonction input : c’est parti.",
+    "filename": "question.py",
+    "code": "nom = input(\"Ton nom ? \")\nprint(\"Salut\", nom)",
+    "stdin": [
+      "Léa"
+    ],
+    "stdout": "Ton nom ? Léa\nSalut Léa"
+  },
   "chapters": [
     {
       "id": "probleme",

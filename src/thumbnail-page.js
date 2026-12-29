@@ -4,14 +4,15 @@ import { thumbnailSpec } from './thumbnail.js';
 
 const THREE = window.THREE;
 const id = new URLSearchParams(window.location.search).get('episode');
-const spec = thumbnailSpec(await (await fetch(`/episodes/${id}.json`)).json());
+const episode = await (await fetch(`/episodes/${id}.json`)).json();
+const spec = thumbnailSpec(episode);
 
 let monitor;
 const createCanvas = (width, height) => {
   monitor = Object.assign(document.createElement('canvas'), { width, height });
   return monitor;
 };
-const world = buildScene(THREE, { createCanvas, fov: 50 });
+const world = buildScene(THREE, { createCanvas, fov: 50, screen: episode.intro });
 if (spec.screen) {
   const g = monitor.getContext('2d');
   g.fillStyle = '#0b0e14';

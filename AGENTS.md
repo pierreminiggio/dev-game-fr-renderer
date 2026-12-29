@@ -76,12 +76,16 @@ For **every** change, deliver:
   and only those files are uploaded. The content manager's downloader package loses files that sit in sub-folders of an artifact.
   Never upload `out/voice/...` or any other nested path; a test checks the workflow.
 - Narration writing rules (enforced by tests and `validateEpisode`, so a violation fails `npm test`):
-  - Code quoted in a narration goes between backticks. It is shown in colour in the subtitle and read by `code-speech.js`:
+  - Code quoted in a narration goes between backticks, **always** for `range` and `import`: they are also French words,
+    so outside backticks they are read in French ("on la range dans une variable"). It is shown in colour in the subtitle and read by `code-speech.js`:
     `range(1, 6)` is "range de 1 à 6"; a built-in function or keyword is said in English; a function invented by the author with a
     French name is said in French; every comma between the parameters of another call is said "virgule".
   - Never list outputs with commas: write "0, puis 1, puis 2".
   - English words use the American accent (`en-US`), with a short pause before and after (`PAUSE_BEFORE_MS`, `PAUSE_AFTER_MS`).
     "Python" is pronounced in French and is not in `DEFAULT_TERMS`. Do not write a `spoken` override unless the narration cannot say it.
+- The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
+  and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
+  runs that code too.
 - Narration is always spoken before it is acted upon: a step with `countdown` waits for the end of the chapter's narration,
   then counts down on screen (a beep per number) before the answer is typed.
 - The video must stay **deterministic**: the frame for a time `t` depends only on `t`

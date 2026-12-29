@@ -110,7 +110,7 @@ export function buildTimeline(episode) {
     const speechEnd = from + NARRATION_LEAD + chapterSpeechSeconds(chapter);
     return layoutSteps(chapter.steps ?? [], { from, speechEnd }).map((step) => ({ ...step, chapterIndex }));
   });
-  return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds }, chapters, steps };
+  return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
 }
 
 /** Problems when the steps of a chapter need more time than the chapter lasts. */
@@ -151,7 +151,10 @@ export function computeEpisodeFrame(timeline, time) {
     t,
     mode: t < timeline.intro.seconds ? 'intro' : 'code',
     introTime: Math.min(t, timeline.intro.seconds),
-    introOptions: { delay: timeline.intro.delay, hook: timeline.intro.hook, hookSeconds: timeline.intro.hookSeconds },
+    introOptions: {
+      delay: timeline.intro.delay, hook: timeline.intro.hook, hookSeconds: timeline.intro.hookSeconds,
+      ...(timeline.intro.topic && { topic: timeline.intro.topic }),
+    },
     overlayOpacity: clamp((t - timeline.intro.seconds) / FADE, 0, 1),
     chapter: { index: chapter.index, id: chapter.id, title: chapter.title, count: timeline.chapters.length },
     narration: chapter.narration,
