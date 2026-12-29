@@ -57,6 +57,7 @@
       "steps": [
         {
           "id": "poser",
+          "edit": true,
           "code": "quiz = {\"2 + 2 ? \": \"4\", \"3 x 3 ? \": \"9\"}\nfor question, bonne in quiz.items():\n    if input(question) == bonne:\n        print(\"Juste\")\n    else:\n        print(\"Faux\")",
           "stdin": [
             "4",
@@ -76,6 +77,7 @@
       "steps": [
         {
           "id": "score",
+          "edit": true,
           "code": "quiz = {\"2 + 2 ? \": \"4\", \"3 x 3 ? \": \"9\"}\nscore = 0\nfor question, bonne in quiz.items():\n    if input(question) == bonne:\n        score = score + 1\nprint(\"Score :\", score)",
           "stdin": [
             "4",
@@ -105,6 +107,7 @@
         },
         {
           "id": "souple",
+          "edit": true,
           "code": "reponse = input(\"Capitale ? \")\nprint(reponse.strip().lower() == \"paris\")",
           "stdin": [
             "Paris"

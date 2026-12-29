@@ -56,6 +56,7 @@
       "steps": [
         {
           "id": "bonjour",
+          "edit": true,
           "code": "prenom = input(\"Ton prénom ? \")\nprint(\"Bonjour\", prenom)",
           "expect": {
             "stdout": "Ton prénom ? Inès\nBonjour Inès"
@@ -93,6 +94,7 @@
       "steps": [
         {
           "id": "age-nombre",
+          "edit": true,
           "code": "age = int(input(\"Ton âge ? \"))\nprint(\"Dans 10 ans :\", age + 10)",
           "expect": {
             "stdout": "Ton âge ? 20\nDans 10 ans : 30"
@@ -111,6 +113,7 @@
       "steps": [
         {
           "id": "majeur",
+          "edit": true,
           "code": "age = int(input(\"Ton âge ? \"))\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")",
           "expect": {
             "stdout": "Ton âge ? 15\nMineur"

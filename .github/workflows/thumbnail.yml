@@ -15,18 +15,25 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check the episode id
+        id: episode
+        env:
+          TYPED: ${{ inputs.episode }}
+        run: |
+          id=$(node scripts/episode-id.mjs "$TYPED")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Thumbnail
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
         run: node scripts/thumbnail.mjs --episode "$EPISODE"
       - name: Collect the files to publish
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
         run: node scripts/collect-artifact.mjs --episode "$EPISODE" --only thumbnail
       - uses: actions/upload-artifact@v4
         with:
-          name: thumbnail-${{ inputs.episode }}
+          name: thumbnail-${{ steps.episode.outputs.id }}
           path: out/publish/*
           if-no-files-found: error

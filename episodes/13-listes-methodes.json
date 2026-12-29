@@ -41,6 +41,7 @@
       "steps": [
         {
           "id": "tri",
+          "edit": true,
           "code": "notes = [12, 9, 17]\nnotes.sort()\nprint(notes)",
           "expect": {
             "stdout": "[9, 12, 17]"
@@ -71,6 +72,7 @@
       "steps": [
         {
           "id": "enleve",
+          "edit": true,
           "code": "noms = [\"Léa\", \"Tom\", \"Zoé\"]\nnoms.remove(\"Tom\")\nprint(noms)",
           "expect": {
             "stdout": "['Léa', 'Zoé']"
@@ -108,6 +110,7 @@
         },
         {
           "id": "sorted",
+          "edit": true,
           "code": "notes = [12, 9, 17]\ntri = sorted(notes)\nprint(tri)\nprint(notes)",
           "expect": {
             "stdout": "[9, 12, 17]\n[12, 9, 17]"

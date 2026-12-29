@@ -38,6 +38,7 @@
       "steps": [
         {
           "id": "essai",
+          "edit": true,
           "code": "secret = 7\nnombre = int(input(\"Ton essai ? \"))\nif nombre == secret:\n    print(\"Gagné !\")\nelse:\n    print(\"Raté\")",
           "expect": {
             "stdout": "Ton essai ? 3\nRaté"
@@ -56,6 +57,7 @@
       "steps": [
         {
           "id": "indice",
+          "edit": true,
           "code": "secret = 7\nnombre = int(input(\"Ton essai ? \"))\nif nombre < secret:\n    print(\"Trop petit\")\nelif nombre > secret:\n    print(\"Trop grand\")",
           "expect": {
             "stdout": "Ton essai ? 9\nTrop grand"
@@ -74,6 +76,7 @@
       "steps": [
         {
           "id": "jeu",
+          "edit": true,
           "code": "secret = 7\nnombre = 0\nwhile nombre != secret:\n    nombre = int(input(\"Ton essai ? \"))\n    if nombre < secret:\n        print(\"Trop petit\")\n    elif nombre > secret:\n        print(\"Trop grand\")\nprint(\"Trouvé !\")",
           "expect": {
             "stdout": "Ton essai ? 3\nTrop petit\nTon essai ? 9\nTrop grand\nTon essai ? 7\nTrouvé !"
@@ -94,6 +97,7 @@
       "steps": [
         {
           "id": "sans-fin",
+          "edit": true,
           "code": "secret = 7\nnombre = 3\nwhile nombre != secret:\n    print(\"Raté\")",
           "expect": {
             "infinite": "Raté"
@@ -101,6 +105,7 @@
         },
         {
           "id": "corrige",
+          "edit": true,
           "code": "secret = 7\nnombre = 3\nwhile nombre != secret:\n    nombre = int(input(\"Encore ? \"))\nprint(\"Gagné !\")",
           "expect": {
             "stdout": "Encore ? 7\nGagné !"
@@ -119,6 +124,7 @@
       "steps": [
         {
           "id": "defi-essais",
+          "edit": true,
           "code": "secret = 7\nessais = 0\nnombre = 0\nwhile nombre != secret:\n    nombre = int(input(\"Ton essai ? \"))\n    essais = essais + 1\nprint(f\"Trouvé en {essais} essais\")",
           "expect": {
             "stdout": "Ton essai ? 5\nTon essai ? 7\nTrouvé en 2 essais"

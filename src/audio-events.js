@@ -15,10 +15,11 @@ export function audioEvents(timeline) {
       for (let k = 0; k < step.countdown; k++) events.push({ time: step.countdownStart + k, type: 'beep' });
       events.push({ time: step.countdownEnd, type: 'go' });
     }
-    [...step.code].forEach((char, i) => {
-      const type = char === '\n' ? 'enter' : char === ' ' ? 'space' : 'key';
-      events.push({ time: step.typeStart + i / TYPING_CPS, type, gain: TYPING_GAIN });
-    });
+    for (const { kind, char, at } of step.strokes) {
+      if (kind === 'move') continue;
+      const type = kind === 'delete' ? 'key' : char === '\n' ? 'enter' : char === ' ' ? 'space' : 'key';
+      events.push({ time: step.typeStart + at, type, gain: TYPING_GAIN });
+    }
     events.push({ time: step.runAt, type: 'enter' });
     if (step.stopAt !== null) {
       for (let t = step.runAt; t < step.stopAt; t += LINE_DELAY) events.push({ time: t, type: 'tick' });

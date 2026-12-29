@@ -62,8 +62,18 @@ function drawCodeScene(frame) {
   $('chapter-title').textContent = frame.chapter.title;
   $('chapter-count').textContent = `${frame.chapter.index + 1} / ${frame.chapter.count}`;
   $('tab').textContent = frame.code.filename;
-  const tokens = tokenizePython(frame.code.typed).map((tok) => el('span', `t-${tok.type}`, tok.text));
-  if (frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
+  const { typed, cursorAt } = frame.code;
+  // At the end of the program the cursor is a block; inside it, a thin bar that does not push the text around.
+  const inside = cursorAt < typed.length;
+  let offset = 0;
+  const tokens = tokenizePython(typed).flatMap((tok) => {
+    const from = offset;
+    offset += tok.text.length;
+    const part = (text) => el('span', `t-${tok.type}`, text);
+    if (!inside || cursorAt < from || cursorAt >= offset) return [part(tok.text)];
+    return [part(tok.text.slice(0, cursorAt - from)), el('span', frame.code.cursor ? 'caret' : 'caret off', ''), part(tok.text.slice(cursorAt - from))];
+  });
+  if (!inside && frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
   $('code').replaceChildren(...tokens);
   $('out').replaceChildren(...frame.code.output.map((line, i) => el('span', frame.code.isError && i >= frame.code.errorFrom ? 'error' : '', `${line}\n`)));
   $('narration').replaceChildren(

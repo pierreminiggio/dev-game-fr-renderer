@@ -38,6 +38,7 @@
       "steps": [
         {
           "id": "unique",
+          "edit": true,
           "code": "inscrits = [7, 3, 7, 3, 7]\nuniques = set(inscrits)\nprint(len(uniques))\nprint(sorted(uniques))",
           "expect": {
             "stdout": "2\n[3, 7]"
@@ -68,6 +69,7 @@
       "steps": [
         {
           "id": "presence",
+          "edit": true,
           "code": "badges = {1, 2}\nprint(1 in badges)\nprint(5 in badges)",
           "expect": {
             "stdout": "True\nFalse"
@@ -105,6 +107,7 @@
         },
         {
           "id": "vrai-vide",
+          "edit": true,
           "code": "vide = set()\nvide.add(1)\nprint(vide)",
           "expect": {
             "stdout": "{1}"

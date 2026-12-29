@@ -39,6 +39,7 @@
       "steps": [
         {
           "id": "creation",
+          "edit": true,
           "code": "jours = (\"samedi\", \"dimanche\")\nprint(jours)",
           "expect": {
             "stdout": "('samedi', 'dimanche')"
@@ -54,6 +55,7 @@
       "steps": [
         {
           "id": "lecture",
+          "edit": true,
           "code": "jours = (\"samedi\", \"dimanche\")\nprint(jours[0])\nprint(len(jours))",
           "expect": {
             "stdout": "samedi\n2"

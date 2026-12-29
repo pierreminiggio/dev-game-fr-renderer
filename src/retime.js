@@ -1,5 +1,5 @@
 // Re-times an episode so that every chapter lasts long enough for its narration (measured on the real audio).
-import { INTRO_SECONDS, NARRATION_LEAD, chapterSpeechSeconds, layoutSteps } from './episode-timeline.js';
+import { INTRO_SECONDS, NARRATION_LEAD, chapterSpeechSeconds, layoutSteps, editBases } from './episode-timeline.js';
 import { introDelay } from './timeline.js';
 
 const CHAPTER_PAD = 0.8; // pause after the narration of a chapter
@@ -13,13 +13,14 @@ const up = (seconds) => Math.ceil(seconds * 10 - 1e-9) / 10;
  */
 export function retimeEpisode(episode, durations) {
   const intro = INTRO_SECONDS + introDelay(durations.hook);
+  const bases = editBases(episode.chapters);
   let start = 0;
   const chapters = episode.chapters.map((chapter, index) => {
     const offset = index === 0 ? intro : 0;
     const speech = durations.chapters[chapter.id];
     // Steps with a countdown wait for the narration to end, so the layout needs the real narration length.
     const speechEnd = offset + NARRATION_LEAD + (speech ?? chapterSpeechSeconds(chapter));
-    const stepsEnd = layoutSteps(chapter.steps ?? [], { from: offset, speechEnd }).at(-1)?.end ?? 0;
+    const stepsEnd = layoutSteps(chapter.steps ?? [], { from: offset, speechEnd, bases }).at(-1)?.end ?? 0;
     const needed = Math.max(MIN_CHAPTER, stepsEnd, speech === undefined ? 0 : speechEnd + CHAPTER_PAD);
     const retimed = { ...chapter, start: Math.round(start * 10) / 10, ...(speech === undefined ? {} : { narrationSeconds: speech }) };
     start += up(needed);

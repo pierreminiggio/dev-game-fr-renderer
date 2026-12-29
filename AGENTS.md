@@ -13,6 +13,7 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 - `src/episode.js` + `episodes/<id>.json` — an episode as data (hook, chapters, narration, code steps with the output they promise: `stdout`, `error`, or `infinite` for a loop that never ends; `stdin` for the answers typed at `input()` prompts, shown in `stdout` as a terminal would, which may then precede an `error`).
 - `src/episode-timeline.js` — the whole episode as a pure function of time: 3D intro, then the code scene (typing, run, output).
 - `src/python-highlight.js` — Python syntax colouring that works on half-typed code.
+- `src/code-edit.js` — the keystrokes that turn one program into the next. `src/episode-id.js` — cleans a typed episode id.
 - `src/narration.js`, `src/code-speech.js` — inline code in narration (between backticks) and how it is read aloud.
 - `src/voice.js`, `src/speech.js`, `src/azure-tts.js`, `src/retime.js`, `src/wav.js` — narration jobs and voice providers (Azure, Piper), SSML with
   English programming terms, re-timing the episode on the real audio length, WAV I/O.
@@ -85,6 +86,10 @@ For **every** change, deliver:
     "Python" is pronounced in French and is not in `DEFAULT_TERMS`. Do not write a `spoken` override unless the narration cannot say it.
   - The multilingual voice can read a French word as English ("ranger" as a park ranger). Fix it once for every
     episode in `RESPELLINGS` (`src/speech.js`): a French spelling that sounds the same, for the voice only.
+- Every time you design the next code step, ask: should the viewer see the previous program being changed, or a new one
+  being written? A step with `"edit": true` keeps the previous program (and its output) on screen, then deletes and retypes
+  only what differs (`src/code-edit.js`). Use it to solve the problem just shown, to fix a trap, or to grow the same program.
+  Leave it out for a new example, a new subject or a challenge unrelated to what is on screen. It works across chapters.
 - The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
   runs that code too. Each snippet runs in its own empty folder, so file examples must create the files they read.

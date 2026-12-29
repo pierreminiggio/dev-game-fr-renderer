@@ -50,6 +50,7 @@
       "steps": [
         {
           "id": "saisie",
+          "edit": true,
           "code": "taches = []\nwhile True:\n    nom = input(\"Tâche ? \")\n    if nom == \"fin\":\n        break\n    taches.append(nom)\nprint(len(taches), \"tâches\")",
           "stdin": [
             "Coder",
@@ -92,6 +93,7 @@
         },
         {
           "id": "lignes",
+          "edit": true,
           "code": "texte = \"Faire du sport\\nLire\\n\"\nprint(texte.splitlines())",
           "expect": {
             "stdout": "['Faire du sport', 'Lire']"

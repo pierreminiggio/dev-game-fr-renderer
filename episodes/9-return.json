@@ -35,6 +35,7 @@
       "steps": [
         {
           "id": "renvoie",
+          "edit": true,
           "code": "def total(a, b):\n    return a + b\n\nsomme = total(2, 3)\nprint(somme)",
           "expect": {
             "stdout": "5"
@@ -50,6 +51,7 @@
       "steps": [
         {
           "id": "calculs",
+          "edit": true,
           "code": "def total(a, b):\n    return a + b\n\nprint(total(2, 3) * 10)",
           "expect": {
             "stdout": "50"
@@ -102,6 +104,7 @@
         },
         {
           "id": "corrige",
+          "edit": true,
           "code": "def total(a, b):\n    return a + b\n\nsomme = total(2, 3)\nprint(somme)",
           "expect": {
             "stdout": "5"

@@ -37,6 +37,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the episode id
+        id: episode
+        env:
+          TYPED: ${{ inputs.episode }}
+        run: |
+          id=$(node scripts/episode-id.mjs "$TYPED")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: ${{ inputs.provider == 'piper' }}
         with:
@@ -52,7 +59,7 @@ jobs:
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
           PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
           CTA: ${{ inputs.cta }}
@@ -62,5 +69,5 @@ jobs:
           node scripts/voice.mjs "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
-          name: voice-${{ inputs.episode }}
-          path: out/voice/${{ inputs.episode }}
+          name: voice-${{ steps.episode.outputs.id }}
+          path: out/voice/${{ steps.episode.outputs.id }}

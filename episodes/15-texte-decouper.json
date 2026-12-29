@@ -40,6 +40,7 @@
       "steps": [
         {
           "id": "mots",
+          "edit": true,
           "code": "phrase = \"Python est génial\"\nmots = phrase.split()\nprint(mots)\nprint(mots[0])",
           "expect": {
             "stdout": "['Python', 'est', 'génial']\nPython"
@@ -107,6 +108,7 @@
         },
         {
           "id": "range-resultat",
+          "edit": true,
           "code": "mot = \"chat\"\nmot = mot.replace(\"t\", \"r\")\nprint(mot)",
           "expect": {
             "stdout": "char"

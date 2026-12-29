@@ -41,6 +41,7 @@
       "steps": [
         {
           "id": "ecriture",
+          "edit": true,
           "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nprint(\"Sauvé\")",
           "expect": {
             "stdout": "Sauvé"
@@ -56,6 +57,7 @@
       "steps": [
         {
           "id": "lecture",
+          "edit": true,
           "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nwith open(\"score.txt\") as f:\n    print(f.read())",
           "expect": {
             "stdout": "42"
@@ -71,6 +73,7 @@
       "steps": [
         {
           "id": "ajout",
+          "edit": true,
           "code": "with open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Léa\\n\")\nwith open(\"jeux.txt\", \"a\") as f:\n    f.write(\"Tom\\n\")\nwith open(\"jeux.txt\") as f:\n    print(f.read())",
           "expect": {
             "stdout": "Léa\nTom"
@@ -86,6 +89,7 @@
       "steps": [
         {
           "id": "ecrase",
+          "edit": true,
           "code": "with open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Léa\")\nwith open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Tom\")\nwith open(\"jeux.txt\") as f:\n    print(f.read())",
           "expect": {
             "stdout": "Tom"

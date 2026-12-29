@@ -39,6 +39,7 @@
       "steps": [
         {
           "id": "protege",
+          "edit": true,
           "code": "try:\n    age = int(input(\"Ton âge ? \"))\n    print(age)\nexcept ValueError:\n    print(\"Ce n’est pas un nombre\")",
           "stdin": [
             "abc"
@@ -57,6 +58,7 @@
       "steps": [
         {
           "id": "normal",
+          "edit": true,
           "code": "try:\n    age = int(input(\"Ton âge ? \"))\n    print(age)\nexcept ValueError:\n    print(\"Ce n’est pas un nombre\")",
           "stdin": [
             "20"
@@ -75,6 +77,7 @@
       "steps": [
         {
           "id": "boucle",
+          "edit": true,
           "code": "while True:\n    try:\n        age = int(input(\"Ton âge ? \"))\n        break\n    except ValueError:\n        print(\"Un nombre !\")\nprint(age)",
           "stdin": [
             "abc",
@@ -109,6 +112,7 @@
       "steps": [
         {
           "id": "mauvais",
+          "edit": true,
           "code": "try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"Impossible\")",
           "expect": {
             "error": "ZeroDivisionError: division by zero"

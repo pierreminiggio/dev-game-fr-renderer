@@ -1,9 +1,9 @@
 // An episode as a pure function of time: the 3D intro, then the code scene (typing, running, output, countdown).
 import { answerLines } from './episode.js';
 import { DURATION as INTRO_SECONDS, BASE_HOOK_SECONDS, introDelay } from './timeline.js';
+import { editStrokes, textAt, TYPING_CPS } from './code-edit.js';
 
-export { INTRO_SECONDS };
-export const TYPING_CPS = 14; // characters typed per second
+export { INTRO_SECONDS, TYPING_CPS };
 export const LINE_DELAY = 0.3; // delay between output lines
 export const ANSWER_PAUSE = 0.8; // a prompt waits this long before its answer is typed
 export const HOOK_AT = 0.3; // the hook line starts at this instant
@@ -14,6 +14,7 @@ const INFINITE_RATE = 20; // lines counted per second while it runs
 const INFINITE_VISIBLE = 4; // lines shown before the counter takes over
 const STOPPED = '■ Arrêt forcé (KeyboardInterrupt)';
 const LEAD_IN = 0.6; // pause before typing starts
+const EDIT_LEAD = 1.2; // longer before an edit: the old program is read once more
 const RUN_DELAY = 0.6; // pause between the last typed character and the run
 const HOLD = 2.5; // how long the result stays before the next step
 const FADE = 0.4; // fade from the 3D intro to the code scene
@@ -76,11 +77,20 @@ export const estimateSpeechSeconds = (text) => text.length / SPEECH_CPS;
 export const chapterSpeechSeconds = (chapter) => chapter.narrationSeconds ?? estimateSpeechSeconds(chapter.spoken ?? chapter.narration);
 
 /**
+ * The program each `edit` step starts from: the code of the step before it, even from an earlier chapter.
+ * @returns {Map<object, string>} by step
+ */
+export function editBases(chapters) {
+  const steps = chapters.flatMap((chapter) => chapter.steps ?? []);
+  return new Map(steps.flatMap((step, i) => (step.edit && i > 0 ? [[step, steps[i - 1].code]] : [])));
+}
+
+/**
  * Schedules the code steps of a chapter one after the other.
  * A step with a countdown waits until the narration has ended (`speechEnd`), counts down, and only then types the answer.
- * @param from where the steps may start; speechEnd: when the chapter's narration ends
+ * @param from where the steps may start; speechEnd: when the chapter's narration ends; bases: see editBases
  */
-export function layoutSteps(steps, { from, speechEnd }) {
+export function layoutSteps(steps, { from, speechEnd, bases = new Map() }) {
   let cursor = from;
   return steps.map((step) => {
     const lines = outputLines(step.expect);
@@ -88,8 +98,10 @@ export function layoutSteps(steps, { from, speechEnd }) {
     const countdownStart = countdown ? Math.max(cursor, speechEnd + PAUSE_AFTER_SPEECH) : null;
     const countdownEnd = countdown ? countdownStart + countdown : null;
     const windowStart = countdown ? countdownStart : cursor;
-    const typeStart = countdown ? countdownEnd + COUNTDOWN_LEAD : cursor + LEAD_IN;
-    const typeEnd = typeStart + step.code.length / TYPING_CPS;
+    const base = bases.get(step);
+    const typeStart = countdown ? countdownEnd + COUNTDOWN_LEAD : cursor + (base === undefined ? LEAD_IN : EDIT_LEAD);
+    const { strokes, duration } = editStrokes(base ?? '', step.code);
+    const typeEnd = typeStart + duration;
     const runAt = typeEnd + RUN_DELAY;
     const stopAt = step.expect.infinite !== undefined ? runAt + INFINITE_SECONDS : null;
     const schedule = scheduleOutput(lines, step.stdin ?? [], runAt);
@@ -99,7 +111,7 @@ export function layoutSteps(steps, { from, speechEnd }) {
     cursor = end;
     return {
       id: step.id, code: step.code, filename: step.filename ?? 'main.py', isError: step.expect.error !== undefined, lines,
-      countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, runAt, stopAt, outputEnd, end,
+      countdown, countdownStart, countdownEnd, windowStart, typeStart, typeEnd, base, strokes, runAt, stopAt, outputEnd, end,
       errorFrom, lineTimes: schedule.lineTimes, answers: schedule.answers,
     };
   });
@@ -113,12 +125,15 @@ export function buildTimeline(episode) {
     index, id: c.id, title: c.title, narration: c.narration, start: c.start,
     end: episode.chapters[index + 1]?.start ?? episode.durationSeconds,
   }));
+  const bases = editBases(episode.chapters);
   const steps = episode.chapters.flatMap((chapter, chapterIndex) => {
     const from = chapter.start + (chapterIndex === 0 ? introSeconds : 0);
     const speechEnd = from + NARRATION_LEAD + chapterSpeechSeconds(chapter);
-    return layoutSteps(chapter.steps ?? [], { from, speechEnd }).map((step) => ({
-      ...step, chapterIndex, split: episode.format === '169' && needsSideBySide(step.code, step.lines.length),
-    }));
+    return layoutSteps(chapter.steps ?? [], { from, speechEnd, bases }).map((step) => {
+      // While a program is edited, the editor is as tall as the longer of the two.
+      const tallest = [step.code, step.base ?? ''].sort((a, b) => b.split('\n').length - a.split('\n').length)[0];
+      return { ...step, chapterIndex, split: episode.format === '169' && needsSideBySide(tallest, step.lines.length) };
+    });
   });
   return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
 }
@@ -135,28 +150,41 @@ export function scheduleErrors(timeline) {
   return errors;
 }
 
+/** The editor and the output panel while `step` is the current one. */
+function stepScreen(step, t) {
+  const base = step.base ?? '';
+  const { text, cursor } = textAt(base, step, t - step.typeStart);
+  let output = visibleOutput(step, t);
+  let isError = step.isError && output.length > step.errorFrom;
+  if (step.stopAt !== null && t >= step.runAt) {
+    isError = t >= step.stopAt;
+    output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
+    if (isError) output.push(STOPPED);
+  }
+  return { filename: step.filename, typed: text, cursorAt: cursor, output, isError, errorFrom: step.errorFrom, split: step.split };
+}
+
 export function computeEpisodeFrame(timeline, time) {
   const t = clamp(time, 0, timeline.duration);
   const chapter = timeline.chapters.filter((c) => c.start <= t).at(-1);
-  const step = timeline.steps.filter((s) => s.chapterIndex === chapter.index && s.windowStart <= t).at(-1);
+  const at = timeline.steps.findLastIndex((s) => s.chapterIndex <= chapter.index && (s.chapterIndex < chapter.index || s.windowStart <= t));
+  const current = timeline.steps[at]?.chapterIndex === chapter.index ? timeline.steps[at] : undefined;
+  const next = timeline.steps[at + 1];
+  // Before an edit starts, the program it changes is still there, with what it printed.
+  const waiting = current && t < current.typeStart && current.base !== undefined ? current : undefined;
+  const coming = !current && next?.chapterIndex === chapter.index && next.base !== undefined ? next : undefined;
+  const editing = waiting ?? coming;
 
-  let code = { filename: 'main.py', typed: '', output: [], isError: false, errorFrom: 0, split: false };
+  let code = { filename: 'main.py', typed: '', cursorAt: 0, output: [], isError: false, errorFrom: 0, split: false };
   let countdown = null;
-  if (step) {
-    const typedCount = clamp(Math.floor((t - step.typeStart) * TYPING_CPS), 0, step.code.length);
-    let output = visibleOutput(step, t);
-    let isError = step.isError && output.length > step.errorFrom;
-    if (step.stopAt !== null && t >= step.runAt) {
-      isError = t >= step.stopAt;
-      output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
-      if (isError) output.push(STOPPED);
-    }
-    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError, errorFrom: step.errorFrom, split: step.split };
-    if (step.countdown && t >= step.countdownStart && t < step.countdownEnd) {
-      countdown = { number: Math.ceil(step.countdownEnd - t - 1e-9), total: step.countdown };
-    }
+  if (editing) {
+    const previous = timeline.steps[timeline.steps.indexOf(editing) - 1];
+    code = stepScreen(previous, previous.end);
+  } else if (current) code = stepScreen(current, t);
+  if (current?.countdown && t >= current.countdownStart && t < current.countdownEnd) {
+    countdown = { number: Math.ceil(current.countdownEnd - t - 1e-9), total: current.countdown };
   }
-  const typing = step ? t < step.runAt : false;
+  const typing = current ? t < current.runAt : false;
   return {
     t,
     mode: t < timeline.intro.seconds ? 'intro' : 'code',

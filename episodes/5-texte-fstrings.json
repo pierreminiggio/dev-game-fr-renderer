@@ -39,6 +39,7 @@
       "steps": [
         {
           "id": "plus",
+          "edit": true,
           "code": "prenom = \"Léa\"\nprint(\"Salut \" + prenom + \" !\")",
           "expect": {
             "stdout": "Salut Léa !"
@@ -54,6 +55,7 @@
       "steps": [
         {
           "id": "premiere",
+          "edit": true,
           "code": "prenom = \"Léa\"\nage = 20\nprint(f\"Salut {prenom}, tu as {age} ans\")",
           "expect": {
             "stdout": "Salut Léa, tu as 20 ans"
@@ -121,6 +123,7 @@
         },
         {
           "id": "avec-f",
+          "edit": true,
           "code": "prenom = \"Léa\"\nprint(f\"Salut {prenom}\")",
           "expect": {
             "stdout": "Salut Léa"

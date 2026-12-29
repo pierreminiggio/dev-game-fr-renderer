@@ -39,6 +39,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check the episode id
+        id: episode
+        env:
+          TYPED: ${{ inputs.episode }}
+        run: |
+          id=$(node scripts/episode-id.mjs "$TYPED")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: ${{ inputs.provider == 'piper' }}
         with:
@@ -58,11 +65,11 @@ jobs:
           pip install -r requirements-voice.txt
           python3 -m piper.download_voices "$VOICE" --data-dir voices
       - name: Narration
-        if: ${{ inputs.provider != 'none' && inputs.episode != '' }}
+        if: ${{ inputs.provider != 'none' && steps.episode.outputs.id != '' }}
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
           PROVIDER: ${{ inputs.provider }}
           VOICE: ${{ inputs.voice }}
           CTA: ${{ inputs.cta }}
@@ -72,7 +79,7 @@ jobs:
           node scripts/voice.mjs "${args[@]}"
       - name: Render
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
           PROVIDER: ${{ inputs.provider }}
           FORMAT: ${{ inputs.format }}
           FPS: ${{ inputs.fps }}
@@ -84,13 +91,13 @@ jobs:
           if [ -n "$EPISODE" ] && [ "$PROVIDER" != "none" ]; then args+=(--voice-dir "out/voice/$EPISODE"); fi
           node scripts/render.mjs "${args[@]}"
       - name: Thumbnail
-        if: ${{ inputs.episode != '' }}
+        if: ${{ steps.episode.outputs.id != '' }}
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
         run: node scripts/thumbnail.mjs --episode "$EPISODE"
       - name: Collect the files to publish (flat, because the downloader of the content manager loses sub-folders)
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
         run: node scripts/collect-artifact.mjs --episode "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:

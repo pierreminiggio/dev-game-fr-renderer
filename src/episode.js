@@ -54,6 +54,7 @@ export function validateEpisode(ep) {
   }
 
   const seen = new Set();
+  let file; // of the previous step
   for (const chapter of chapters) {
     for (const step of stepsOf(chapter)) {
       if (seen.has(step.id)) errors.push(`Duplicate step id "${step.id}"`);
@@ -70,6 +71,11 @@ export function validateEpisode(ep) {
         errors.push(`Step "${step.id}" needs exactly one of stdout or error (or infinite) in expect`);
       }
       errors.push(...stdinErrors(step));
+      const filename = step.filename ?? 'main.py';
+      if (step.edit !== undefined && typeof step.edit !== 'boolean') errors.push(`Step "${step.id}" edit must be true or false`);
+      else if (step.edit && file === undefined) errors.push(`Step "${step.id}" has no previous program to edit`);
+      else if (step.edit && file !== filename) errors.push(`Step "${step.id}" cannot edit a program from another file`);
+      file = filename;
       if (expect.infinite !== undefined && !(isText(expect.infinite) && !expect.infinite.includes('\n'))) {
         errors.push(`Step "${step.id}" infinite must be the single line that is printed forever`);
       }

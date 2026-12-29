@@ -35,6 +35,7 @@
       "steps": [
         {
           "id": "court",
+          "edit": true,
           "code": "doubles = [i * 2 for i in range(4)]\nprint(doubles)",
           "expect": {
             "stdout": "[0, 2, 4, 6]"
@@ -102,6 +103,7 @@
         },
         {
           "id": "crochets",
+          "edit": true,
           "code": "x = [i for i in range(3)]\nprint(len(x))",
           "expect": {
             "stdout": "3"

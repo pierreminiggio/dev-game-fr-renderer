@@ -39,6 +39,7 @@
       "steps": [
         {
           "id": "creation",
+          "edit": true,
           "code": "prix = {\"pomme\": 2, \"pain\": 1}\nprint(prix)",
           "expect": {
             "stdout": "{'pomme': 2, 'pain': 1}"
@@ -54,6 +55,7 @@
       "steps": [
         {
           "id": "lecture",
+          "edit": true,
           "code": "prix = {\"pomme\": 2, \"pain\": 1}\nprint(prix[\"pomme\"])",
           "expect": {
             "stdout": "2"
@@ -69,6 +71,7 @@
       "steps": [
         {
           "id": "ajout",
+          "edit": true,
           "code": "prix = {\"pomme\": 2}\nprix[\"lait\"] = 3\nprix[\"pomme\"] = 4\nprint(prix)",
           "expect": {
             "stdout": "{'pomme': 4, 'lait': 3}"
@@ -84,6 +87,7 @@
       "steps": [
         {
           "id": "items",
+          "edit": true,
           "code": "prix = {\"pomme\": 2, \"pain\": 1}\nfor nom, valeur in prix.items():\n    print(f\"{nom} : {valeur} euros\")",
           "expect": {
             "stdout": "pomme : 2 euros\npain : 1 euros"
@@ -106,6 +110,7 @@
         },
         {
           "id": "verifie",
+          "edit": true,
           "code": "prix = {\"pomme\": 2}\nif \"kiwi\" in prix:\n    print(prix[\"kiwi\"])\nelse:\n    print(\"Pas en stock\")",
           "expect": {
             "stdout": "Pas en stock"

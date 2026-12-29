@@ -26,11 +26,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check the episode id
+        id: episode
+        env:
+          TYPED: ${{ inputs.episode }}
+        run: |
+          id=$(node scripts/episode-id.mjs "$TYPED")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Render the requested instants
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ steps.episode.outputs.id }}
           TIMES: ${{ inputs.times }}
           FORMAT: ${{ inputs.format }}
           SCALE: ${{ inputs.scale }}
