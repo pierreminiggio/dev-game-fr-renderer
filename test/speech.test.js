@@ -84,3 +84,23 @@ test('IndexError is an English term in prose too', () => {
 test('try, except and the later exceptions are English terms in prose', () => {
   for (const word of ['try', 'except', 'KeyError', 'ZeroDivisionError', 'FileNotFoundError']) assert.ok(DEFAULT_TERMS.includes(word), word);
 });
+
+// The multilingual voice reads "ranger" as the noun (a park ranger). "rangé" sounds exactly like the verb.
+const verb = (written, said) => `<sub alias="${said}">${written}</sub>`;
+
+test('the verb "ranger" is said as the French infinitive, and still written "ranger"', () => {
+  assert.equal(body(toSsml('On peut le ranger dans une variable.', options)), `On peut le ${verb('ranger', 'rangé')} dans une variable.`);
+  assert.equal(body(toSsml('Ranger, puis ranger.', options)), `${verb('Ranger', 'Rangé')}, puis ${verb('ranger', 'rangé')}.`);
+});
+
+test('only the word "ranger" itself is respelled', () => {
+  assert.equal(body(toSsml('Un rangement pour déranger.', options)), 'Un rangement pour déranger.');
+});
+
+test('a French function named ranger in backticks sounds like the verb too', () => {
+  assert.match(toSsml('Appelle `ranger()`.', options), /<sub alias="rangé">ranger<\/sub>/);
+});
+
+test('a respelled verb and an English term live in the same sentence', () => {
+  assert.equal(body(toSsml('Pour ranger un int.', options)), `Pour ${verb('ranger', 'rangé')} un ${en('int')}.`);
+});

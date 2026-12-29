@@ -2,6 +2,7 @@
 //  - programming words (and the inline code between backticks) are pronounced in American English,
 //    with a short pause around them so that they are not swallowed
 //  - the language name "Python" is deliberately not in the list: it is pronounced in French
+//  - French words that the voice would read as English are respelled for the voice only (RESPELLINGS)
 import { splitNarration } from './narration.js';
 import { speakCode, mergeSegments, words } from './code-speech.js';
 
@@ -18,6 +19,11 @@ export const DEFAULT_TERMS = [
 ];
 
 export const episodeTerms = (episode) => [...new Set([...DEFAULT_TERMS, ...(episode.terms ?? [])])];
+
+// French words the multilingual voice mistakes for English ones, with a French spelling that sounds the same.
+// Only the voice gets the respelling: subtitles and on-screen text keep the real word.
+const RESPELLINGS = { ranger: 'rangé' };
+const respellPattern = new RegExp(`(?<![\\p{L}\\p{N}_])(${Object.keys(RESPELLINGS).join('|')})(?![\\p{L}\\p{N}_])`, 'giu');
 
 const escapeXml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -46,7 +52,15 @@ export function speechSegments(text, { terms }) {
 const english = (text) =>
   `<break time="${PAUSE_BEFORE_MS}ms"/><lang xml:lang="${ACCENT}">${escapeXml(text)}</lang><break time="${PAUSE_AFTER_MS}ms"/>`;
 
+function french(text) {
+  return escapeXml(text).replace(respellPattern, (word) => {
+    const said = RESPELLINGS[word.toLowerCase()];
+    const capital = word[0] !== word[0].toLowerCase();
+    return `<sub alias="${capital ? said[0].toUpperCase() + said.slice(1) : said}">${word}</sub>`;
+  });
+}
+
 export function toSsml(text, { voice, terms }) {
-  const body = speechSegments(text, { terms }).map((s) => (s.lang === 'en' ? english(s.text) : escapeXml(s.text))).join('');
+  const body = speechSegments(text, { terms }).map((s) => (s.lang === 'en' ? english(s.text) : french(s.text))).join('');
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR"><voice name="${voice}">${body}</voice></speak>`;
 }

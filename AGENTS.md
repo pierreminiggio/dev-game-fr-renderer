@@ -83,6 +83,8 @@ For **every** change, deliver:
   - Never list outputs with commas: write "0, puis 1, puis 2".
   - English words use the American accent (`en-US`), with a short pause before and after (`PAUSE_BEFORE_MS`, `PAUSE_AFTER_MS`).
     "Python" is pronounced in French and is not in `DEFAULT_TERMS`. Do not write a `spoken` override unless the narration cannot say it.
+  - The multilingual voice can read a French word as English ("ranger" as a park ranger). Fix it once for every
+    episode in `RESPELLINGS` (`src/speech.js`): a French spelling that sounds the same, for the voice only.
 - The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
   runs that code too. Each snippet runs in its own empty folder, so file examples must create the files they read.
