@@ -3,8 +3,13 @@
 //  - range(a, b) is "range de a à b"; any other call is "name de arg virgule arg" (every comma between parameters is said)
 import { KEYWORDS, BUILTINS } from './python-highlight.js';
 
-const EXCEPTIONS = new Set(['IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError']);
-const METHODS = new Set(['upper', 'lower', 'strip', 'append', 'items', 'values']);
+const EXCEPTIONS = new Set(['IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError',
+  'FileNotFoundError', 'KeyError', 'ZeroDivisionError']);
+// English names that are neither keywords nor built-ins: methods, modules and what they contain.
+const METHODS = new Set([
+  'upper', 'lower', 'strip', 'append', 'items', 'values', 'sort', 'remove', 'insert', 'pop', 'split', 'join',
+  'replace', 'add', 'get', 'read', 'write', 'splitlines', 'math', 'sqrt', 'ceil', 'floor', 'pi',
+]);
 const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word) || METHODS.has(word);
 /** IndentationError -> "Indentation Error", afficher_bonjour -> "afficher bonjour" */
 export const words = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
@@ -67,7 +72,7 @@ const OPERATORS = {
   '**': 'puissance', '//': 'division entière par', '<': 'inférieur à', '>': 'supérieur à', '=': 'égal',
   '+': 'plus', '-': 'moins', '*': 'fois', '/': 'divisé par', '%': 'modulo',
 };
-const TOKEN = /f"[^"]*"|f'[^']*'|\{\}|\[\]|\[|\.(?=[\p{L}_])|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
+const TOKEN = /f"[^"]*"|f'[^']*'|\{\}|\[\]|\[|(?<=[\[\d]):|:(?=\d)|\.(?=[\p{L}_])|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
 
 // f"Salut {prenom}" is "f Salut accolades prenom": what is between braces is code, the rest is text.
 const fStringSegments = (body) => [
@@ -81,6 +86,7 @@ function tokenSegments(source) {
     if (token === ',') parts.push(fr('virgule'));
     else if (Object.hasOwn(OPERATORS, token)) parts.push(fr(OPERATORS[token]));
     else if (token === '.') parts.push(fr('point'));
+    else if (token === ':') parts.push(fr('deux points'));
     else if (token === '{}') parts.push(fr('accolades'));
     else if (token === '[]') parts.push(fr('crochets'));
     else if (token === '[') parts.push(fr('crochet'));

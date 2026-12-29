@@ -1,0 +1,157 @@
+{
+  "id": "19-fichiers",
+  "ready": false,
+  "title": "Les fichiers en Python : sauvegarder et relire des données",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Ton programme oublie tout quand il s’arrête.",
+  "intro": {
+    "caption": "Écrire un fichier avec open : c’est parti.",
+    "filename": "save.py",
+    "code": "f = open(\"a.txt\", \"w\")\nf.write(\"ok\")\nprint(\"Sauvé\")",
+    "stdout": "Sauvé"
+  },
+  "terms": [
+    "open",
+    "read",
+    "write",
+    "with"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Les variables disparaissent quand le programme se termine. Pour garder un score, il faut un fichier.",
+      "steps": [
+        {
+          "id": "perdu",
+          "code": "score = 42\nprint(score)",
+          "expect": {
+            "stdout": "42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Écrire dans un fichier",
+      "start": 40,
+      "narration": "On ouvre le fichier avec `open` en mode écriture, puis `write` écrit le texte. Le mot `with` le referme tout seul.",
+      "steps": [
+        {
+          "id": "ecriture",
+          "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nprint(\"Sauvé\")",
+          "expect": {
+            "stdout": "Sauvé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Relire le fichier",
+      "start": 73,
+      "narration": "En mode normal, `read` renvoie tout le contenu, sous forme de texte.",
+      "steps": [
+        {
+          "id": "lecture",
+          "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nwith open(\"score.txt\") as f:\n    print(f.read())",
+          "expect": {
+            "stdout": "42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Ajouter à la fin",
+      "start": 107,
+      "narration": "Le mode `\"a\"` ajoute à la fin. Le signe antislash n passe à la ligne.",
+      "steps": [
+        {
+          "id": "ajout",
+          "code": "with open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Léa\\n\")\nwith open(\"jeux.txt\", \"a\") as f:\n    f.write(\"Tom\\n\")\nwith open(\"jeux.txt\") as f:\n    print(f.read())",
+          "expect": {
+            "stdout": "Léa\nTom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-ecrase",
+      "title": "Le piège : tout effacer",
+      "start": 146,
+      "narration": "Le piège : le mode `\"w\"` efface tout le contenu avant d’écrire.",
+      "steps": [
+        {
+          "id": "ecrase",
+          "code": "with open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Léa\")\nwith open(\"jeux.txt\", \"w\") as f:\n    f.write(\"Tom\")\nwith open(\"jeux.txt\") as f:\n    print(f.read())",
+          "expect": {
+            "stdout": "Tom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "title": "Le fichier absent",
+      "start": 184,
+      "narration": "Lire un fichier qui n’existe pas provoque une erreur, qu’on peut attraper avec `try`.",
+      "steps": [
+        {
+          "id": "secours",
+          "code": "try:\n    with open(\"vide.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"Pas de sauvegarde\")",
+          "expect": {
+            "stdout": "Pas de sauvegarde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : compter les lignes",
+      "start": 219,
+      "narration": "À toi de jouer : écris deux prénoms dans un fichier, puis compte ses lignes. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "lignes",
+          "code": "with open(\"n.txt\", \"w\") as f:\n    f.write(\"Léa\\nTom\\n\")\nwith open(\"n.txt\") as f:\n    print(len(f.read().split()))",
+          "expect": {
+            "stdout": "2"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : `open` avec `with`, puis `write` pour écrire et `read` pour relire. Dans le dernier épisode : un projet de liste de tâches."
+    }
+  ],
+  "seo": {
+    "summary": "Les fichiers en Python : un tutoriel en français pour débutants. Apprends à sauvegarder des données avec open(), à les relire et à éviter de les effacer.",
+    "points": [
+      "écrire un fichier",
+      "relire son contenu",
+      "ajouter sans effacer",
+      "gérer un fichier absent",
+      "compter des lignes"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 19,
+    "label": "Sauvegarder",
+    "keyword": "open",
+    "output": "score.txt",
+    "tagline": "N’oublie plus rien !",
+    "pose": "wave"
+  }
+}

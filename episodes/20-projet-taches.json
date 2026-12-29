@@ -1,0 +1,148 @@
+{
+  "id": "20-projet-taches",
+  "ready": false,
+  "title": "Projet Python : une liste de tâches qui se souvient",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Pour finir, un vrai outil que tu peux garder.",
+  "intro": {
+    "caption": "Ta liste avec append : c’est parti.",
+    "filename": "taches.py",
+    "code": "taches = []\ntaches.append(\"Coder\")\nprint(taches)",
+    "stdout": "['Coder']"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre outil garde une liste de tâches, les affiche, et les sauvegarde.",
+      "steps": [
+        {
+          "id": "liste",
+          "code": "taches = [\"Coder\", \"Dormir\"]\nfor t in taches:\n    print(\"-\", t)",
+          "expect": {
+            "stdout": "- Coder\n- Dormir"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Ajouter une tâche",
+      "start": 44,
+      "narration": "Une fonction ajoute la tâche à la liste.",
+      "steps": [
+        {
+          "id": "ajout",
+          "code": "def ajouter(taches, nom):\n    taches.append(nom)\n\ntaches = []\najouter(taches, \"Coder\")\nprint(taches)",
+          "expect": {
+            "stdout": "['Coder']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Le menu",
+      "start": 83,
+      "narration": "Une boucle demande des tâches, jusqu’à ce qu’on tape le mot fin.",
+      "steps": [
+        {
+          "id": "saisie",
+          "code": "taches = []\nwhile True:\n    nom = input(\"Tâche ? \")\n    if nom == \"fin\":\n        break\n    taches.append(nom)\nprint(len(taches), \"tâches\")",
+          "stdin": [
+            "Coder",
+            "Lire",
+            "fin"
+          ],
+          "expect": {
+            "stdout": "Tâche ? Coder\nTâche ? Lire\nTâche ? fin\n2 tâches"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sauver",
+      "title": "Sauvegarder",
+      "start": 128,
+      "narration": "On écrit une tâche par ligne dans un fichier.",
+      "steps": [
+        {
+          "id": "ecriture",
+          "code": "taches = [\"Coder\", \"Lire\"]\nwith open(\"t.txt\", \"w\") as f:\n    for t in taches:\n        f.write(t + \"\\n\")\nprint(\"Sauvé\")",
+          "expect": {
+            "stdout": "Sauvé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-lignes",
+      "title": "Le piège : les sauts de ligne",
+      "start": 167,
+      "narration": "Le piège : `split` sans argument coupe aussi aux espaces. Pour relire ligne par ligne, utilise `splitlines`.",
+      "steps": [
+        {
+          "id": "coupe",
+          "code": "texte = \"Faire du sport\\nLire\\n\"\nprint(texte.split())",
+          "expect": {
+            "stdout": "['Faire', 'du', 'sport', 'Lire']"
+          }
+        },
+        {
+          "id": "lignes",
+          "code": "texte = \"Faire du sport\\nLire\\n\"\nprint(texte.splitlines())",
+          "expect": {
+            "stdout": "['Faire du sport', 'Lire']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : terminer une tâche",
+      "start": 210,
+      "narration": "À toi de jouer : retire la tâche terminée, puis affiche ce qui reste. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "terminer",
+          "code": "taches = [\"Coder\", \"Lire\", \"Dormir\"]\nfait = \"Lire\"\nif fait in taches:\n    taches.remove(fait)\nfor t in taches:\n    print(\"-\", t)",
+          "expect": {
+            "stdout": "- Coder\n- Dormir"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 262,
+      "narration": "Récap : des listes, des fonctions, des boucles et des fichiers, tu as un vrai outil. C’est la fin de la saison : bravo, et à très vite."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants : crée une liste de tâches pas à pas, en français, avec des listes, des fonctions, une boucle et un fichier.",
+    "points": [
+      "ajouter des tâches",
+      "saisir des tâches jusqu’au mot fin",
+      "sauvegarder dans un fichier",
+      "relire avec splitlines()",
+      "retirer une tâche terminée"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 20,
+    "label": "Projet final",
+    "keyword": "append",
+    "output": "- Coder",
+    "tagline": "Ne plus rien oublier !",
+    "pose": "cheer"
+  }
+}

@@ -80,3 +80,7 @@ test('text coming from code is escaped too', () => {
 test('IndexError is an English term in prose too', () => {
   assert.equal(body(toSsml('Une IndexError.', options)), `Une ${en('Index Error')}.`);
 });
+
+test('try, except and the later exceptions are English terms in prose', () => {
+  for (const word of ['try', 'except', 'KeyError', 'ZeroDivisionError', 'FileNotFoundError']) assert.ok(DEFAULT_TERMS.includes(word), word);
+});

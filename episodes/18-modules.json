@@ -1,0 +1,158 @@
+{
+  "id": "18-modules",
+  "ready": false,
+  "title": "import en Python : utiliser les modules",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Quelqu’un a déjà écrit le code dont tu as besoin.",
+  "intro": {
+    "caption": "Les modules avec import : c’est parti.",
+    "filename": "outils.py",
+    "code": "import math\nprint(math.sqrt(9))",
+    "stdout": "3.0"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Calculer une racine carrée soi-même serait compliqué. Python sait déjà le faire.",
+      "steps": [
+        {
+          "id": "a-la-main",
+          "code": "print(3 * 3)",
+          "expect": {
+            "stdout": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "title": "Importer un module",
+      "start": 41,
+      "narration": "Avec `import`, on charge un module. Ensuite, un point donne accès à ses fonctions.",
+      "steps": [
+        {
+          "id": "racine",
+          "code": "import math\nprint(math.sqrt(16))",
+          "expect": {
+            "stdout": "4.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arrondir",
+      "title": "Arrondir",
+      "start": 76,
+      "narration": "`ceil` arrondit vers le haut, et `floor` vers le bas.",
+      "steps": [
+        {
+          "id": "arrondis",
+          "code": "import math\nprint(math.ceil(4.2))\nprint(math.floor(4.8))",
+          "expect": {
+            "stdout": "5\n4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "from",
+      "title": "Importer un seul outil",
+      "start": 111,
+      "narration": "Avec `from`, on prend seulement ce qu’il faut, et on l’écrit sans le préfixe.",
+      "steps": [
+        {
+          "id": "direct",
+          "code": "from math import sqrt\nprint(sqrt(25))",
+          "expect": {
+            "stdout": "5.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pi",
+      "title": "Une constante utile",
+      "start": 147,
+      "narration": "Le module contient aussi des valeurs, comme le nombre pi. Les deux étoiles calculent le carré, et `round` garde deux chiffres après la virgule.",
+      "steps": [
+        {
+          "id": "cercle",
+          "code": "import math\nrayon = 2\nprint(round(math.pi * rayon ** 2, 2))",
+          "expect": {
+            "stdout": "12.57"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-oubli",
+      "title": "Le piège : oublier import",
+      "start": 183,
+      "narration": "Le piège : sans l’import, Python ne connaît pas `math`, et affiche `NameError`.",
+      "steps": [
+        {
+          "id": "oubli",
+          "code": "print(math.sqrt(16))",
+          "expect": {
+            "error": "NameError: name 'math' is not defined. Did you forget to import 'math'?"
+          }
+        },
+        {
+          "id": "ajoute",
+          "code": "import math\nprint(math.sqrt(16))",
+          "expect": {
+            "stdout": "4.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les cartons",
+      "start": 220,
+      "narration": "À toi de jouer : combien de boîtes de 6 faut-il pour ranger 20 œufs ? Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "boites",
+          "code": "import math\noeufs = 20\nprint(math.ceil(oeufs / 6))",
+          "expect": {
+            "stdout": "4"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : `import` charge un module, le point donne ses outils. Dans le prochain épisode : lire et écrire des fichiers."
+    }
+  ],
+  "seo": {
+    "summary": "Les modules en Python : un tutoriel en français pour débutants. Apprends à utiliser import et from avec le module math.",
+    "points": [
+      "importer un module",
+      "utiliser sqrt(), ceil() et floor()",
+      "importer un seul outil avec from",
+      "utiliser le nombre pi",
+      "corriger une NameError"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 18,
+    "label": "Les modules",
+    "keyword": "import",
+    "output": "sqrt(9) = 3.0",
+    "tagline": "Ne réinvente rien !",
+    "pose": "cheer"
+  }
+}

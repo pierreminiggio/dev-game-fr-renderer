@@ -1,0 +1,163 @@
+{
+  "id": "15-texte-decouper",
+  "ready": false,
+  "title": "Découper du texte en Python : split, join et tranches",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Une phrase entière, et tu ne veux qu’un seul mot.",
+  "intro": {
+    "caption": "Découper avec split : c’est parti.",
+    "filename": "mots.py",
+    "code": "texte = \"un deux\"\nprint(texte.split())",
+    "stdout": "['un', 'deux']"
+  },
+  "terms": [
+    "split",
+    "join",
+    "replace"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Cette phrase est un seul texte. Impossible d’en prendre un mot directement.",
+      "steps": [
+        {
+          "id": "phrase",
+          "code": "phrase = \"Python est génial\"\nprint(phrase[0])",
+          "expect": {
+            "stdout": "P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Découper : split",
+      "start": 41,
+      "narration": "La méthode `split` coupe le texte à chaque espace, et donne une liste de mots.",
+      "steps": [
+        {
+          "id": "mots",
+          "code": "phrase = \"Python est génial\"\nmots = phrase.split()\nprint(mots)\nprint(mots[0])",
+          "expect": {
+            "stdout": "['Python', 'est', 'génial']\nPython"
+          }
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "title": "Assembler : join",
+      "start": 76,
+      "narration": "À l’inverse, `join` colle une liste de mots avec le signe de ton choix.",
+      "steps": [
+        {
+          "id": "colle",
+          "code": "mots = [\"a\", \"b\", \"c\"]\nprint(\"-\".join(mots))",
+          "expect": {
+            "stdout": "a-b-c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tranche",
+      "title": "Prendre une tranche",
+      "start": 111,
+      "narration": "Avec deux points entre crochets, on prend un morceau. La fin n’est pas comprise.",
+      "steps": [
+        {
+          "id": "tranches",
+          "code": "mot = \"Python\"\nprint(mot[0:2])\nprint(mot[2:])",
+          "expect": {
+            "stdout": "Py\nthon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "title": "Remplacer : replace",
+      "start": 146,
+      "narration": "La méthode `replace` change un morceau de texte par un autre.",
+      "steps": [
+        {
+          "id": "remplace",
+          "code": "texte = \"J’aime Java\"\nprint(texte.replace(\"Java\", \"Python\"))",
+          "expect": {
+            "stdout": "J’aime Python"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-original",
+      "title": "Le piège : le texte intact",
+      "start": 181,
+      "narration": "Le piège : un texte ne change jamais. `replace` en crée un nouveau, qu’il faut ranger.",
+      "steps": [
+        {
+          "id": "perdu",
+          "code": "mot = \"chat\"\nmot.replace(\"t\", \"r\")\nprint(mot)",
+          "expect": {
+            "stdout": "chat"
+          }
+        },
+        {
+          "id": "range-resultat",
+          "code": "mot = \"chat\"\nmot = mot.replace(\"t\", \"r\")\nprint(mot)",
+          "expect": {
+            "stdout": "char"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les initiales",
+      "start": 220,
+      "narration": "À toi de jouer : affiche les initiales d’un nom complet. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "initiales",
+          "code": "nom = \"Ada Lovelace\"\nfor partie in nom.split():\n    print(partie[0])",
+          "expect": {
+            "stdout": "A\nL"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : `split` découpe, `join` assemble, les tranches prennent un morceau. Dans le prochain épisode : les ensembles."
+    }
+  ],
+  "seo": {
+    "summary": "Découper du texte en Python : un tutoriel en français pour débutants. Apprends split(), join(), replace() et les tranches.",
+    "points": [
+      "découper une phrase avec split()",
+      "assembler avec join()",
+      "prendre une tranche de texte",
+      "remplacer avec replace()",
+      "extraire des initiales"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 15,
+    "label": "Découper avec",
+    "keyword": "split",
+    "output": "['un', 'deux']",
+    "tagline": "Mot par mot !",
+    "pose": "wave"
+  }
+}

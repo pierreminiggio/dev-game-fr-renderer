@@ -14,6 +14,7 @@ export const PAUSE_AFTER_MS = 60;
 export const DEFAULT_TERMS = [
   'for', 'while', 'if', 'elif', 'else', 'print', 'input', 'list', 'string', 'int', 'float',
   'return', 'def', 'True', 'False', 'None', 'IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError',
+  'try', 'except', 'KeyError', 'FileNotFoundError', 'ZeroDivisionError',
 ];
 
 export const episodeTerms = (episode) => [...new Set([...DEFAULT_TERMS, ...(episode.terms ?? [])])];

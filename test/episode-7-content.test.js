@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 const episode = () => JSON.parse(readFileSync(new URL('../episodes/7-listes.json', import.meta.url), 'utf8'));
 const chapter = (id) => episode().chapters.find((c) => c.id === id);
 
-test('episode 7 awaits review, has a challenge with a countdown and announces functions', () => {
-  assert.equal(episode().ready, false);
+test('episode 7 is ready for the content manager, has a challenge with a countdown and announces functions', () => {
+  assert.equal(episode().ready, true);
   assert.equal(chapter('defi').steps[0].countdown, 3);
   assert.match(episode().chapters.at(-1).narration, /prochain épisode.*fonctions/);
 });

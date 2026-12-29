@@ -85,7 +85,7 @@ For **every** change, deliver:
     "Python" is pronounced in French and is not in `DEFAULT_TERMS`. Do not write a `spoken` override unless the narration cannot say it.
 - The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
-  runs that code too.
+  runs that code too. Each snippet runs in its own empty folder, so file examples must create the files they read.
 - In 16:9, a step too tall to stack is shown with code and output side by side (`needsSideBySide`, computed from the
   stylesheet's line heights: update both together). Keep a program within 10 lines and its output within 14.
 - Narration is always spoken before it is acted upon: a step with `countdown` waits for the end of the chapter's narration,

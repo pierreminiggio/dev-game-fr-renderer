@@ -1,0 +1,161 @@
+{
+  "id": "16-ensembles",
+  "ready": false,
+  "title": "Les ensembles en Python : supprimer les doublons",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Ta liste contient des doublons ? Fais-les disparaître.",
+  "intro": {
+    "caption": "Sans doublons avec set : c’est parti.",
+    "filename": "uniq.py",
+    "code": "x = set([1, 1, 2])\nprint(x)",
+    "stdout": "{1, 2}"
+  },
+  "terms": [
+    "set"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "La même personne s’est inscrite deux fois, et la liste les compte toutes.",
+      "steps": [
+        {
+          "id": "doublons",
+          "code": "inscrits = [7, 3, 7, 3, 7]\nprint(len(inscrits))",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "title": "Créer un ensemble : set",
+      "start": 42,
+      "narration": "Avec `set`, on obtient un ensemble : chaque valeur n’y figure qu’une fois.",
+      "steps": [
+        {
+          "id": "unique",
+          "code": "inscrits = [7, 3, 7, 3, 7]\nuniques = set(inscrits)\nprint(len(uniques))\nprint(sorted(uniques))",
+          "expect": {
+            "stdout": "2\n[3, 7]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "title": "Ajouter : add",
+      "start": 78,
+      "narration": "La méthode `add` ajoute une valeur. Si elle est déjà là, rien ne change.",
+      "steps": [
+        {
+          "id": "ajout",
+          "code": "badges = {1, 2}\nbadges.add(2)\nbadges.add(3)\nprint(sorted(badges))",
+          "expect": {
+            "stdout": "[1, 2, 3]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in",
+      "title": "Tester la présence",
+      "start": 113,
+      "narration": "Le mot `in` dit très vite si une valeur est présente.",
+      "steps": [
+        {
+          "id": "presence",
+          "code": "badges = {1, 2}\nprint(1 in badges)\nprint(5 in badges)",
+          "expect": {
+            "stdout": "True\nFalse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "commun",
+      "title": "Trouver les points communs",
+      "start": 149,
+      "narration": "Le signe et commercial garde les valeurs présentes dans les deux ensembles.",
+      "steps": [
+        {
+          "id": "communs",
+          "code": "lea = {\"foot\", \"jeux\", \"danse\"}\ntom = {\"jeux\", \"vélo\", \"foot\"}\nprint(sorted(lea & tom))",
+          "expect": {
+            "stdout": "['foot', 'jeux']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-vide",
+      "title": "Le piège : l’ensemble vide",
+      "start": 184,
+      "narration": "Le piège : des accolades vides créent un dictionnaire, pas un ensemble. Pour un ensemble vide, écris `set()`.",
+      "steps": [
+        {
+          "id": "dico",
+          "code": "vide = {}\nvide.add(1)",
+          "expect": {
+            "error": "AttributeError: 'dict' object has no attribute 'add'"
+          }
+        },
+        {
+          "id": "vrai-vide",
+          "code": "vide = set()\nvide.add(1)\nprint(vide)",
+          "expect": {
+            "stdout": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : compter les lettres",
+      "start": 221,
+      "narration": "À toi de jouer : combien de lettres différentes contient un mot ? Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "lettres",
+          "code": "mot = \"banane\"\nprint(len(set(mot)))",
+          "expect": {
+            "stdout": "4"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : un ensemble supprime les doublons et teste vite la présence. Dans le prochain épisode : les compréhensions de listes."
+    }
+  ],
+  "seo": {
+    "summary": "Les ensembles en Python : un tutoriel en français pour débutants. Apprends à supprimer les doublons avec set(), à tester la présence et à trouver les points communs.",
+    "points": [
+      "supprimer les doublons avec set()",
+      "ajouter avec add()",
+      "tester la présence avec in",
+      "trouver les éléments communs",
+      "créer un ensemble vide"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 16,
+    "label": "Sans doublons",
+    "keyword": "set",
+    "output": "{1, 2}",
+    "tagline": "Une seule fois !",
+    "pose": "cheer"
+  }
+}

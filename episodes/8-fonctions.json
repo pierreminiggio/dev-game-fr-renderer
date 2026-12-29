@@ -1,0 +1,158 @@
+{
+  "id": "8-fonctions",
+  "ready": false,
+  "title": "Les fonctions en Python : écrire une fois, réutiliser partout",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Tu recopies encore le même bloc ?",
+  "intro": {
+    "caption": "Les fonctions avec def : c’est parti.",
+    "filename": "salut.py",
+    "code": "def salut():\n    print(\"Salut !\")\nsalut()",
+    "stdout": "Salut !"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Pour afficher trois fois le même accueil, on recopie les mêmes lignes. Au moindre changement, il faut tout corriger.",
+      "steps": [
+        {
+          "id": "copies",
+          "code": "print(\"Bienvenue\")\nprint(\"Bonne partie\")\nprint(\"Bienvenue\")\nprint(\"Bonne partie\")",
+          "expect": {
+            "stdout": "Bienvenue\nBonne partie\nBienvenue\nBonne partie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "def",
+      "title": "Créer une fonction : def",
+      "start": 43,
+      "narration": "Avec `def`, on donne un nom à un bloc de code. Les lignes décalées ne s’exécutent pas encore.",
+      "steps": [
+        {
+          "id": "definition",
+          "code": "def accueil():\n    print(\"Bienvenue\")\nprint(\"Fin\")",
+          "expect": {
+            "stdout": "Fin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "appel",
+      "title": "Appeler la fonction",
+      "start": 77,
+      "narration": "Pour exécuter le bloc, on écrit son nom suivi de parenthèses, autant de fois qu’on veut.",
+      "steps": [
+        {
+          "id": "appels",
+          "code": "def accueil():\n    print(\"Bienvenue\")\n\naccueil()\naccueil()",
+          "expect": {
+            "stdout": "Bienvenue\nBienvenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parametre",
+      "title": "Un paramètre",
+      "start": 111,
+      "narration": "Entre les parenthèses, un paramètre reçoit une valeur différente à chaque appel.",
+      "steps": [
+        {
+          "id": "salut",
+          "code": "def salut(prenom):\n    print(\"Salut\", prenom)\n\nsalut(\"Léa\")\nsalut(\"Tom\")",
+          "expect": {
+            "stdout": "Salut Léa\nSalut Tom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deux",
+      "title": "Deux paramètres",
+      "start": 145,
+      "narration": "Une fonction peut recevoir plusieurs valeurs, séparées par des virgules. L’ordre compte.",
+      "steps": [
+        {
+          "id": "presente",
+          "code": "def presente(prenom, age):\n    print(f\"{prenom} a {age} ans\")\n\npresente(\"Léa\", 20)",
+          "expect": {
+            "stdout": "Léa a 20 ans"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-ordre",
+      "title": "Le piège : appeler trop tôt",
+      "start": 179,
+      "narration": "Le piège : Python lit de haut en bas. Si on appelle la fonction avant de la définir, il affiche `NameError`.",
+      "steps": [
+        {
+          "id": "trop-tot",
+          "code": "accueil()\n\ndef accueil():\n    print(\"Bienvenue\")",
+          "expect": {
+            "error": "NameError: name 'accueil' is not defined"
+          }
+        },
+        {
+          "id": "bon-ordre",
+          "code": "def accueil():\n    print(\"Bienvenue\")\n\naccueil()",
+          "expect": {
+            "stdout": "Bienvenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : ta table",
+      "start": 218,
+      "narration": "À toi de jouer : écris une fonction qui affiche le début de la table d’un nombre. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "table",
+          "code": "def table(n):\n    for i in range(1, 4):\n        print(f\"{n} x {i} = {n * i}\")\n\ntable(9)",
+          "expect": {
+            "stdout": "9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : `def` crée la fonction, les parenthèses l’appellent, et les paramètres la rendent souple. Dans le prochain épisode : `return`."
+    }
+  ],
+  "seo": {
+    "summary": "Les fonctions en Python : un tutoriel en français pour débutants. Apprends à créer une fonction avec def, à l’appeler et à lui passer des paramètres.",
+    "points": [
+      "créer une fonction avec def",
+      "appeler une fonction",
+      "utiliser des paramètres",
+      "corriger une NameError",
+      "écrire une table de multiplication réutilisable"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 8,
+    "label": "La fonction",
+    "keyword": "def",
+    "output": "salut(\"Léa\")",
+    "tagline": "Écris une seule fois !",
+    "pose": "cheer"
+  }
+}

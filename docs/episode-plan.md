@@ -1,4 +1,4 @@
-# Episode plan: episodes 3 to 12
+# Episode plan: episodes 3 to 20
 
 Follows episodes 1 (`for`) and 2 (`while`). Each episode only uses what earlier ones have taught.
 
@@ -25,7 +25,7 @@ Same format as before: 16:9, about 8 chapters (roughly 2 minutes once timed on t
 - **C. Methods read aloud.** Done: `mot.upper()` is read "mot point upper", with the method name in English.
 - **D. f-strings read aloud.** Done: `f"Salut {prenom}"` is read "f Salut accolades prenom".
 - **E. New keywords.** `try` and `except` are missing from `KEYWORDS` (colouring and accent) and `DEFAULT_TERMS`.
-  `IndexError` is done (episode 7); add `KeyError` too (for episode 10).
+  Done, with the methods, built-ins and exceptions of episodes 8 to 20.
 
 ## 3. La condition if (ready)
 
@@ -85,7 +85,7 @@ print(f"Trouvé en {essais} essais")
 ```
 Typed: `5, 7` · Output: `Ton essai ? 5 / Ton essai ? 7 / Trouvé en 2 essais`
 
-## 7. Les listes (written, awaiting review)
+## 7. Les listes (ready)
 
 - **Hook:** « 30 notes, 30 variables ? Il y a mieux. »
 - **Chapters:** le problème · créer une liste · lire par position · `append` · `len` et `for` · le piège : `IndexError` · défi · récap
@@ -101,7 +101,7 @@ print(meilleure)
 ```
 Output: `17`
 
-## 8. Les fonctions
+## 8. Les fonctions (written, awaiting review)
 
 - **Hook:** « Tu recopies encore le même bloc ? »
 - **Chapters:** le problème · `def` · appeler la fonction · un paramètre · deux paramètres · le piège : appeler avant de définir (`NameError`) · défi · récap
@@ -116,7 +116,7 @@ table(9)
 ```
 Output: `9 x 1 = 9 / 9 x 2 = 18 / 9 x 3 = 27`
 
-## 9. return
+## 9. return (written, awaiting review)
 
 - **Hook:** « Ta fonction affiche le résultat… mais tu ne peux rien en faire. »
 - **Chapters:** le problème · `return` · réutiliser le résultat · `print` ou `return` · retourner `True` ou `False` · le piège : `None` · défi · récap
@@ -131,7 +131,7 @@ print(est_pair(7))
 ```
 Output: `True / False`
 
-## 10. Les dictionnaires
+## 10. Les dictionnaires (written, awaiting review)
 
 - **Hook:** « Le prix de la pomme, c’est la case numéro combien ? »
 - **Chapters:** le problème avec deux listes · créer un dictionnaire · lire par clé · ajouter et modifier · parcourir avec `items` · le piège : `KeyError` · défi · récap
@@ -146,7 +146,7 @@ print(total)
 ```
 Output: `6`
 
-## 11. try et except
+## 11. try et except (written, awaiting review)
 
 - **Hook:** « Une seule lettre tapée, et tout ton programme plante. »
 - **Chapters:** le problème (`ValueError`) · `try` · `except` · redemander avec `while` · le piège : un `except` qui cache tout · défi · récap
@@ -164,7 +164,7 @@ print(age)
 Typed: `abc, 20` · Output: `Ton âge ? abc / Un nombre, s’il te plaît / Ton âge ? 20 / 20`
 `break` and `True` as a loop condition must be taught in this episode (and `break` added with work E).
 
-## 12. Projet : le quiz
+## 12. Projet : le quiz (written, awaiting review)
 
 - **Hook:** « Tout ce que tu as appris, dans un seul programme. »
 - **Chapters:** le résultat attendu · les questions dans un dictionnaire · poser une question · compter les points · ranger dans une fonction · le piège : majuscules et espaces (`strip`, `lower`) · défi · récap de la saison
@@ -179,6 +179,21 @@ for question, reponse in quiz.items():
 print(f"Score : {score}/{len(quiz)}")
 ```
 Typed: `4, Paris` · Output: `2 + 2 ? 4 / Capitale de la France ? Paris / Score : 2/2`
+
+## Second half: episodes 13 to 20 (written, awaiting review)
+
+The episode files hold the full script and code.
+
+| # | File id | Topic | Trap shown | Challenge |
+|---|---------|-------|------------|-----------|
+| 13 | `13-listes-methodes` | `sort`, `insert`, `remove`, `pop` | `sort()` returns `None` | a podium |
+| 14 | `14-tuples` | tuples and unpacking | a tuple cannot be changed | swap two variables |
+| 15 | `15-texte-decouper` | `split`, `join`, slices, `replace` | `replace` leaves the text as it was | initials |
+| 16 | `16-ensembles` | sets | `{}` is a dictionary | count different letters |
+| 17 | `17-comprehensions` | list comprehensions | brackets forgotten | squares |
+| 18 | `18-modules` | `import`, `from`, `math` | `import` forgotten | egg boxes |
+| 19 | `19-fichiers` | reading and writing files | `"w"` erases the file | count lines |
+| 20 | `20-projet-taches` | final project: a task list | `split` cuts at spaces too | remove a finished task |
 
 ## Before marking any of these ready
 

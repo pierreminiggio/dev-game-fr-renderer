@@ -1,0 +1,155 @@
+{
+  "id": "14-tuples",
+  "ready": false,
+  "title": "Les tuples en Python : des valeurs qui ne changent pas",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Et si certaines données ne devaient jamais changer ?",
+  "intro": {
+    "caption": "Ton premier tuple : c’est parti.",
+    "filename": "point.py",
+    "code": "xy = tuple([3, 5])\nprint(xy)",
+    "stdout": "(3, 5)"
+  },
+  "terms": [
+    "tuple",
+    "tuples"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Les jours du week-end ne changent jamais. Pourtant, une liste permet de les modifier par erreur.",
+      "steps": [
+        {
+          "id": "liste",
+          "code": "jours = [\"samedi\", \"dimanche\"]\njours[0] = \"lundi\"\nprint(jours)",
+          "expect": {
+            "stdout": "['lundi', 'dimanche']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creer",
+      "title": "Créer un tuple",
+      "start": 43,
+      "narration": "Un tuple s’écrit avec des parenthèses au lieu des crochets.",
+      "steps": [
+        {
+          "id": "creation",
+          "code": "jours = (\"samedi\", \"dimanche\")\nprint(jours)",
+          "expect": {
+            "stdout": "('samedi', 'dimanche')"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Lire un tuple",
+      "start": 78,
+      "narration": "On le lit comme une liste : par position, avec `len`, ou avec une boucle.",
+      "steps": [
+        {
+          "id": "lecture",
+          "code": "jours = (\"samedi\", \"dimanche\")\nprint(jours[0])\nprint(len(jours))",
+          "expect": {
+            "stdout": "samedi\n2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deballer",
+      "title": "Déballer les valeurs",
+      "start": 113,
+      "narration": "On peut ranger chaque valeur dans sa propre variable, en une seule ligne.",
+      "steps": [
+        {
+          "id": "deballage",
+          "code": "point = (3, 5)\nx, y = point\nprint(x)\nprint(y)",
+          "expect": {
+            "stdout": "3\n5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renvoyer",
+      "title": "Renvoyer deux valeurs",
+      "start": 148,
+      "narration": "C’est très pratique pour renvoyer deux résultats à la fois. Ici, `min` donne la plus petite note, et `max` la plus grande.",
+      "steps": [
+        {
+          "id": "deux",
+          "code": "def extremes(notes):\n    return min(notes), max(notes)\n\npetit, grand = extremes([12, 9, 17])\nprint(petit, grand)",
+          "expect": {
+            "stdout": "9 17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-modif",
+      "title": "Le piège : modifier",
+      "start": 185,
+      "narration": "Le piège : un tuple ne se modifie pas. Python refuse avec `TypeError`.",
+      "steps": [
+        {
+          "id": "refus",
+          "code": "jours = (\"samedi\", \"dimanche\")\njours[0] = \"lundi\"",
+          "expect": {
+            "error": "TypeError: 'tuple' object does not support item assignment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : échanger",
+      "start": 220,
+      "narration": "À toi de jouer : échange le contenu de deux variables, en une seule ligne. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "echange",
+          "code": "a = \"pomme\"\nb = \"kiwi\"\na, b = b, a\nprint(a, b)",
+          "expect": {
+            "stdout": "kiwi pomme"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 264,
+      "narration": "Récap : des parenthèses, des valeurs fixes, et un déballage très pratique. Dans le prochain épisode : découper et assembler du texte."
+    }
+  ],
+  "seo": {
+    "summary": "Les tuples en Python : un tutoriel en français pour débutants. Apprends à créer des données qui ne changent pas, à les déballer et à renvoyer plusieurs valeurs.",
+    "points": [
+      "créer un tuple",
+      "lire ses valeurs",
+      "déballer un tuple",
+      "renvoyer deux valeurs",
+      "échanger deux variables"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 14,
+    "label": "Données fixes",
+    "keyword": "tuple",
+    "output": "(3, 5)",
+    "tagline": "Rien ne bouge !",
+    "pose": "cheer"
+  }
+}

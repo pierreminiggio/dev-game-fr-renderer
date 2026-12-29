@@ -1,0 +1,158 @@
+{
+  "id": "17-comprehensions",
+  "ready": false,
+  "title": "Compréhensions de listes en Python : une boucle en une ligne",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Quatre lignes pour créer une liste ? Une seule suffit.",
+  "intro": {
+    "caption": "En une ligne avec for : c’est parti.",
+    "filename": "ligne.py",
+    "code": "x = [i for i in range(3)]\nprint(x)",
+    "stdout": "[0, 1, 2]"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Pour créer une liste de doubles, on crée une liste vide, puis on la remplit dans une boucle.",
+      "steps": [
+        {
+          "id": "long",
+          "code": "doubles = []\nfor i in range(4):\n    doubles.append(i * 2)\nprint(doubles)",
+          "expect": {
+            "stdout": "[0, 2, 4, 6]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ligne",
+      "title": "En une seule ligne",
+      "start": 43,
+      "narration": "La compréhension écrit la même chose entre crochets : le calcul d’abord, puis la boucle.",
+      "steps": [
+        {
+          "id": "court",
+          "code": "doubles = [i * 2 for i in range(4)]\nprint(doubles)",
+          "expect": {
+            "stdout": "[0, 2, 4, 6]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "title": "Transformer une liste",
+      "start": 78,
+      "narration": "On peut transformer chaque élément d’une liste existante.",
+      "steps": [
+        {
+          "id": "majuscules",
+          "code": "noms = [\"léa\", \"tom\"]\ngrands = [n.upper() for n in noms]\nprint(grands)",
+          "expect": {
+            "stdout": "['LÉA', 'TOM']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filtrer",
+      "title": "Filtrer avec if",
+      "start": 113,
+      "narration": "Un `if` à la fin garde seulement les valeurs voulues.",
+      "steps": [
+        {
+          "id": "pairs",
+          "code": "pairs = [i for i in range(10) if i % 2 == 0]\nprint(pairs)",
+          "expect": {
+            "stdout": "[0, 2, 4, 6, 8]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "combiner",
+      "title": "Calculer et filtrer",
+      "start": 148,
+      "narration": "On peut bien sûr faire les deux en même temps.",
+      "steps": [
+        {
+          "id": "bonus",
+          "code": "notes = [8, 14, 17]\nbonus = [n + 1 for n in notes if n >= 10]\nprint(bonus)",
+          "expect": {
+            "stdout": "[15, 18]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-crochets",
+      "title": "Le piège : sans crochets",
+      "start": 183,
+      "narration": "Le piège : avec des parenthèses, on n’obtient pas une liste, et demander sa longueur provoque `TypeError`.",
+      "steps": [
+        {
+          "id": "parentheses",
+          "code": "x = (i for i in range(3))\nprint(len(x))",
+          "expect": {
+            "error": "TypeError: object of type 'generator' has no len()"
+          }
+        },
+        {
+          "id": "crochets",
+          "code": "x = [i for i in range(3)]\nprint(len(x))",
+          "expect": {
+            "stdout": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les carrés",
+      "start": 221,
+      "narration": "À toi de jouer : crée la liste des carrés de 1 à 5, en une ligne. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "carres",
+          "code": "carres = [i * i for i in range(1, 6)]\nprint(carres)",
+          "expect": {
+            "stdout": "[1, 4, 9, 16, 25]"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : des crochets, un calcul, une boucle, et un `if` si besoin. Dans le prochain épisode : les modules."
+    }
+  ],
+  "seo": {
+    "summary": "Les compréhensions de listes en Python : un tutoriel en français pour débutants. Apprends à créer, transformer et filtrer une liste en une seule ligne.",
+    "points": [
+      "écrire une compréhension de liste",
+      "transformer des valeurs",
+      "filtrer avec if",
+      "combiner calcul et condition",
+      "ne pas oublier les crochets"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 17,
+    "label": "En une ligne",
+    "keyword": "for",
+    "output": "[0, 2, 4, 6]",
+    "tagline": "Une ligne suffit !",
+    "pose": "wave"
+  }
+}

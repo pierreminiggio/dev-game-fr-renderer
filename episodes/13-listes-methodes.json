@@ -1,0 +1,164 @@
+{
+  "id": "13-listes-methodes",
+  "ready": false,
+  "title": "Listes en Python : trier, insérer et supprimer",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Ta liste est en désordre ? Une ligne suffit.",
+  "intro": {
+    "caption": "Trier avec sort : c’est parti.",
+    "filename": "tri.py",
+    "code": "notes = [9, 17, 12]\nnotes.sort()\nprint(notes)",
+    "stdout": "[9, 12, 17]"
+  },
+  "terms": [
+    "sort",
+    "remove",
+    "insert",
+    "pop"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Les notes arrivent dans le désordre. Les trier à la main avec des boucles serait long.",
+      "steps": [
+        {
+          "id": "desordre",
+          "code": "notes = [12, 9, 17]\nprint(notes)",
+          "expect": {
+            "stdout": "[12, 9, 17]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "Trier : sort",
+      "start": 40,
+      "narration": "La méthode `sort` range la liste du plus petit au plus grand.",
+      "steps": [
+        {
+          "id": "tri",
+          "code": "notes = [12, 9, 17]\nnotes.sort()\nprint(notes)",
+          "expect": {
+            "stdout": "[9, 12, 17]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "title": "Insérer : insert",
+      "start": 75,
+      "narration": "Avec `insert`, on choisit la position où placer la nouvelle valeur.",
+      "steps": [
+        {
+          "id": "insere",
+          "code": "noms = [\"Léa\", \"Tom\"]\nnoms.insert(1, \"Zoé\")\nprint(noms)",
+          "expect": {
+            "stdout": "['Léa', 'Zoé', 'Tom']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove",
+      "title": "Supprimer : remove",
+      "start": 109,
+      "narration": "La méthode `remove` enlève la première valeur égale à celle qu’on donne.",
+      "steps": [
+        {
+          "id": "enleve",
+          "code": "noms = [\"Léa\", \"Tom\", \"Zoé\"]\nnoms.remove(\"Tom\")\nprint(noms)",
+          "expect": {
+            "stdout": "['Léa', 'Zoé']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pop",
+      "title": "Retirer le dernier : pop",
+      "start": 143,
+      "narration": "Avec `pop`, on retire la dernière valeur, et on la récupère.",
+      "steps": [
+        {
+          "id": "dernier",
+          "code": "pile = [1, 2, 3]\ncarte = pile.pop()\nprint(carte)\nprint(pile)",
+          "expect": {
+            "stdout": "3\n[1, 2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-sort",
+      "title": "Le piège : ranger le résultat",
+      "start": 178,
+      "narration": "Le piège : `sort` modifie la liste et ne renvoie rien. Pour garder l’original, utilise `sorted`.",
+      "steps": [
+        {
+          "id": "none",
+          "code": "notes = [12, 9, 17]\ntri = notes.sort()\nprint(tri)",
+          "expect": {
+            "stdout": "None"
+          }
+        },
+        {
+          "id": "sorted",
+          "code": "notes = [12, 9, 17]\ntri = sorted(notes)\nprint(tri)\nprint(notes)",
+          "expect": {
+            "stdout": "[9, 12, 17]\n[12, 9, 17]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le podium",
+      "start": 218,
+      "narration": "À toi de jouer : affiche les trois meilleurs scores, du plus grand au plus petit. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "podium",
+          "code": "scores = [40, 90, 10, 70]\nscores.sort()\nfor i in range(3):\n    print(scores.pop())",
+          "expect": {
+            "stdout": "90\n70\n40"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : `sort` trie, `insert` place, `remove` et `pop` suppriment. Dans le prochain épisode : les tuples."
+    }
+  ],
+  "seo": {
+    "summary": "Les méthodes de listes en Python : un tutoriel en français pour débutants. Apprends à trier, insérer et supprimer des valeurs avec sort(), insert(), remove() et pop().",
+    "points": [
+      "trier une liste avec sort()",
+      "insérer une valeur",
+      "supprimer avec remove() et pop()",
+      "choisir entre sort() et sorted()",
+      "faire un podium"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 13,
+    "label": "Trier avec",
+    "keyword": "sort",
+    "output": "[9, 12, 17]",
+    "tagline": "Fini le désordre !",
+    "pose": "wave"
+  }
+}

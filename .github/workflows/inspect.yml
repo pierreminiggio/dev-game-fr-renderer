@@ -5,10 +5,10 @@ on:
     inputs:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
-        default: '7-listes'
+        default: '11-try-except'
       times:
         description: Comma-separated instants in seconds
-        default: '3,6.8,45,81,114,153,183,190,240'
+        default: '3,6.8,13,51.1,86,125.6,158.1,189.6,242.4'
       format:
         description: Video format (auto = the episode's own format)
         type: choice

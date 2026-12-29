@@ -13,7 +13,7 @@
     "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5",
     "verify": "node scripts/verify-snippets.mjs",
     "chapters": "node scripts/chapters.mjs",
-    "inspect:episode": "node scripts/render.mjs --episode 7-listes --times 3,6.8,45,81,114,153,183,190,240 --scale 0.5",
+    "inspect:episode": "node scripts/render.mjs --episode 11-try-except --times 3,6.8,13,51.1,86,125.6,158.1,189.6,242.4 --scale 0.5",
     "voice": "node scripts/voice.mjs",
     "sfx-sampler": "node scripts/sfx-sampler.mjs"
   },

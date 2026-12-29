@@ -1,0 +1,162 @@
+{
+  "id": "10-dictionnaires",
+  "ready": false,
+  "title": "Les dictionnaires en Python : retrouver une valeur par son nom",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Le prix de la pomme, c’est la case numéro combien ?",
+  "intro": {
+    "caption": "Ton premier dictionnaire : c’est parti.",
+    "filename": "prix.py",
+    "code": "dictionnaire = {\"a\": 1}\nprint(dictionnaire[\"a\"])",
+    "stdout": "1"
+  },
+  "terms": [
+    "items",
+    "values"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Avec deux listes, il faut deviner la position de chaque produit. Une erreur, et le prix est faux.",
+      "steps": [
+        {
+          "id": "deux-listes",
+          "code": "produits = [\"pomme\", \"pain\"]\nprix = [2, 1]\nprint(produits[1], prix[1])",
+          "expect": {
+            "stdout": "pain 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creer",
+      "title": "Créer un dictionnaire",
+      "start": 41,
+      "narration": "Un dictionnaire associe une clé à une valeur. On l’écrit entre accolades, avec deux points.",
+      "steps": [
+        {
+          "id": "creation",
+          "code": "prix = {\"pomme\": 2, \"pain\": 1}\nprint(prix)",
+          "expect": {
+            "stdout": "{'pomme': 2, 'pain': 1}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Lire par clé",
+      "start": 75,
+      "narration": "On lit une valeur en donnant sa clé entre crochets. Plus besoin de position.",
+      "steps": [
+        {
+          "id": "lecture",
+          "code": "prix = {\"pomme\": 2, \"pain\": 1}\nprint(prix[\"pomme\"])",
+          "expect": {
+            "stdout": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modifier",
+      "title": "Ajouter et modifier",
+      "start": 108,
+      "narration": "La même écriture sert à ajouter une clé, ou à changer sa valeur.",
+      "steps": [
+        {
+          "id": "ajout",
+          "code": "prix = {\"pomme\": 2}\nprix[\"lait\"] = 3\nprix[\"pomme\"] = 4\nprint(prix)",
+          "expect": {
+            "stdout": "{'pomme': 4, 'lait': 3}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parcourir",
+      "title": "Parcourir avec items",
+      "start": 141,
+      "narration": "Avec `items`, une boucle reçoit à chaque tour la clé et sa valeur.",
+      "steps": [
+        {
+          "id": "items",
+          "code": "prix = {\"pomme\": 2, \"pain\": 1}\nfor nom, valeur in prix.items():\n    print(f\"{nom} : {valeur} euros\")",
+          "expect": {
+            "stdout": "pomme : 2 euros\npain : 1 euros"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-cle",
+      "title": "Le piège : la clé absente",
+      "start": 176,
+      "narration": "Le piège : demander une clé qui n’existe pas provoque `KeyError`. On peut vérifier avec `in` avant.",
+      "steps": [
+        {
+          "id": "absente",
+          "code": "prix = {\"pomme\": 2}\nprint(prix[\"kiwi\"])",
+          "expect": {
+            "error": "KeyError: 'kiwi'"
+          }
+        },
+        {
+          "id": "verifie",
+          "code": "prix = {\"pomme\": 2}\nif \"kiwi\" in prix:\n    print(prix[\"kiwi\"])\nelse:\n    print(\"Pas en stock\")",
+          "expect": {
+            "stdout": "Pas en stock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le total du panier",
+      "start": 217,
+      "narration": "À toi de jouer : additionne tous les prix du panier. Indice : `values` donne les valeurs. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "panier",
+          "code": "panier = {\"pomme\": 2, \"pain\": 1, \"lait\": 3}\ntotal = 0\nfor prix in panier.values():\n    total = total + prix\nprint(total)",
+          "expect": {
+            "stdout": "6"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : des accolades, des clés et des valeurs, et `items` pour tout parcourir. Dans le prochain épisode : ne plus planter avec `try`."
+    }
+  ],
+  "seo": {
+    "summary": "Les dictionnaires en Python : un tutoriel en français pour débutants. Apprends à associer des clés à des valeurs, à les lire, à les modifier et à les parcourir.",
+    "points": [
+      "créer un dictionnaire",
+      "lire une valeur par sa clé",
+      "ajouter et modifier une clé",
+      "parcourir avec items()",
+      "éviter la KeyError"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 10,
+    "label": "Le dictionnaire",
+    "keyword": "dictionnaire",
+    "output": "{\"pomme\": 2}",
+    "tagline": "Trouve par le nom !",
+    "pose": "cheer"
+  }
+}

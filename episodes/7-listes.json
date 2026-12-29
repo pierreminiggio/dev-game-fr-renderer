@@ -1,6 +1,6 @@
 {
   "id": "7-listes",
-  "ready": false,
+  "ready": true,
   "title": "Les listes en Python : ranger plusieurs valeurs",
   "format": "169",
   "durationSeconds": 300,

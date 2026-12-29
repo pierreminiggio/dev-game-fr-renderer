@@ -1,0 +1,168 @@
+{
+  "id": "12-projet-quiz",
+  "ready": false,
+  "title": "Projet Python débutant : crée ton quiz",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Tout ce que tu as appris, dans un seul programme.",
+  "intro": {
+    "caption": "Ton propre quiz : c’est parti.",
+    "filename": "quiz.py",
+    "code": "quiz = {\"2 + 2 ?\": \"4\"}\nfor q in quiz:\n    print(q)",
+    "stdout": "2 + 2 ?"
+  },
+  "terms": [
+    "strip",
+    "lower"
+  ],
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre quiz pose une question, lit la réponse et dit si elle est juste.",
+      "steps": [
+        {
+          "id": "une",
+          "code": "reponse = input(\"2 + 2 ? \")\nif reponse == \"4\":\n    print(\"Juste\")",
+          "stdin": [
+            "4"
+          ],
+          "expect": {
+            "stdout": "2 + 2 ? 4\nJuste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Les questions",
+      "start": 43,
+      "narration": "On range les questions et les réponses dans un dictionnaire. La boucle parcourt les clés.",
+      "steps": [
+        {
+          "id": "cles",
+          "code": "quiz = {\"2 + 2 ?\": \"4\", \"3 x 3 ?\": \"9\"}\nfor question in quiz:\n    print(question)",
+          "expect": {
+            "stdout": "2 + 2 ?\n3 x 3 ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poser",
+      "title": "Poser les questions",
+      "start": 78,
+      "narration": "Avec `items`, on obtient la question et la bonne réponse en même temps.",
+      "steps": [
+        {
+          "id": "poser",
+          "code": "quiz = {\"2 + 2 ? \": \"4\", \"3 x 3 ? \": \"9\"}\nfor question, bonne in quiz.items():\n    if input(question) == bonne:\n        print(\"Juste\")\n    else:\n        print(\"Faux\")",
+          "stdin": [
+            "4",
+            "6"
+          ],
+          "expect": {
+            "stdout": "2 + 2 ? 4\nJuste\n3 x 3 ? 6\nFaux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "title": "Compter les points",
+      "start": 121,
+      "narration": "Une variable compte les bonnes réponses.",
+      "steps": [
+        {
+          "id": "score",
+          "code": "quiz = {\"2 + 2 ? \": \"4\", \"3 x 3 ? \": \"9\"}\nscore = 0\nfor question, bonne in quiz.items():\n    if input(question) == bonne:\n        score = score + 1\nprint(\"Score :\", score)",
+          "stdin": [
+            "4",
+            "9"
+          ],
+          "expect": {
+            "stdout": "2 + 2 ? 4\n3 x 3 ? 9\nScore : 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-majuscules",
+      "title": "Le piège : les majuscules",
+      "start": 164,
+      "narration": "Le piège : pour Python, une majuscule ou un espace en trop change le texte. `strip` enlève les espaces, et `lower` met en minuscules.",
+      "steps": [
+        {
+          "id": "strict",
+          "code": "reponse = input(\"Capitale ? \")\nprint(reponse == \"paris\")",
+          "stdin": [
+            "Paris"
+          ],
+          "expect": {
+            "stdout": "Capitale ? Paris\nFalse"
+          }
+        },
+        {
+          "id": "souple",
+          "code": "reponse = input(\"Capitale ? \")\nprint(reponse.strip().lower() == \"paris\")",
+          "stdin": [
+            "Paris"
+          ],
+          "expect": {
+            "stdout": "Capitale ? Paris\nTrue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le score final",
+      "start": 208,
+      "narration": "À toi de jouer : affiche le score sur le nombre total de questions. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "final",
+          "code": "quiz = {\"2 + 2 ? \": \"4\", \"3 x 3 ? \": \"9\"}\nscore = 0\nfor question, bonne in quiz.items():\n    if input(question).strip() == bonne:\n        score = score + 1\nprint(f\"Score : {score}/{len(quiz)}\")",
+          "stdin": [
+            "4",
+            "8"
+          ],
+          "expect": {
+            "stdout": "2 + 2 ? 4\n3 x 3 ? 8\nScore : 1/2"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 264,
+      "narration": "Récap : un dictionnaire, une boucle, une condition et un compteur, et voilà un quiz. Dans le prochain épisode : trier et modifier les listes."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants : crée un quiz pas à pas, en français, avec un dictionnaire, une boucle, des conditions et un score.",
+    "points": [
+      "ranger des questions dans un dictionnaire",
+      "poser des questions en boucle",
+      "compter les points",
+      "nettoyer une réponse avec strip() et lower()",
+      "afficher le score final"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 12,
+    "label": "Ton propre",
+    "keyword": "quiz",
+    "output": "Score : 2/2",
+    "tagline": "Teste tes amis !",
+    "pose": "cheer"
+  }
+}

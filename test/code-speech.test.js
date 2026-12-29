@@ -96,3 +96,22 @@ test('square brackets are said, so that a position is not mistaken for a number'
 test('IndexError is split in two English words', () => {
   assert.equal(say('IndexError'), '<Index Error>');
 });
+
+test('methods and module names of the later episodes stay English', () => {
+  assert.equal(say('notes.sort()'), 'notes point <sort>');
+  assert.equal(say('phrase.split()'), 'phrase point <split>');
+  assert.equal(say('import math'), '<import> <math>');
+  assert.equal(say('try'), '<try>');
+  assert.equal(say('FileNotFoundError'), '<File Not Found Error>');
+});
+
+test('the colon of a slice is said', () => {
+  assert.equal(say('mot[0:3]'), 'mot crochet 0 deux points 3');
+  assert.equal(say('mot[:3]'), 'mot crochet deux points 3');
+});
+
+test('min, max and round are English built-ins', () => {
+  assert.equal(say('max(notes)'), '<max> de notes');
+  assert.equal(say('min'), '<min>');
+  assert.equal(say('round'), '<round>');
+});

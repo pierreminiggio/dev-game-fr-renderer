@@ -1,0 +1,158 @@
+{
+  "id": "9-return",
+  "ready": false,
+  "title": "return en Python : la différence avec print",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Ta fonction affiche le résultat, mais tu ne peux rien en faire.",
+  "intro": {
+    "caption": "Renvoyer avec return : c’est parti.",
+    "filename": "calcul.py",
+    "code": "def double(n):\n    return n * 2\nprint(double(4))",
+    "stdout": "8"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Cette fonction affiche un total. Mais le programme ne garde rien : on ne peut pas réutiliser le résultat.",
+      "steps": [
+        {
+          "id": "affiche",
+          "code": "def total(a, b):\n    print(a + b)\n\ntotal(2, 3)",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Renvoyer : return",
+      "start": 43,
+      "narration": "Avec `return`, la fonction renvoie le résultat à l’endroit de l’appel. On peut le ranger dans une variable.",
+      "steps": [
+        {
+          "id": "renvoie",
+          "code": "def total(a, b):\n    return a + b\n\nsomme = total(2, 3)\nprint(somme)",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reutiliser",
+      "title": "Réutiliser le résultat",
+      "start": 76,
+      "narration": "Ce résultat s’utilise comme n’importe quelle valeur, par exemple dans un autre calcul.",
+      "steps": [
+        {
+          "id": "calculs",
+          "code": "def total(a, b):\n    return a + b\n\nprint(total(2, 3) * 10)",
+          "expect": {
+            "stdout": "50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "print ou return",
+      "start": 110,
+      "narration": "`print` montre à l’écran. `return` donne une valeur au programme. Ici, rien ne s’affiche sans `print`.",
+      "steps": [
+        {
+          "id": "silencieux",
+          "code": "def double(n):\n    return n * 2\n\ndouble(5)\nprint(double(8))",
+          "expect": {
+            "stdout": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "booleen",
+      "title": "Renvoyer vrai ou faux",
+      "start": 144,
+      "narration": "Une fonction peut aussi répondre à une question, et renvoyer `True` ou `False`.",
+      "steps": [
+        {
+          "id": "majeur",
+          "code": "def majeur(age):\n    return age >= 18\n\nprint(majeur(12))\nprint(majeur(30))",
+          "expect": {
+            "stdout": "False\nTrue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-none",
+      "title": "Le piège : None",
+      "start": 178,
+      "narration": "Le piège : sans `return`, une fonction renvoie `None`, ce qui veut dire rien.",
+      "steps": [
+        {
+          "id": "none",
+          "code": "def total(a, b):\n    print(a + b)\n\nsomme = total(2, 3)\nprint(somme)",
+          "expect": {
+            "stdout": "5\nNone"
+          }
+        },
+        {
+          "id": "corrige",
+          "code": "def total(a, b):\n    return a + b\n\nsomme = total(2, 3)\nprint(somme)",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : nombre pair",
+      "start": 220,
+      "narration": "À toi de jouer : écris une fonction qui répond si un nombre est pair. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "pair",
+          "code": "def est_pair(n):\n    return n % 2 == 0\n\nprint(est_pair(4))\nprint(est_pair(7))",
+          "expect": {
+            "stdout": "True\nFalse"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : `print` affiche, `return` renvoie une valeur, et sans lui on obtient `None`. Dans le prochain épisode : les dictionnaires."
+    }
+  ],
+  "seo": {
+    "summary": "return en Python : un tutoriel en français pour débutants. Comprends la différence entre afficher un résultat avec print() et le renvoyer avec return.",
+    "points": [
+      "renvoyer une valeur avec return",
+      "réutiliser le résultat d’une fonction",
+      "distinguer print et return",
+      "renvoyer True ou False",
+      "comprendre la valeur None"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 9,
+    "label": "La différence",
+    "keyword": "return",
+    "output": "None ?!",
+    "tagline": "print ne suffit pas !",
+    "pose": "wave"
+  }
+}

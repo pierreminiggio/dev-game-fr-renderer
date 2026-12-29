@@ -1,0 +1,165 @@
+{
+  "id": "11-try-except",
+  "ready": false,
+  "title": "try et except en Python : ne plus planter sur une erreur",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Une seule lettre tapée, et tout ton programme plante.",
+  "intro": {
+    "caption": "Les erreurs avec try : c’est parti.",
+    "filename": "essai.py",
+    "code": "try:\n    print(int(\"abc\"))\nexcept ValueError:\n    print(\"Raté\")",
+    "stdout": "Raté"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "On demande un âge, et quelqu’un tape des lettres. La conversion échoue avec `ValueError`.",
+      "steps": [
+        {
+          "id": "plante",
+          "code": "age = int(input(\"Ton âge ? \"))",
+          "stdin": [
+            "abc"
+          ],
+          "expect": {
+            "stdout": "Ton âge ? abc",
+            "error": "ValueError: invalid literal for int() with base 10: 'abc'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "title": "try et except",
+      "start": 40,
+      "narration": "On place le code risqué sous `try`. Si une erreur arrive, Python exécute le bloc `except` au lieu de s’arrêter.",
+      "steps": [
+        {
+          "id": "protege",
+          "code": "try:\n    age = int(input(\"Ton âge ? \"))\n    print(age)\nexcept ValueError:\n    print(\"Ce n’est pas un nombre\")",
+          "stdin": [
+            "abc"
+          ],
+          "expect": {
+            "stdout": "Ton âge ? abc\nCe n’est pas un nombre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sans-erreur",
+      "title": "Quand tout va bien",
+      "start": 75,
+      "narration": "Sans erreur, le bloc `except` est simplement ignoré.",
+      "steps": [
+        {
+          "id": "normal",
+          "code": "try:\n    age = int(input(\"Ton âge ? \"))\n    print(age)\nexcept ValueError:\n    print(\"Ce n’est pas un nombre\")",
+          "stdin": [
+            "20"
+          ],
+          "expect": {
+            "stdout": "Ton âge ? 20\n20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redemander",
+      "title": "Redemander avec while",
+      "start": 111,
+      "narration": "Dans une boucle `while True`, on recommence jusqu’à réussir. Le mot `break` sort de la boucle.",
+      "steps": [
+        {
+          "id": "boucle",
+          "code": "while True:\n    try:\n        age = int(input(\"Ton âge ? \"))\n        break\n    except ValueError:\n        print(\"Un nombre !\")\nprint(age)",
+          "stdin": [
+            "abc",
+            "20"
+          ],
+          "expect": {
+            "stdout": "Ton âge ? abc\nUn nombre !\nTon âge ? 20\n20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "Une autre erreur",
+      "start": 151,
+      "narration": "Chaque erreur a son nom. Diviser par zéro, par exemple, donne `ZeroDivisionError`.",
+      "steps": [
+        {
+          "id": "division",
+          "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Impossible\")",
+          "expect": {
+            "stdout": "Impossible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-except",
+      "title": "Le piège : le mauvais nom",
+      "start": 183,
+      "narration": "Le piège : `except` n’attrape que l’erreur nommée. Ici, il attend la mauvaise, et le programme plante quand même.",
+      "steps": [
+        {
+          "id": "mauvais",
+          "code": "try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"Impossible\")",
+          "expect": {
+            "error": "ZeroDivisionError: division by zero"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : diviser sans planter",
+      "start": 216,
+      "narration": "À toi de jouer : écris une fonction qui divise, et répond Impossible si le diviseur vaut zéro. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "diviser",
+          "code": "def diviser(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"Impossible\"\n\nprint(diviser(10, 2))\nprint(diviser(1, 0))",
+          "expect": {
+            "stdout": "5.0\nImpossible"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 267,
+      "narration": "Récap : `try` pour essayer, `except` suivi du nom de l’erreur pour réagir. Dans le prochain épisode, un projet : le quiz."
+    }
+  ],
+  "seo": {
+    "summary": "try et except en Python : un tutoriel en français pour débutants. Apprends à gérer les erreurs pour que ton programme ne plante plus sur une mauvaise saisie.",
+    "points": [
+      "protéger du code avec try",
+      "réagir avec except",
+      "redemander jusqu’à une réponse valide",
+      "reconnaître ValueError et ZeroDivisionError",
+      "choisir la bonne erreur à attraper"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 11,
+    "label": "Les erreurs",
+    "keyword": "try",
+    "output": "ValueError",
+    "tagline": "Ne plante plus !",
+    "pose": "wave"
+  }
+}
