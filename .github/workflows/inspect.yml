@@ -5,10 +5,10 @@ on:
     inputs:
       episode:
         description: Episode id (file in episodes/). Leave empty for the 3D intro only
-        default: '4-input'
+        default: '6-projet-devine-le-nombre'
       times:
         description: Comma-separated instants in seconds
-        default: '3,6.8,11.8,46.2,114.05,116,151,188,230,238'
+        default: '3,6.8,14,54,94,139,175,189,241'
       format:
         description: Video format (auto = the episode's own format)
         type: choice

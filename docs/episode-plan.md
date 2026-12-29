@@ -22,12 +22,12 @@ Same format as before: 16:9, about 8 chapters (roughly 2 minutes once timed on t
 
 - **A. Operators read aloud.** Done: `age >= 18` is read "age supérieur ou égal à 18", and `=` and `==` sound different.
 - **B. `input()` support.** Done: a step lists its answers in `stdin`, and its `stdout` shows them as a terminal would.
-- **C. Methods read aloud.** `notes.append(12)` is read entirely in French; `append`, `upper` and `items` should be English.
-- **D. f-strings read aloud.** `f"Salut {prenom}"` is read "f Salut {prenom}".
+- **C. Methods read aloud.** Done: `mot.upper()` is read "mot point upper", with the method name in English.
+- **D. f-strings read aloud.** Done: `f"Salut {prenom}"` is read "f Salut accolades prenom".
 - **E. New keywords.** `try` and `except` are missing from `KEYWORDS` (colouring and accent) and `DEFAULT_TERMS`.
   Add `KeyError` and `IndexError` too (for episodes 7 and 10).
 
-## 3. La condition if (written, awaiting review)
+## 3. La condition if (ready)
 
 - **Hook:** « Et si ton programme devait prendre une décision ? »
 - **Chapters:** le problème · `if` · `else` · comparer (`==`, `<`, `>=`) · `elif` · le piège : `=` au lieu de `==` · défi · récap
@@ -42,7 +42,7 @@ for i in range(1, 5):
 ```
 Output: `1 impair / 2 pair / 3 impair / 4 pair`
 
-## 4. input() (written, awaiting review)
+## 4. input() (ready)
 
 - **Hook:** « Jusqu’ici, ton programme ne t’écoute pas. »
 - **Chapters:** le problème · `input` · garder la réponse · le piège : la réponse est du texte (`TypeError`) · `int` · avec un `if` · défi · récap
@@ -55,7 +55,7 @@ print("Total :", a + b)
 ```
 Typed: `8, 5` · Output: `Nombre 1 ? 8 / Nombre 2 ? 5 / Total : 13`
 
-## 5. Texte et f-strings
+## 5. Texte et f-strings (written, awaiting review)
 
 - **Hook:** « Coller du texte et des nombres, c’est vite illisible. »
 - **Chapters:** le problème · coller avec `+` · les f-strings · calculer dans les accolades · `len` · `upper` · le piège : oublier le `f` · défi · récap
@@ -67,7 +67,7 @@ for i in range(1, 4):
 ```
 Output: `7 x 1 = 7 / 7 x 2 = 14 / 7 x 3 = 21`
 
-## 6. Projet : devine le nombre
+## 6. Projet : devine le nombre (written, awaiting review)
 
 - **Hook:** « Ton premier vrai jeu, en quelques lignes. »
 - **Chapters:** la règle · une seule tentative · trop grand ou trop petit · rejouer avec `while` · le piège : oublier de redemander · défi · récap
@@ -81,9 +81,9 @@ nombre = 0
 while nombre != secret:
     nombre = int(input("Ton essai ? "))
     essais = essais + 1
-print("Trouvé en", essais, "essais")
+print(f"Trouvé en {essais} essais")
 ```
-Typed: `3, 9, 7` · Output: `Ton essai ? 3 / Ton essai ? 9 / Ton essai ? 7 / Trouvé en 3 essais`
+Typed: `5, 7` · Output: `Ton essai ? 5 / Ton essai ? 7 / Trouvé en 2 essais`
 
 ## 7. Les listes
 

@@ -72,3 +72,17 @@ test('arithmetic operators are said, also inside a call', () => {
   assert.equal(say('a + b - c * d / e'), 'a plus b moins c fois d divisé par e');
   assert.equal(say('print(7 * i)'), '<print> de 7 fois i');
 });
+
+test('a method is said "point", its Python name in English', () => {
+  assert.equal(say('prenom.upper()'), 'prenom point <upper>');
+  assert.equal(say('notes.append(12)'), 'notes point <append> 12');
+  assert.equal(say('upper'), '<upper>');
+  assert.equal(say('3.5'), '3.5');
+});
+
+test('an f-string says its f, its text, then what is between the braces', () => {
+  assert.equal(say('f"Salut {prenom}"'), 'f Salut accolades prenom');
+  assert.equal(say('f"7 x {i} = {7 * i}"'), 'f 7 x accolades i = accolades 7 fois i');
+  assert.equal(say('print(f"Salut {prenom}")'), '<print> de f Salut accolades prenom');
+  assert.equal(say('{}'), 'accolades');
+});

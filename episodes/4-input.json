@@ -1,6 +1,6 @@
 {
   "id": "4-input",
-  "ready": false,
+  "ready": true,
   "title": "input() en Python : ton programme te pose des questions",
   "format": "169",
   "durationSeconds": 300,

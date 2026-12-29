@@ -40,3 +40,8 @@ test('joining the tokens gives back the code, for every prefix of a real snippet
     assert.equal(tokenizePython(prefix).map((t) => t.text).join(''), prefix);
   }
 });
+
+test('the f of an f-string is coloured with its string, a word ending in f is not', () => {
+  assert.deepEqual(tokenizePython('f"a"'), [{ type: 'string', text: 'f"a"' }]);
+  assert.deepEqual(tokenizePython('if"a"').map((t) => t.type), ['keyword', 'string']);
+});

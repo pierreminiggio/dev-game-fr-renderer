@@ -1,0 +1,164 @@
+{
+  "id": "6-projet-devine-le-nombre",
+  "ready": false,
+  "title": "Projet Python débutant : devine le nombre",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Ton premier vrai jeu, en quelques lignes.",
+  "intro": {
+    "caption": "Devine le nombre secret : c’est parti.",
+    "filename": "jeu.py",
+    "code": "secret = 7\nnombre = int(input(\"? \"))\nprint(nombre == secret)",
+    "stdin": [
+      "7"
+    ],
+    "stdout": "? 7\nTrue"
+  },
+  "chapters": [
+    {
+      "id": "regle",
+      "title": "La règle du jeu",
+      "start": 0,
+      "narration": "Le programme garde un nombre secret, et tu dois le trouver. Commençons par ranger ce nombre dans une variable.",
+      "steps": [
+        {
+          "id": "secret",
+          "code": "secret = 7\nprint(\"J’ai choisi un nombre\")",
+          "expect": {
+            "stdout": "J’ai choisi un nombre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-essai",
+      "title": "Un seul essai",
+      "start": 41,
+      "narration": "On demande un nombre avec `input`, on le transforme avec `int`, puis on le compare au secret.",
+      "steps": [
+        {
+          "id": "essai",
+          "code": "secret = 7\nnombre = int(input(\"Ton essai ? \"))\nif nombre == secret:\n    print(\"Gagné !\")\nelse:\n    print(\"Raté\")",
+          "expect": {
+            "stdout": "Ton essai ? 3\nRaté"
+          },
+          "stdin": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indices",
+      "title": "Trop petit ou trop grand",
+      "start": 79,
+      "narration": "Pour aider le joueur, on dit si son nombre est trop petit ou trop grand, avec `elif`.",
+      "steps": [
+        {
+          "id": "indice",
+          "code": "secret = 7\nnombre = int(input(\"Ton essai ? \"))\nif nombre < secret:\n    print(\"Trop petit\")\nelif nombre > secret:\n    print(\"Trop grand\")",
+          "expect": {
+            "stdout": "Ton essai ? 9\nTrop grand"
+          },
+          "stdin": [
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rejouer",
+      "title": "Rejouer avec while",
+      "start": 117,
+      "narration": "Avec une boucle `while`, on recommence tant que le nombre est différent du secret.",
+      "steps": [
+        {
+          "id": "jeu",
+          "code": "secret = 7\nnombre = 0\nwhile nombre != secret:\n    nombre = int(input(\"Ton essai ? \"))\n    if nombre < secret:\n        print(\"Trop petit\")\n    elif nombre > secret:\n        print(\"Trop grand\")\nprint(\"Trouvé !\")",
+          "expect": {
+            "stdout": "Ton essai ? 3\nTrop petit\nTon essai ? 9\nTrop grand\nTon essai ? 7\nTrouvé !"
+          },
+          "stdin": [
+            "3",
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piege-boucle",
+      "title": "Le piège : ne pas redemander",
+      "start": 165,
+      "narration": "Attention : si la question est avant la boucle, le nombre ne change jamais, et la boucle tourne sans fin. La question doit être dans la boucle.",
+      "steps": [
+        {
+          "id": "sans-fin",
+          "code": "secret = 7\nnombre = 3\nwhile nombre != secret:\n    print(\"Raté\")",
+          "expect": {
+            "infinite": "Raté"
+          }
+        },
+        {
+          "id": "corrige",
+          "code": "secret = 7\nnombre = 3\nwhile nombre != secret:\n    nombre = int(input(\"Encore ? \"))\nprint(\"Gagné !\")",
+          "expect": {
+            "stdout": "Encore ? 7\nGagné !"
+          },
+          "stdin": [
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : compter les essais",
+      "start": 213,
+      "narration": "À toi de jouer : compte le nombre d’essais, et affiche-le à la fin. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "defi-essais",
+          "code": "secret = 7\nessais = 0\nnombre = 0\nwhile nombre != secret:\n    nombre = int(input(\"Ton essai ? \"))\n    essais = essais + 1\nprint(f\"Trouvé en {essais} essais\")",
+          "expect": {
+            "stdout": "Ton essai ? 5\nTon essai ? 7\nTrouvé en 2 essais"
+          },
+          "stdin": [
+            "5",
+            "7"
+          ],
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 266,
+      "narration": "Récap : une variable, une question, une condition et une boucle, et tu as un jeu. Dans le prochain épisode : les listes."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants : crée le jeu « devine le nombre » pas à pas, en français, avec input(), int(), if et while.",
+    "points": [
+      "demander un nombre au joueur",
+      "donner des indices avec if et elif",
+      "rejouer avec une boucle while",
+      "éviter la boucle sans fin",
+      "compter les essais"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 6,
+    "label": "Devine le nombre",
+    "keyword": "secret",
+    "output": "Trop petit !",
+    "tagline": "Crée ton premier jeu !",
+    "pose": "cheer"
+  }
+}

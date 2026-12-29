@@ -4,7 +4,7 @@ export const BUILTINS = new Set(['print', 'range', 'len', 'input', 'int', 'str',
 
 const PATTERNS = [
   ['comment', /#[^\n]*/y],
-  ['string', /"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?/y],
+  ['string', /[fF]?"(?:[^"\\\n]|\\.)*"?|[fF]?'(?:[^'\\\n]|\\.)*'?/y],
   ['number', /\d+(?:\.\d+)?/y],
   ['word', /[\p{L}_][\p{L}\p{N}_]*/yu],
   ['plain', /\s+|[^\s\p{L}\p{N}_#"']+/yu],

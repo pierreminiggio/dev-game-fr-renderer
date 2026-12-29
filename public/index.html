@@ -20,6 +20,9 @@
   #chapter-count { font-size: 2.6vmin; color: #aab3c5; }
   .panel { background: #0b0e14; border: 1px solid #2b3243; border-radius: 2vmin; overflow: hidden; }
   .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace; white-space: pre; margin: 0; }
+  #panels { flex: 1; display: flex; flex-direction: column; gap: 2.4vmin; min-height: 0; }
+  #code-scene.split #panels { flex-direction: row; }
+  #code-scene.split #output { min-width: 0; }
   #editor { flex: none; }
   #tab { padding: 1.4vmin 2.4vmin; font-size: 2.4vmin; color: #aab3c5; border-bottom: 1px solid #2b3243; }
   #code { padding: 2.4vmin; font-size: 3.4vmin; line-height: 1.5; min-height: 10.2vmin; }
@@ -47,8 +50,10 @@
   <div id="cap"></div><div id="barw"><div id="bar"></div></div>
   <div id="code-scene">
     <header><div id="chapter-title"></div><div id="chapter-count"></div></header>
-    <div id="editor" class="panel"><div id="tab"></div><pre id="code" class="mono"></pre></div>
-    <div id="output" class="panel"><div class="label">SORTIE</div><pre id="out" class="mono"></pre></div>
+    <div id="panels">
+      <div id="editor" class="panel"><div id="tab"></div><pre id="code" class="mono"></pre></div>
+      <div id="output" class="panel"><div class="label">SORTIE</div><pre id="out" class="mono"></pre></div>
+    </div>
     <p id="narration"></p>
     <div id="chapters"></div>
     <div id="countdown"><div class="label">Réponse dans…</div><div id="countdown-number"></div></div>

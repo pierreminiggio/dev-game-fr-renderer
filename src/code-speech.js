@@ -4,7 +4,8 @@
 import { KEYWORDS, BUILTINS } from './python-highlight.js';
 
 const EXCEPTIONS = new Set(['IndentationError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError']);
-const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word);
+const METHODS = new Set(['upper', 'lower', 'strip', 'append', 'items', 'values']);
+const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word) || METHODS.has(word);
 /** IndentationError -> "Indentation Error", afficher_bonjour -> "afficher bonjour" */
 export const words = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
 const en = (text) => ({ text, lang: 'en' });
@@ -66,13 +67,22 @@ const OPERATORS = {
   '**': 'puissance', '//': 'division entière par', '<': 'inférieur à', '>': 'supérieur à', '=': 'égal',
   '+': 'plus', '-': 'moins', '*': 'fois', '/': 'divisé par', '%': 'modulo',
 };
-const TOKEN = /[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
+const TOKEN = /f"[^"]*"|f'[^']*'|\{\}|\.(?=[\p{L}_])|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
+
+// f"Salut {prenom}" is "f Salut accolades prenom": what is between braces is code, the rest is text.
+const fStringSegments = (body) => [
+  fr('f '),
+  ...body.split(/\{([^{}]*)\}/).flatMap((piece, i) => (i % 2 ? [fr('accolades '), ...speakCode(piece)] : [fr(piece)])),
+];
 
 function tokenSegments(source) {
   const parts = [];
   for (const [token] of source.matchAll(TOKEN)) {
     if (token === ',') parts.push(fr('virgule'));
     else if (Object.hasOwn(OPERATORS, token)) parts.push(fr(OPERATORS[token]));
+    else if (token === '.') parts.push(fr('point'));
+    else if (token === '{}') parts.push(fr('accolades'));
+    else if (/^f["']/.test(token)) parts.push(...fStringSegments(token.slice(2, -1)));
     else if (/^["']/.test(token)) parts.push(fr(token.slice(1, -1)));
     else if (/^\d/.test(token)) parts.push(fr(token));
     else parts.push(isNative(token) ? en(words(token)) : fr(words(token)));

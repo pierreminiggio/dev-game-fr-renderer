@@ -13,7 +13,7 @@
     "inspect": "node scripts/render.mjs --times 0,2.4,3,3.5,4.5,7.5 --scale 0.5",
     "verify": "node scripts/verify-snippets.mjs",
     "chapters": "node scripts/chapters.mjs",
-    "inspect:episode": "node scripts/render.mjs --episode 4-input --times 3,6.8,11.8,46.2,114.05,116,151,188,230,238 --scale 0.5",
+    "inspect:episode": "node scripts/render.mjs --episode 6-projet-devine-le-nombre --times 3,6.8,14,54,94,139,175,189,241 --scale 0.5",
     "voice": "node scripts/voice.mjs",
     "sfx-sampler": "node scripts/sfx-sampler.mjs"
   },

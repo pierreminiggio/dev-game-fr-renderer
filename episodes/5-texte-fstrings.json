@@ -1,0 +1,177 @@
+{
+  "id": "5-texte-fstrings",
+  "ready": false,
+  "title": "Texte et f-strings en Python : écrire des messages propres",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "Coller du texte et des nombres, c’est vite illisible.",
+  "intro": {
+    "caption": "Les f-strings : c’est parti.",
+    "filename": "message.py",
+    "code": "nom = \"Léa\"\nprint(f\"Salut {nom} !\")",
+    "stdout": "Salut Léa !"
+  },
+  "terms": [
+    "f-string",
+    "f-strings"
+  ],
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Avec des virgules, `print` ajoute des espaces partout. Ici, on obtient un espace de trop avant la virgule.",
+      "steps": [
+        {
+          "id": "virgules",
+          "code": "prenom = \"Léa\"\nage = 20\nprint(\"Salut\", prenom, \", tu as\", age, \"ans\")",
+          "expect": {
+            "stdout": "Salut Léa , tu as 20 ans"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coller",
+      "title": "Coller du texte avec +",
+      "start": 39,
+      "narration": "Le signe `+` colle deux textes, sans ajouter d’espace. Mais il ne colle pas un texte et un nombre.",
+      "steps": [
+        {
+          "id": "plus",
+          "code": "prenom = \"Léa\"\nprint(\"Salut \" + prenom + \" !\")",
+          "expect": {
+            "stdout": "Salut Léa !"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fstring",
+      "title": "La solution : les f-strings",
+      "start": 70,
+      "narration": "Avec un `f` devant les guillemets, on écrit la phrase telle quelle. Les variables vont entre accolades.",
+      "steps": [
+        {
+          "id": "premiere",
+          "code": "prenom = \"Léa\"\nage = 20\nprint(f\"Salut {prenom}, tu as {age} ans\")",
+          "expect": {
+            "stdout": "Salut Léa, tu as 20 ans"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calcul",
+      "title": "Calculer dans les accolades",
+      "start": 100,
+      "narration": "Entre les accolades, on peut aussi faire un calcul. Python calcule, puis écrit le résultat.",
+      "steps": [
+        {
+          "id": "calcul",
+          "code": "prix = 4\nprint(f\"Total : {prix * 3} euros\")",
+          "expect": {
+            "stdout": "Total : 12 euros"
+          }
+        }
+      ]
+    },
+    {
+      "id": "len",
+      "title": "Compter les lettres : len",
+      "start": 131,
+      "narration": "La fonction `len` compte les caractères d’un texte.",
+      "steps": [
+        {
+          "id": "longueur",
+          "code": "prenom = \"Camille\"\nprint(f\"{prenom} : {len(prenom)} lettres\")",
+          "expect": {
+            "stdout": "Camille : 7 lettres"
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "En majuscules : upper",
+      "start": 162,
+      "narration": "Un texte sait aussi se transformer. Avec `upper`, on l’obtient tout en majuscules.",
+      "steps": [
+        {
+          "id": "majuscules",
+          "code": "mot = \"python\"\nprint(mot.upper())",
+          "expect": {
+            "stdout": "PYTHON"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-sans-f",
+      "title": "Le piège : oublier le f",
+      "start": 193,
+      "narration": "Le piège : sans le `f`, Python affiche les accolades telles quelles, sans aucune erreur. Ajoute le `f`, et tout rentre dans l’ordre.",
+      "steps": [
+        {
+          "id": "sans-f",
+          "code": "prenom = \"Léa\"\nprint(\"Salut {prenom}\")",
+          "expect": {
+            "stdout": "Salut {prenom}"
+          }
+        },
+        {
+          "id": "avec-f",
+          "code": "prenom = \"Léa\"\nprint(f\"Salut {prenom}\")",
+          "expect": {
+            "stdout": "Salut Léa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la table de 7",
+      "start": 227,
+      "narration": "À toi de jouer : affiche le début de la table de 7, avec une f-string dans une boucle. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "defi-table",
+          "code": "for i in range(1, 4):\n    print(f\"7 x {i} = {7 * i}\")",
+          "expect": {
+            "stdout": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 269,
+      "narration": "Récap : un `f` devant le texte, et les variables entre accolades. Dans le prochain épisode, un vrai projet : devine le nombre."
+    }
+  ],
+  "seo": {
+    "summary": "Texte et f-strings en Python : un tutoriel en français pour débutants. Apprends à écrire des messages propres avec des variables et des calculs, et à utiliser len() et upper().",
+    "points": [
+      "coller du texte avec +",
+      "écrire une f-string",
+      "calculer entre les accolades",
+      "compter les caractères avec len()",
+      "mettre un texte en majuscules avec upper()"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 5,
+    "label": "La lettre magique",
+    "keyword": "f",
+    "output": "f\"Salut {nom}\"",
+    "tagline": "Des messages propres !",
+    "pose": "wave"
+  }
+}

@@ -27,6 +27,14 @@ const outputLines = (expect) => {
   return expect.error === undefined ? printed : [...printed, expect.error];
 };
 
+// Heights in vmin, from the stylesheet of public/index.html: what is left of a 16:9 screen for code and output lines.
+const CODE_LINE = 5.1;
+const OUTPUT_LINE = 3.75;
+const STACK_ROOM = 49.5;
+
+/** Code above output only works while both fit; otherwise they go side by side. */
+const needsSideBySide = (code, outputLines) => code.split('\n').length * CODE_LINE + outputLines * OUTPUT_LINE > STACK_ROOM;
+
 /** When each output line appears, and when the answer of each input() prompt is typed. */
 function scheduleOutput(lines, stdin, runAt) {
   const rows = answerLines(lines, stdin);
@@ -108,7 +116,9 @@ export function buildTimeline(episode) {
   const steps = episode.chapters.flatMap((chapter, chapterIndex) => {
     const from = chapter.start + (chapterIndex === 0 ? introSeconds : 0);
     const speechEnd = from + NARRATION_LEAD + chapterSpeechSeconds(chapter);
-    return layoutSteps(chapter.steps ?? [], { from, speechEnd }).map((step) => ({ ...step, chapterIndex }));
+    return layoutSteps(chapter.steps ?? [], { from, speechEnd }).map((step) => ({
+      ...step, chapterIndex, split: episode.format === '169' && needsSideBySide(step.code, step.lines.length),
+    }));
   });
   return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
 }
@@ -130,7 +140,7 @@ export function computeEpisodeFrame(timeline, time) {
   const chapter = timeline.chapters.filter((c) => c.start <= t).at(-1);
   const step = timeline.steps.filter((s) => s.chapterIndex === chapter.index && s.windowStart <= t).at(-1);
 
-  let code = { filename: 'main.py', typed: '', output: [], isError: false, errorFrom: 0 };
+  let code = { filename: 'main.py', typed: '', output: [], isError: false, errorFrom: 0, split: false };
   let countdown = null;
   if (step) {
     const typedCount = clamp(Math.floor((t - step.typeStart) * TYPING_CPS), 0, step.code.length);
@@ -141,7 +151,7 @@ export function computeEpisodeFrame(timeline, time) {
       output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
       if (isError) output.push(STOPPED);
     }
-    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError, errorFrom: step.errorFrom };
+    code = { filename: step.filename, typed: step.code.slice(0, typedCount), output, isError, errorFrom: step.errorFrom, split: step.split };
     if (step.countdown && t >= step.countdownStart && t < step.countdownEnd) {
       countdown = { number: Math.ceil(step.countdownEnd - t - 1e-9), total: step.countdown };
     }

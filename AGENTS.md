@@ -86,6 +86,8 @@ For **every** change, deliver:
 - The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
   runs that code too.
+- In 16:9, a step too tall to stack is shown with code and output side by side (`needsSideBySide`, computed from the
+  stylesheet's line heights: update both together). Keep a program within 10 lines and its output within 14.
 - Narration is always spoken before it is acted upon: a step with `countdown` waits for the end of the chapter's narration,
   then counts down on screen (a beep per number) before the answer is typed.
 - The video must stay **deterministic**: the frame for a time `t` depends only on `t`
