@@ -76,3 +76,7 @@ test('a custom French function stays in French, with no English markup', () => {
 test('text coming from code is escaped too', () => {
   assert.equal(body(toSsml('`print("a<b")`', options)), `${en('print')} de a&lt;b`);
 });
+
+test('IndexError is an English term in prose too', () => {
+  assert.equal(body(toSsml('Une IndexError.', options)), `Une ${en('Index Error')}.`);
+});

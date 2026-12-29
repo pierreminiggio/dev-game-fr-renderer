@@ -3,7 +3,7 @@
 //  - range(a, b) is "range de a à b"; any other call is "name de arg virgule arg" (every comma between parameters is said)
 import { KEYWORDS, BUILTINS } from './python-highlight.js';
 
-const EXCEPTIONS = new Set(['IndentationError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError']);
+const EXCEPTIONS = new Set(['IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError']);
 const METHODS = new Set(['upper', 'lower', 'strip', 'append', 'items', 'values']);
 const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word) || METHODS.has(word);
 /** IndentationError -> "Indentation Error", afficher_bonjour -> "afficher bonjour" */
@@ -67,7 +67,7 @@ const OPERATORS = {
   '**': 'puissance', '//': 'division entière par', '<': 'inférieur à', '>': 'supérieur à', '=': 'égal',
   '+': 'plus', '-': 'moins', '*': 'fois', '/': 'divisé par', '%': 'modulo',
 };
-const TOKEN = /f"[^"]*"|f'[^']*'|\{\}|\.(?=[\p{L}_])|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
+const TOKEN = /f"[^"]*"|f'[^']*'|\{\}|\[\]|\[|\.(?=[\p{L}_])|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|"[^"]*"|'[^']*'|,|==|!=|<=|>=|\*\*|\/\/|[<>=+\-*\/%]/gu;
 
 // f"Salut {prenom}" is "f Salut accolades prenom": what is between braces is code, the rest is text.
 const fStringSegments = (body) => [
@@ -82,6 +82,8 @@ function tokenSegments(source) {
     else if (Object.hasOwn(OPERATORS, token)) parts.push(fr(OPERATORS[token]));
     else if (token === '.') parts.push(fr('point'));
     else if (token === '{}') parts.push(fr('accolades'));
+    else if (token === '[]') parts.push(fr('crochets'));
+    else if (token === '[') parts.push(fr('crochet'));
     else if (/^f["']/.test(token)) parts.push(...fStringSegments(token.slice(2, -1)));
     else if (/^["']/.test(token)) parts.push(fr(token.slice(1, -1)));
     else if (/^\d/.test(token)) parts.push(fr(token));

@@ -13,7 +13,7 @@ export const PAUSE_AFTER_MS = 60;
 // so they are read as code only when written between backticks.
 export const DEFAULT_TERMS = [
   'for', 'while', 'if', 'elif', 'else', 'print', 'input', 'list', 'string', 'int', 'float',
-  'return', 'def', 'True', 'False', 'None', 'IndentationError', 'NameError', 'SyntaxError', 'TypeError',
+  'return', 'def', 'True', 'False', 'None', 'IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError',
 ];
 
 export const episodeTerms = (episode) => [...new Set([...DEFAULT_TERMS, ...(episode.terms ?? [])])];

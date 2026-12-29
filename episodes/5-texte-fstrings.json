@@ -1,6 +1,6 @@
 {
   "id": "5-texte-fstrings",
-  "ready": false,
+  "ready": true,
   "title": "Texte et f-strings en Python : écrire des messages propres",
   "format": "169",
   "durationSeconds": 300,

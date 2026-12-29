@@ -25,7 +25,7 @@ Same format as before: 16:9, about 8 chapters (roughly 2 minutes once timed on t
 - **C. Methods read aloud.** Done: `mot.upper()` is read "mot point upper", with the method name in English.
 - **D. f-strings read aloud.** Done: `f"Salut {prenom}"` is read "f Salut accolades prenom".
 - **E. New keywords.** `try` and `except` are missing from `KEYWORDS` (colouring and accent) and `DEFAULT_TERMS`.
-  Add `KeyError` and `IndexError` too (for episodes 7 and 10).
+  `IndexError` is done (episode 7); add `KeyError` too (for episode 10).
 
 ## 3. La condition if (ready)
 
@@ -55,7 +55,7 @@ print("Total :", a + b)
 ```
 Typed: `8, 5` · Output: `Nombre 1 ? 8 / Nombre 2 ? 5 / Total : 13`
 
-## 5. Texte et f-strings (written, awaiting review)
+## 5. Texte et f-strings (ready)
 
 - **Hook:** « Coller du texte et des nombres, c’est vite illisible. »
 - **Chapters:** le problème · coller avec `+` · les f-strings · calculer dans les accolades · `len` · `upper` · le piège : oublier le `f` · défi · récap
@@ -67,7 +67,7 @@ for i in range(1, 4):
 ```
 Output: `7 x 1 = 7 / 7 x 2 = 14 / 7 x 3 = 21`
 
-## 6. Projet : devine le nombre (written, awaiting review)
+## 6. Projet : devine le nombre (ready)
 
 - **Hook:** « Ton premier vrai jeu, en quelques lignes. »
 - **Chapters:** la règle · une seule tentative · trop grand ou trop petit · rejouer avec `while` · le piège : oublier de redemander · défi · récap
@@ -85,7 +85,7 @@ print(f"Trouvé en {essais} essais")
 ```
 Typed: `5, 7` · Output: `Ton essai ? 5 / Ton essai ? 7 / Trouvé en 2 essais`
 
-## 7. Les listes
+## 7. Les listes (written, awaiting review)
 
 - **Hook:** « 30 notes, 30 variables ? Il y a mieux. »
 - **Chapters:** le problème · créer une liste · lire par position · `append` · `len` et `for` · le piège : `IndexError` · défi · récap

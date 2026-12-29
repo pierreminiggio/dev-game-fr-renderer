@@ -86,3 +86,13 @@ test('an f-string says its f, its text, then what is between the braces', () => 
   assert.equal(say('print(f"Salut {prenom}")'), '<print> de f Salut accolades prenom');
   assert.equal(say('{}'), 'accolades');
 });
+
+test('square brackets are said, so that a position is not mistaken for a number', () => {
+  assert.equal(say('notes[0]'), 'notes crochet 0');
+  assert.equal(say('notes = [12, 17]'), 'notes égal crochet 12 virgule 17');
+  assert.equal(say('[]'), 'crochets');
+});
+
+test('IndexError is split in two English words', () => {
+  assert.equal(say('IndexError'), '<Index Error>');
+});

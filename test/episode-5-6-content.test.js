@@ -7,9 +7,9 @@ const load = (id) => JSON.parse(readFileSync(new URL(`../episodes/${id}.json`, i
 const chapter = (ep, id) => ep.chapters.find((c) => c.id === id);
 
 for (const [id, next] of [['5-texte-fstrings', /devine le nombre/], ['6-projet-devine-le-nombre', /listes/]]) {
-  test(`${id} awaits review, has a challenge with a countdown and announces the next episode`, () => {
+  test(`${id} is ready for the content manager, has a challenge with a countdown and announces the next episode`, () => {
     const episode = load(id);
-    assert.equal(episode.ready, false);
+    assert.equal(episode.ready, true);
     assert.equal(chapter(episode, 'defi').steps[0].countdown, 3);
     assert.match(episode.chapters.at(-1).narration, /prochain épisode/);
     assert.match(episode.chapters.at(-1).narration, next);

@@ -1,0 +1,158 @@
+{
+  "id": "7-listes",
+  "ready": false,
+  "title": "Les listes en Python : ranger plusieurs valeurs",
+  "format": "169",
+  "durationSeconds": 300,
+  "hook": "30 notes, 30 variables ? Il y a mieux.",
+  "intro": {
+    "caption": "Ta première liste : c’est parti.",
+    "filename": "liste.py",
+    "code": "liste = [12, 17, 9]\nprint(liste)",
+    "stdout": "[12, 17, 9]"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le problème",
+      "start": 0,
+      "narration": "Avec une variable par note, le code devient vite interminable. Imagine avec trente notes.",
+      "steps": [
+        {
+          "id": "variables",
+          "code": "note1 = 12\nnote2 = 17\nnote3 = 9\nprint(note1, note2, note3)",
+          "expect": {
+            "stdout": "12 17 9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creer",
+      "title": "Créer une liste",
+      "start": 41,
+      "narration": "Une liste garde plusieurs valeurs dans une seule variable. On l’écrit entre crochets, avec des virgules.",
+      "steps": [
+        {
+          "id": "creation",
+          "code": "notes = [12, 17, 9]\nprint(notes)",
+          "expect": {
+            "stdout": "[12, 17, 9]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Lire par position",
+      "start": 75,
+      "narration": "Chaque valeur a une position, et on commence à compter à 0. Ainsi, `notes[0]` donne la première note.",
+      "steps": [
+        {
+          "id": "positions",
+          "code": "notes = [12, 17, 9]\nprint(notes[0])\nprint(notes[2])",
+          "expect": {
+            "stdout": "12\n9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "append",
+      "title": "Ajouter une valeur : append",
+      "start": 109,
+      "narration": "Avec `append`, on ajoute une valeur à la fin de la liste.",
+      "steps": [
+        {
+          "id": "ajout",
+          "code": "notes = [12, 17, 9]\nnotes.append(15)\nprint(notes)",
+          "expect": {
+            "stdout": "[12, 17, 9, 15]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parcourir",
+      "title": "len et for",
+      "start": 143,
+      "narration": "La fonction `len` donne le nombre de valeurs, et une boucle `for` les lit une par une.",
+      "steps": [
+        {
+          "id": "parcours",
+          "code": "notes = [12, 17, 9]\nprint(len(notes), \"notes\")\nfor note in notes:\n    print(note)",
+          "expect": {
+            "stdout": "3 notes\n12\n17\n9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-position",
+      "title": "Le piège : la mauvaise position",
+      "start": 178,
+      "narration": "Le piège : avec trois valeurs, la dernière position est 2. Demander la position 3 provoque `IndexError`.",
+      "steps": [
+        {
+          "id": "hors-liste",
+          "code": "notes = [12, 17, 9]\nprint(notes[3])",
+          "expect": {
+            "error": "IndexError: list index out of range"
+          }
+        },
+        {
+          "id": "derniere",
+          "code": "notes = [12, 17, 9]\nprint(notes[2])",
+          "expect": {
+            "stdout": "9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la meilleure note",
+      "start": 216,
+      "narration": "À toi de jouer : trouve la plus grande note, avec une boucle et une condition. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "meilleure",
+          "code": "notes = [12, 17, 9]\nmeilleure = notes[0]\nfor note in notes:\n    if note > meilleure:\n        meilleure = note\nprint(meilleure)",
+          "expect": {
+            "stdout": "17"
+          },
+          "countdown": 3
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 265,
+      "narration": "Récap : des crochets pour créer, une position qui commence à 0, et `append` pour ajouter. Dans le prochain épisode : les fonctions."
+    }
+  ],
+  "seo": {
+    "summary": "Les listes en Python : un tutoriel en français pour débutants. Apprends à créer une liste, à lire une valeur par sa position, à en ajouter avec append() et à éviter l’erreur IndexError.",
+    "points": [
+      "créer une liste",
+      "lire une valeur par sa position",
+      "ajouter une valeur avec append()",
+      "parcourir une liste avec for et len()",
+      "corriger une IndexError"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 7,
+    "label": "Les listes",
+    "keyword": "liste",
+    "output": "[12, 17, 9]",
+    "tagline": "Fini les 30 variables !",
+    "pose": "wave"
+  }
+}
