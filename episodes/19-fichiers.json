@@ -1,6 +1,6 @@
 {
   "id": "19-fichiers",
-  "ready": false,
+  "ready": true,
   "title": "Les fichiers en Python : sauvegarder et relire des données",
   "format": "169",
   "durationSeconds": 300,
@@ -8,8 +8,8 @@
   "intro": {
     "caption": "Écrire un fichier avec open : c’est parti.",
     "filename": "save.py",
-    "code": "f = open(\"a.txt\", \"w\")\nf.write(\"ok\")\nprint(\"Sauvé\")",
-    "stdout": "Sauvé"
+    "code": "f = open(\"a.txt\", \"w\")\nf.write(\"ok\")\nprint(\"Sauvegardé\")",
+    "stdout": "Sauvegardé"
   },
   "terms": [
     "open",
@@ -42,9 +42,9 @@
         {
           "id": "ecriture",
           "edit": true,
-          "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nprint(\"Sauvé\")",
+          "code": "with open(\"score.txt\", \"w\") as f:\n    f.write(\"42\")\nprint(\"Sauvegardé\")",
           "expect": {
-            "stdout": "Sauvé"
+            "stdout": "Sauvegardé"
           }
         }
       ]
@@ -132,7 +132,7 @@
       "id": "recap",
       "title": "Récap et prochain épisode",
       "start": 266,
-      "narration": "Récap : `open` avec `with`, puis `write` pour écrire et `read` pour relire. Dans le dernier épisode : un projet de liste de tâches."
+      "narration": "Récap : `open` avec `with`, puis `write` pour écrire et `read` pour relire. Dans le prochain épisode : un projet de liste de tâches."
     }
   ],
   "seo": {

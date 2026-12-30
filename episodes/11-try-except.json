@@ -1,6 +1,6 @@
 {
   "id": "11-try-except",
-  "ready": false,
+  "ready": true,
   "title": "try et except en Python : ne plus planter sur une erreur",
   "format": "169",
   "durationSeconds": 300,

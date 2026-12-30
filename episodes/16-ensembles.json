@@ -1,6 +1,6 @@
 {
   "id": "16-ensembles",
-  "ready": false,
+  "ready": true,
   "title": "Les ensembles en Python : supprimer les doublons",
   "format": "169",
   "durationSeconds": 300,

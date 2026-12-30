@@ -90,6 +90,9 @@ For **every** change, deliver:
   being written? A step with `"edit": true` keeps the previous program (and its output) on screen, then deletes and retypes
   only what differs (`src/code-edit.js`). Use it to solve the problem just shown, to fix a trap, or to grow the same program.
   Leave it out for a new example, a new subject or a challenge unrelated to what is on screen. It works across chapters.
+- The playlist never ends: no episode is "the last" or "final" one (no « dernier épisode », « pour finir », « fin de la
+  saison »). A recap always leads to a « prochain épisode », and a hook catches attention on its own subject.
+- Text shown by the programs says « Sauvegardé », not « Sauvé ».
 - The 3D intro belongs to its episode: every `episodes/<id>.json` has an `intro` entry (`caption` announcing the topic,
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
   runs that code too. Each snippet runs in its own empty folder, so file examples must create the files they read.

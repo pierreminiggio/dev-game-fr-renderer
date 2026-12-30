@@ -1,10 +1,10 @@
 {
   "id": "20-projet-taches",
-  "ready": false,
+  "ready": true,
   "title": "Projet Python : une liste de tâches qui se souvient",
   "format": "169",
   "durationSeconds": 300,
-  "hook": "Pour finir, un vrai outil que tu peux garder.",
+  "hook": "Tu oublies tout ? Code ta liste de tâches !",
   "intro": {
     "caption": "Ta liste avec append : c’est parti.",
     "filename": "taches.py",
@@ -71,9 +71,9 @@
       "steps": [
         {
           "id": "ecriture",
-          "code": "taches = [\"Coder\", \"Lire\"]\nwith open(\"t.txt\", \"w\") as f:\n    for t in taches:\n        f.write(t + \"\\n\")\nprint(\"Sauvé\")",
+          "code": "taches = [\"Coder\", \"Lire\"]\nwith open(\"t.txt\", \"w\") as f:\n    for t in taches:\n        f.write(t + \"\\n\")\nprint(\"Sauvegardé\")",
           "expect": {
-            "stdout": "Sauvé"
+            "stdout": "Sauvegardé"
           }
         }
       ]
@@ -121,7 +121,7 @@
       "id": "recap",
       "title": "Récap et prochain épisode",
       "start": 262,
-      "narration": "Récap : des listes, des fonctions, des boucles et des fichiers, tu as un vrai outil. C’est la fin de la saison : bravo, et à très vite."
+      "narration": "Récap : des listes, des fonctions, des boucles et des fichiers, tu as un vrai outil. Bravo ! Dans le prochain épisode, on continue : à très vite."
     }
   ],
   "seo": {
@@ -141,7 +141,7 @@
   },
   "thumbnail": {
     "number": 20,
-    "label": "Projet final",
+    "label": "Projet",
     "keyword": "append",
     "output": "- Coder",
     "tagline": "Ne plus rien oublier !",

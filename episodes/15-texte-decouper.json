@@ -1,6 +1,6 @@
 {
   "id": "15-texte-decouper",
-  "ready": false,
+  "ready": true,
   "title": "Découper du texte en Python : split, join et tranches",
   "format": "169",
   "durationSeconds": 300,

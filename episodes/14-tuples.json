@@ -1,6 +1,6 @@
 {
   "id": "14-tuples",
-  "ready": false,
+  "ready": true,
   "title": "Les tuples en Python : des valeurs qui ne changent pas",
   "format": "169",
   "durationSeconds": 300,

@@ -1,6 +1,6 @@
 {
   "id": "10-dictionnaires",
-  "ready": false,
+  "ready": true,
   "title": "Les dictionnaires en Python : retrouver une valeur par son nom",
   "format": "169",
   "durationSeconds": 300,

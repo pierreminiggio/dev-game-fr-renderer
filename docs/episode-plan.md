@@ -101,7 +101,7 @@ print(meilleure)
 ```
 Output: `17`
 
-## 8. Les fonctions (written, awaiting review)
+## 8. Les fonctions (ready)
 
 - **Hook:** « Tu recopies encore le même bloc ? »
 - **Chapters:** le problème · `def` · appeler la fonction · un paramètre · deux paramètres · le piège : appeler avant de définir (`NameError`) · défi · récap
@@ -116,7 +116,7 @@ table(9)
 ```
 Output: `9 x 1 = 9 / 9 x 2 = 18 / 9 x 3 = 27`
 
-## 9. return (written, awaiting review)
+## 9. return (ready)
 
 - **Hook:** « Ta fonction affiche le résultat… mais tu ne peux rien en faire. »
 - **Chapters:** le problème · `return` · réutiliser le résultat · `print` ou `return` · retourner `True` ou `False` · le piège : `None` · défi · récap
@@ -131,7 +131,7 @@ print(est_pair(7))
 ```
 Output: `True / False`
 
-## 10. Les dictionnaires (written, awaiting review)
+## 10. Les dictionnaires (ready)
 
 - **Hook:** « Le prix de la pomme, c’est la case numéro combien ? »
 - **Chapters:** le problème avec deux listes · créer un dictionnaire · lire par clé · ajouter et modifier · parcourir avec `items` · le piège : `KeyError` · défi · récap
@@ -146,7 +146,7 @@ print(total)
 ```
 Output: `6`
 
-## 11. try et except (written, awaiting review)
+## 11. try et except (ready)
 
 - **Hook:** « Une seule lettre tapée, et tout ton programme plante. »
 - **Chapters:** le problème (`ValueError`) · `try` · `except` · redemander avec `while` · le piège : un `except` qui cache tout · défi · récap
@@ -164,10 +164,10 @@ print(age)
 Typed: `abc, 20` · Output: `Ton âge ? abc / Un nombre, s’il te plaît / Ton âge ? 20 / 20`
 `break` and `True` as a loop condition must be taught in this episode (and `break` added with work E).
 
-## 12. Projet : le quiz (written, awaiting review)
+## 12. Projet : le quiz (ready)
 
 - **Hook:** « Tout ce que tu as appris, dans un seul programme. »
-- **Chapters:** le résultat attendu · les questions dans un dictionnaire · poser une question · compter les points · ranger dans une fonction · le piège : majuscules et espaces (`strip`, `lower`) · défi · récap de la saison
+- **Chapters:** le résultat attendu · les questions dans un dictionnaire · poser une question · compter les points · ranger dans une fonction · le piège : majuscules et espaces (`strip`, `lower`) · défi · récap et prochain épisode
 - **Challenge:** ajouter le score final.
 
 ```python
@@ -180,7 +180,7 @@ print(f"Score : {score}/{len(quiz)}")
 ```
 Typed: `4, Paris` · Output: `2 + 2 ? 4 / Capitale de la France ? Paris / Score : 2/2`
 
-## Second half: episodes 13 to 20 (written, awaiting review)
+## Second half: episodes 13 to 20 (ready)
 
 The episode files hold the full script and code.
 
@@ -193,9 +193,11 @@ The episode files hold the full script and code.
 | 17 | `17-comprehensions` | list comprehensions | brackets forgotten | squares |
 | 18 | `18-modules` | `import`, `from`, `math` | `import` forgotten | egg boxes |
 | 19 | `19-fichiers` | reading and writing files | `"w"` erases the file | count lines |
-| 20 | `20-projet-taches` | final project: a task list | `split` cuts at spaces too | remove a finished task |
+| 20 | `20-projet-taches` | project: a task list | `split` cuts at spaces too | remove a finished task |
 
-## Before marking any of these ready
+## Before marking a new episode ready
 
 Code lives in `episodes/<id>.json` and passes `npm run verify`; timing is checked with the *voice* workflow; long
 listings are checked with *inspect*; the recap announces the next episode in this table.
+
+The playlist never ends: the last episode of this table is just the latest one.

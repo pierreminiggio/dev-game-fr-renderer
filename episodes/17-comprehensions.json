@@ -1,6 +1,6 @@
 {
   "id": "17-comprehensions",
-  "ready": false,
+  "ready": true,
   "title": "Compréhensions de listes en Python : une boucle en une ligne",
   "format": "169",
   "durationSeconds": 300,
