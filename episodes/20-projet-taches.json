@@ -3,6 +3,9 @@
   "ready": true,
   "title": "Projet Python : une liste de tâches qui se souvient",
   "format": "169",
+  "terms": [
+    "random"
+  ],
   "durationSeconds": 300,
   "hook": "Tu oublies tout ? Code ta liste de tâches !",
   "intro": {
@@ -121,7 +124,7 @@
       "id": "recap",
       "title": "Récap et prochain épisode",
       "start": 262,
-      "narration": "Récap : des listes, des fonctions, des boucles et des fichiers, tu as un vrai outil. Bravo ! Dans le prochain épisode, on continue : à très vite."
+      "narration": "Récap : des listes, des fonctions, des boucles et des fichiers, tu as un vrai outil. Bravo ! Dans le prochain épisode : laisser Python choisir au hasard, avec le module random."
     }
   ],
   "seo": {

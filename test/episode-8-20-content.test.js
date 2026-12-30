@@ -9,7 +9,7 @@ const EPISODES = [
   ['8-fonctions', /return/], ['9-return', /dictionnaires/], ['10-dictionnaires', /try/], ['11-try-except', /quiz/],
   ['12-projet-quiz', /listes/], ['13-listes-methodes', /tuples/], ['14-tuples', /texte/], ['15-texte-decouper', /ensembles/],
   ['16-ensembles', /compréhensions/], ['17-comprehensions', /modules/], ['18-modules', /fichiers/],
-  ['19-fichiers', /projet/], ['20-projet-taches', /à très vite/],
+  ['19-fichiers', /projet/], ['20-projet-taches', /random/],
 ];
 
 for (const [id, next] of EPISODES) {

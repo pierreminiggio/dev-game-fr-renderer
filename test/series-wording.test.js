@@ -24,3 +24,11 @@ test('every episode made so far is ready', () => {
   assert.equal(episodes.length, 20);
   for (const { file, text } of episodes) assert.equal(JSON.parse(text).ready, true, file);
 });
+
+test('every recap names the topic of the next episode', () => {
+  for (const { file, text } of episodes) {
+    const outro = JSON.parse(text).chapters.at(-1).narration.split('prochain épisode')[1];
+    assert.match(outro, /^\s*[:,]\s*\p{L}|^\s*[:,]\s*`/u, file);
+    assert.doesNotMatch(outro, /on continue|à très vite/i, file);
+  }
+});

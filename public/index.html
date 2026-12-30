@@ -23,6 +23,8 @@
   #panels { flex: 1; display: flex; flex-direction: column; gap: 2.4vmin; min-height: 0; }
   #code-scene.split #panels { flex-direction: row; }
   #code-scene.split #output { min-width: 0; }
+  /* A fixed width: sized by its text, the editor would move with every character and every blink of the cursor. */
+  #code-scene.split #editor { flex: 0 0 58%; min-width: 0; }
   #editor { flex: none; }
   #tab { padding: 1.4vmin 2.4vmin; font-size: 2.4vmin; color: #aab3c5; border-bottom: 1px solid #2b3243; }
   #code { padding: 2.4vmin; font-size: 3.4vmin; line-height: 1.5; min-height: 10.2vmin; }
@@ -43,6 +45,7 @@
                             padding: 0 0.5vmin; border-radius: 0.6vmin; background: #0b0e14; color: #d7dce8; }
   .t-keyword { color: #ff8fb1; } .t-builtin { color: #7cc4ff; } .t-string { color: #ffd166; }
   .t-number { color: #ff9f6b; } .t-comment { color: #6b7488; } .cursor { color: #ffd166; }
+  .cursor.off { visibility: hidden; }
   .caret { display: inline-block; width: 0.45vmin; height: 1.2em; margin-right: -0.45vmin; vertical-align: text-bottom; background: #ffd166; }
   .caret.off { background: transparent; }
 </style>

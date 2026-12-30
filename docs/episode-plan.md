@@ -201,3 +201,14 @@ Code lives in `episodes/<id>.json` and passes `npm run verify`; timing is checke
 listings are checked with *inspect*; the recap announces the next episode in this table.
 
 The playlist never ends: the last episode of this table is just the latest one.
+
+## 21. Le hasard avec random (planned, announced at the end of episode 20)
+
+- **Hook:** « Et si ton programme choisissait à ta place ? »
+- **Chapters:** le problème : le nombre secret est toujours 7 · `import random` · `randint` · `choice` dans une liste · `shuffle` · le piège : un fichier nommé `random.py` · défi · récap
+- **Challenge:** un dé à six faces, lancé trois fois.
+- **Note:** outputs are random: fix them with `random.seed` in the snippets, or `npm run verify` cannot check them.
+
+## 22. Sauvegarder des données avec json (planned, to be announced by episode 21)
+
+- A dictionary written to a file and read back with `json.dump` and `json.load`.

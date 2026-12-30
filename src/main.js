@@ -73,7 +73,7 @@ function drawCodeScene(frame) {
     if (!inside || cursorAt < from || cursorAt >= offset) return [part(tok.text)];
     return [part(tok.text.slice(0, cursorAt - from)), el('span', frame.code.cursor ? 'caret' : 'caret off', ''), part(tok.text.slice(cursorAt - from))];
   });
-  if (!inside && frame.code.cursor) tokens.push(el('span', 'cursor', '█'));
+  if (!inside) tokens.push(el('span', frame.code.cursor ? 'cursor' : 'cursor off', '█')); // hidden, not removed: no resizing
   $('code').replaceChildren(...tokens);
   $('out').replaceChildren(...frame.code.output.map((line, i) => el('span', frame.code.isError && i >= frame.code.errorFrom ? 'error' : '', `${line}\n`)));
   $('narration').replaceChildren(
