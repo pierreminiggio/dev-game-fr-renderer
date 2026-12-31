@@ -5,6 +5,7 @@ import { buildScene } from './scene.js';
 import { buildTimeline, computeEpisodeFrame } from './episode-timeline.js';
 import { tokenizePython } from './python-highlight.js';
 import { splitNarration } from './narration.js';
+import { loadEpisode, parseEpisodeId } from './shorts.js';
 
 const THREE = window.THREE;
 const $ = (id) => document.getElementById(id);
@@ -20,9 +21,14 @@ const episodeId = new URLSearchParams(window.location.search).get('episode');
 let timeline = null;
 let screen; // what the monitor shows during the intro
 if (episodeId) {
-  const response = await fetch(`/episodes/${episodeId}.json`);
-  if (!response.ok) throw new Error(`Episode "${episodeId}" not found`);
-  const episode = await response.json();
+  const readJson = async (file) => {
+    const response = await fetch(`/${file}`);
+    if (!response.ok) throw new Error(`Episode "${episodeId}" not found (${file})`);
+    return response.json();
+  };
+  // scripts/render.mjs hands over the episode re-timed on its narration.
+  const episode = window.__episode ?? await loadEpisode(episodeId, readJson);
+  document.body.classList.toggle('short', parseEpisodeId(episodeId).short);
   screen = episode.intro;
   timeline = buildTimeline(episode);
   $('chapters').replaceChildren(...timeline.chapters.map((c) => Object.assign(el('div', ''), { style: `flex:${c.end - c.start}` })));
@@ -54,12 +60,24 @@ function codeElement(code) {
   return element;
 }
 
+const narrationNodes = (text) => splitNarration(text).map((part) =>
+  (part.type === 'text' ? document.createTextNode(part.text) : codeElement(part.text)));
+
 function drawCodeScene(frame) {
   const scene = $('code-scene');
   scene.style.display = frame.overlayOpacity > 0 ? 'flex' : 'none';
   scene.style.opacity = frame.overlayOpacity;
   scene.classList.toggle('split', frame.code.split);
   scene.classList.toggle('dense', frame.code.dense);
+  const { short } = frame;
+  scene.classList.toggle('short', short !== null);
+  scene.classList.toggle('text-only', short?.textOnly === true);
+  if (short) {
+    $('editor').style.display = short.showCode ? '' : 'none';
+    $('output').style.display = short.showOutput ? '' : 'none';
+    $('code').style.fontSize = `${short.codeSize}vmin`;
+    $('out').style.fontSize = `${short.outputSize}vmin`;
+  }
   $('chapter-title').textContent = frame.chapter.title;
   $('chapter-count').textContent = `${frame.chapter.index + 1} / ${frame.chapter.count}`;
   $('tab').textContent = frame.code.filename;
@@ -77,14 +95,12 @@ function drawCodeScene(frame) {
   if (!inside) tokens.push(el('span', frame.code.cursor ? 'cursor' : 'cursor off', '█')); // hidden, not removed: no resizing
   $('code').replaceChildren(...tokens);
   $('out').replaceChildren(...frame.code.output.map((line, i) => el('span', frame.code.isError && i >= frame.code.errorFrom ? 'error' : '', `${line}\n`)));
-  $('narration').replaceChildren(
-    ...splitNarration(frame.narration).map((part) =>
-      part.type === 'text'
-        ? document.createTextNode(part.text)
-        : codeElement(part.text)),
-  );
+  $('narration').replaceChildren(...narrationNodes(short ? short.caption : frame.narration));
   $('countdown').style.display = frame.countdown ? 'flex' : 'none';
-  if (frame.countdown) $('countdown-number').textContent = String(frame.countdown.number);
+  if (frame.countdown) {
+    $('countdown-number').textContent = String(frame.countdown.number);
+    $('countdown-question').replaceChildren(...narrationNodes(frame.countdown.question ?? ''));
+  }
   [...$('chapters').children].forEach((segment, i) => {
     segment.className = i === frame.chapter.index ? 'current' : frame.progress >= frame.chapters[i].to ? 'done' : '';
   });

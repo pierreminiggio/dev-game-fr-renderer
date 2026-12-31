@@ -12,13 +12,13 @@ import { DURATION } from '../src/timeline.js';
 import { parseArgs, frameTimes, dimensionsFor, ffmpegArgs, ffmpegFailure, resolveFormat } from '../src/render-plan.js';
 import { resolveStaticPath, contentType } from '../src/static-path.js';
 import { retimeEpisode } from '../src/retime.js';
+import { loadEpisode } from '../src/shorts.js';
 import { assembleAudio } from './lib/assemble-audio.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const opts = parseArgs(process.argv.slice(2));
-let episode = opts.episode
-  ? JSON.parse(await readFile(path.join(root, 'episodes', `${opts.episode}.json`), 'utf8'))
-  : null;
+const readJson = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+let episode = opts.episode ? await loadEpisode(opts.episode, readJson) : null;
 if (episode && opts.voiceDir) {
   // The timing follows the real narration: chapters last as long as their speech needs.
   const durations = JSON.parse(await readFile(path.join(opts.voiceDir, 'durations.json'), 'utf8'));
@@ -46,7 +46,7 @@ let failed = false;
 try {
   const page = await browser.newPage({ viewport: { width, height } });
   if (episode && opts.voiceDir) {
-    await page.route(`**/episodes/${opts.episode}.json`, (route) => route.fulfill({ json: episode }));
+    await page.addInitScript((retimed) => { window.__episode = retimed; }, episode);
   }
   page.on('console', (m) => console.log('[page]', m.text()));
   page.on('pageerror', (e) => { failed = true; console.error('[page error]', e); });

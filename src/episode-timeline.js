@@ -2,6 +2,7 @@
 import { answerLines } from './episode.js';
 import { DURATION as INTRO_SECONDS, BASE_HOOK_SECONDS, introDelay } from './timeline.js';
 import { editStrokes, textAt, TYPING_CPS } from './code-edit.js';
+import { stepLayout, captionCues, captionAt } from './shorts-layout.js';
 
 export { INTRO_SECONDS, TYPING_CPS };
 export const LINE_DELAY = 0.3; // delay between output lines
@@ -125,6 +126,12 @@ export function buildTimeline(episode) {
   const chapters = episode.chapters.map((c, index) => ({
     index, id: c.id, title: c.title, narration: c.narration, start: c.start,
     end: episode.chapters[index + 1]?.start ?? episode.durationSeconds,
+    // A short shows the narration one caption at a time, so it needs to know when it is spoken.
+    ...(episode.short && {
+      cues: captionCues(c.narration),
+      speechStart: c.start + (index === 0 ? introSeconds : 0) + NARRATION_LEAD,
+      speechSeconds: chapterSpeechSeconds(c),
+    }),
   }));
   const bases = editBases(episode.chapters);
   const steps = episode.chapters.flatMap((chapter, chapterIndex) => {
@@ -134,11 +141,17 @@ export function buildTimeline(episode) {
       // While a program is edited, the editor is as tall as the longer of the two.
       const tallest = [step.code, step.base ?? ''].sort((a, b) => b.split('\n').length - a.split('\n').length)[0];
       const dense = tallest.split('\n').length > NORMAL_LINES;
-      return { ...step, chapterIndex, dense, split: episode.format === '169' && (dense || needsSideBySide(tallest, step.lines.length)) };
+      const layout = episode.short ? stepLayout({ code: step.code, base: step.base, lines: finalOutput(step) }) : null;
+      return { ...step, chapterIndex, dense, layout, split: episode.format === '169' && (dense || needsSideBySide(tallest, step.lines.length)) };
     });
   });
-  return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
+  return { short: episode.short === true, duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
 }
+
+/** What the output panel holds once the step is over. */
+const finalOutput = (step) => (step.stopAt === null
+  ? step.lines
+  : [...endlessOutput(step.lines[0], step.stopAt - step.runAt), STOPPED]);
 
 /** Problems when the steps of a chapter need more time than the chapter lasts. */
 export function scheduleErrors(timeline) {
@@ -163,7 +176,7 @@ function stepScreen(step, t) {
     output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
     if (isError) output.push(STOPPED);
   }
-  return { filename: step.filename, typed: text, cursorAt: cursor, output, isError, errorFrom: step.errorFrom, split: step.split, dense: step.dense };
+  return { filename: step.filename, typed: text, cursorAt: cursor, output, isError, errorFrom: step.errorFrom, split: step.split, dense: step.dense, layout: step.layout };
 }
 
 export function computeEpisodeFrame(timeline, time) {
@@ -177,17 +190,30 @@ export function computeEpisodeFrame(timeline, time) {
   const coming = !current && next?.chapterIndex === chapter.index && next.base !== undefined ? next : undefined;
   const editing = waiting ?? coming;
 
-  let code = { filename: 'main.py', typed: '', cursorAt: 0, output: [], isError: false, errorFrom: 0, split: false, dense: false };
+  let code = { filename: 'main.py', typed: '', cursorAt: 0, output: [], isError: false, errorFrom: 0, split: false, dense: false, layout: null };
   let countdown = null;
   if (editing) {
     const previous = timeline.steps[timeline.steps.indexOf(editing) - 1];
     code = stepScreen(previous, previous.end);
   } else if (current) code = stepScreen(current, t);
   if (current?.countdown && t >= current.countdownStart && t < current.countdownEnd) {
-    countdown = { number: Math.ceil(current.countdownEnd - t - 1e-9), total: current.countdown };
+    countdown = {
+      number: Math.ceil(current.countdownEnd - t - 1e-9), total: current.countdown,
+      ...(timeline.short && { question: chapter.narration }), // the captions have moved on: the question is shown again
+    };
   }
   const typing = current ? t < current.runAt : false;
+  // A short: the code alone while it is typed, its output under it (or in its place) once it runs.
+  let short = null;
+  if (timeline.short) {
+    const { codeSize, outputSize, outputOnly } = code.layout ?? stepLayout({ code: '', lines: [] });
+    const textOnly = !timeline.steps.some((s) => s.chapterIndex === chapter.index); // nothing to type: a recap
+    const showOutput = !textOnly && code.output.length > 0;
+    const showCode = !textOnly && !(showOutput && outputOnly);
+    short = { codeSize, outputSize, showOutput, showCode, textOnly, caption: textOnly ? chapter.narration : captionAt(chapter, t) };
+  }
   return {
+    short,
     t,
     mode: t < timeline.intro.seconds ? 'intro' : 'code',
     introTime: Math.min(t, timeline.intro.seconds),

@@ -28,3 +28,9 @@ Each episode is a JSON file in `episodes/` (see `episodes/1-boucle-for.json`): h
 code steps with the output they promise. A step that calls `input()` lists the typed answers in `stdin`
 (for example `["20"]`); its `stdout` is what a terminal shows, so each prompt line ends with its answer. The `intro` entry sets what the 3D intro announces and what the monitor shows. The optional `ready` flag (`true` / `false`) is read by the content manager:
 `true` means the episode is ready to be posted.
+
+## Shorts
+
+Every episode also has a vertical version: type `shorts-<episode id>` (for example `shorts-1-boucle-for`) as the episode in
+any workflow or script. It reuses the long episode, laid out for a portrait screen. `episodes-shorts/<episode id>.json`
+holds its own `ready` flag and, if needed, entries that replace those of the long episode. See `AGENTS.md`.

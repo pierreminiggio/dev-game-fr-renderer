@@ -32,7 +32,7 @@ export function descriptionText(episode, { cta = '' } = {}) {
     cta.replace(/\s+/g, ' ').trim() || DEFAULT_CTA, '',
     summary, '',
     'Dans ce tutoriel, tu vas apprendre à :', ...points.map((p) => `✅ ${p}`), '',
-    '⏱️ Chapitres', chapterMarkers(episode), '',
+    ...(episode.short ? [] : ['⏱️ Chapitres', chapterMarkers(episode), '']), // YouTube shows no chapters on a Short
     hashtags.map((h) => `#${h}`).join(' '),
   ].join('\n');
   if (/[<>]/.test(text)) throw new Error('A YouTube description cannot contain < or >');

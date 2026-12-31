@@ -32,6 +32,23 @@ mp4 with ffmpeg. The code runs on **GitHub Actions**.
 
 Commands: `npm ci`, `npm test`, `npm run verify` (needs Python 3), `npm run chapters -- <episode-id>`. Node 22.
 
+## Shorts
+
+Every episode has a vertical version, `shorts-<id>` (the id typed in a workflow), built from `episodes/<id>.json` and
+`episodes-shorts/<id>.json` (same file name).
+
+- The shorts file holds `ready` and only what must differ: each of its entries **replaces** the whole entry of the long
+  episode (`hook`, `intro`, `seo`, `thumbnail`, `chapters`, ...). `id` and `format` cannot be changed. `ready` is never
+  inherited. **A new episode needs its shorts file** (`{ "ready": false }`), a test checks it.
+- A short lasts at most 180 s (`SHORTS_MAX_SECONDS`), the YouTube limit.
+- The frame (`src/shorts-layout.js`, `.short` rules of `public/index.html`: update both together): the code alone while it
+  is typed, its output under it once it runs, or in its place when both would be too small; the narration one caption at a
+  time; the whole question with the countdown of a challenge; the whole text for a chapter without code; the bottom of the
+  screen left empty, because YouTube covers it.
+- Long code lines make small characters on a vertical screen. Before marking a short ready, look at its frames
+  (`inspect` workflow) and, if needed, give it shorter lines through its `chapters` entry.
+- A short has a vertical thumbnail and no chapter list in its description.
+
 ## Delivery requirements
 
 For **every** change, deliver:

@@ -26,3 +26,10 @@ test('the thumbnail is set in Roboto and Roboto Mono', () => {
   assert.match(page, /family=Roboto\+Mono:wght@700&family=Roboto:wght@500;900/);
   assert.doesNotMatch(page, /Rubik|JetBrains/);
 });
+
+test('the thumbnail of a short is vertical', () => {
+  const page = readFileSync(new URL('../public/thumbnail.html', import.meta.url), 'utf8');
+  const script = readFileSync(new URL('../scripts/thumbnail.mjs', import.meta.url), 'utf8');
+  assert.match(page, /body\.short[^{]*\{[^}]*width: 1080px; height: 1920px/);
+  assert.match(script, /width: 1080, height: 1920/);
+});

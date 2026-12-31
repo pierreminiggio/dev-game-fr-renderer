@@ -1,4 +1,5 @@
 // Renders the 1280x720 YouTube thumbnail of an episode.
+// A short (shorts-<id>) gets a vertical 1080x1920 one.
 //   node scripts/thumbnail.mjs --episode 1-boucle-for [--out out/thumbnail.jpg]
 import http from 'node:http';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { resolveStaticPath, contentType } from '../src/static-path.js';
+import { parseEpisodeId } from '../src/shorts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: { episode: { type: 'string' }, out: { type: 'string', default: 'out/thumbnail.jpg' } } });
@@ -28,7 +30,8 @@ const browser = await chromium.launch({
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const viewport = parseEpisodeId(values.episode).short ? { width: 1080, height: 1920 } : { width: 1280, height: 720 };
+  const page = await browser.newPage({ viewport });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/public/thumbnail.html?episode=${values.episode}`);

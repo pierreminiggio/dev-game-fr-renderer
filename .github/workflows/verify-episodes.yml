@@ -5,12 +5,14 @@ on:
   push:
     paths:
       - 'episodes/**'
+      - 'episodes-shorts/**'
       - 'src/episode.js'
       - 'scripts/verify-snippets.mjs'
       - '.github/workflows/verify-episodes.yml'
   pull_request:
     paths:
       - 'episodes/**'
+      - 'episodes-shorts/**'
       - 'src/episode.js'
       - 'scripts/verify-snippets.mjs'
       - '.github/workflows/verify-episodes.yml'

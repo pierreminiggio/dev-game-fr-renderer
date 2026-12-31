@@ -14,6 +14,7 @@ import { descriptionText, titleText } from '../src/metadata.js';
 import { subtitlesSrt } from '../src/subtitles.js';
 import { retimeEpisode } from '../src/retime.js';
 import { wavInfo } from '../src/wav.js';
+import { loadEpisode } from '../src/shorts.js';
 
 const { values } = parseArgs({
   options: {
@@ -24,7 +25,7 @@ const { values } = parseArgs({
 if (!values.episode || !/^[a-z0-9-]+$/.test(values.episode)) throw new Error('Usage: node scripts/voice.mjs --episode <id>');
 const { provider, voice } = resolveVoice({ provider: values.provider, voice: values.voice });
 const outDir = values.out ?? path.join('out', 'voice', values.episode);
-const episode = JSON.parse(readFileSync(path.join('episodes', `${values.episode}.json`), 'utf8'));
+const episode = await loadEpisode(values.episode, async (file) => JSON.parse(readFileSync(file, 'utf8')));
 mkdirSync(outDir, { recursive: true });
 
 const { AZURE_SPEECH_KEY: key, AZURE_SPEECH_REGION: region } = process.env;
