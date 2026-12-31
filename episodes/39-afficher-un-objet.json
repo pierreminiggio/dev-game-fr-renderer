@@ -1,0 +1,161 @@
+{
+  "id": "39-afficher-un-objet",
+  "ready": true,
+  "title": "Afficher un objet en Python avec __str__",
+  "format": "169",
+  "terms": [
+    "str"
+  ],
+  "durationSeconds": 148,
+  "hook": "Pourquoi ton objet s’affiche en charabia ?",
+  "intro": {
+    "caption": "Afficher avec print.",
+    "filename": "chien.py",
+    "code": "class C:\n    def __str__(self):\n        return \"Rex\"\nprint(C())",
+    "stdout": "Rex"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le charabia",
+      "start": 0,
+      "narration": "Par défaut, un objet s’affiche avec son type et une adresse illisible. On n’en voit ici que le type.",
+      "steps": [
+        {
+          "id": "type",
+          "code": "class Chien:\n    pass\n\nprint(type(Chien()).__name__)",
+          "expect": {
+            "stdout": "Chien"
+          }
+        }
+      ]
+    },
+    {
+      "id": "str",
+      "title": "La méthode str",
+      "start": 20,
+      "narration": "La méthode spéciale `__str__` renvoie le texte à afficher.",
+      "steps": [
+        {
+          "id": "joli",
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def __str__(self):\n        return f\"Chien : {self.nom}\"\n\nprint(Chien(\"Rex\"))",
+          "expect": {
+            "stdout": "Chien : Rex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "title": "Dans une f-string",
+      "start": 38,
+      "narration": "Elle sert aussi dans les f-strings.",
+      "steps": [
+        {
+          "id": "phrase",
+          "edit": true,
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def __str__(self):\n        return self.nom\n\nprint(f\"Voici {Chien('Rex')} !\")",
+          "expect": {
+            "stdout": "Voici Rex !"
+          }
+        }
+      ]
+    },
+    {
+      "id": "egal",
+      "title": "Comparer deux objets",
+      "start": 51,
+      "narration": "La méthode `__eq__` dit quand deux objets sont égaux.",
+      "steps": [
+        {
+          "id": "eq",
+          "code": "class P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, autre):\n        return self.x == autre.x\n\nprint(P(2) == P(2))",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "len",
+      "title": "Une longueur",
+      "start": 68,
+      "narration": "La méthode `__len__` fait fonctionner `len` sur ton objet.",
+      "steps": [
+        {
+          "id": "taille",
+          "code": "class Sac:\n    objets = [\"clé\", \"pomme\"]\n\n    def __len__(self):\n        return len(self.objets)\n\nprint(len(Sac()))",
+          "expect": {
+            "stdout": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-print",
+      "title": "Le piège : print au lieu de return",
+      "start": 84,
+      "narration": "Le piège : `__str__` doit renvoyer le texte, pas l’afficher. Sinon, Python répond `TypeError`.",
+      "steps": [
+        {
+          "id": "affiche",
+          "code": "class A:\n    def __str__(self):\n        print(\"Rex\")\n\nprint(A())",
+          "expect": {
+            "error": "TypeError: __str__ returned non-string (type NoneType)"
+          }
+        },
+        {
+          "id": "renvoie",
+          "edit": true,
+          "code": "class A:\n    def __str__(self):\n        return \"Rex\"\n\nprint(A())",
+          "expect": {
+            "stdout": "Rex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la carte",
+      "start": 102,
+      "narration": "À toi de jouer : une carte à jouer qui s’affiche avec sa valeur et sa couleur. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "carte",
+          "code": "class Carte:\n    def __init__(self, v, c):\n        self.v, self.c = v, c\n\n    def __str__(self):\n        return f\"{self.v} de {self.c}\"\n\nprint(Carte(\"as\", \"pique\"))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "as de pique"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 133,
+      "narration": "Récap : les méthodes à deux soulignés apprennent à Python à traiter tes objets. Dans le prochain épisode, un projet : une bibliothèque avec des objets."
+    }
+  ],
+  "seo": {
+    "summary": "La méthode __str__ en Python pour débutants, en français.",
+    "points": [
+      "écrire __str__",
+      "comparer deux objets avec __eq__",
+      "donner une longueur avec __len__"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 39,
+    "label": "Objets",
+    "keyword": "print",
+    "output": "Rex, 3 ans",
+    "tagline": "Fini le charabia !",
+    "pose": "wave"
+  }
+}

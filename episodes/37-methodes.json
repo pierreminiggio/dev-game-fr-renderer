@@ -1,0 +1,161 @@
+{
+  "id": "37-methodes",
+  "ready": true,
+  "title": "Les méthodes de classe en Python",
+  "format": "169",
+  "terms": [
+    "self"
+  ],
+  "durationSeconds": 156,
+  "hook": "Tes objets savent aussi agir.",
+  "intro": {
+    "caption": "Des actions avec self.",
+    "filename": "chien.py",
+    "code": "class C:\n    def dire(self):\n        print(\"Wouf\")\nC().dire()",
+    "stdout": "Wouf"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Des fonctions à part",
+      "start": 0,
+      "narration": "Une fonction séparée doit recevoir toutes les données à la main.",
+      "steps": [
+        {
+          "id": "dehors",
+          "code": "def aboyer(nom):\n    print(nom, \"dit Wouf\")\n\naboyer(\"Rex\")",
+          "expect": {
+            "stdout": "Rex dit Wouf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "methode",
+      "title": "Une méthode",
+      "start": 19,
+      "narration": "Une méthode est une fonction écrite dans la classe. Elle reçoit `self`, et connaît donc l’objet.",
+      "steps": [
+        {
+          "id": "dedans",
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\n    def aboyer(self):\n        print(self.nom, \"dit Wouf\")\n\nChien(\"Rex\").aboyer()",
+          "expect": {
+            "stdout": "Rex dit Wouf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modifier",
+      "title": "Modifier l’objet",
+      "start": 37,
+      "narration": "Une méthode peut changer les valeurs de l’objet.",
+      "steps": [
+        {
+          "id": "compte",
+          "code": "class Compteur:\n    def __init__(self):\n        self.total = 0\n\n    def plus(self):\n        self.total += 1\n\nc = Compteur()\nc.plus()\nc.plus()\nprint(c.total)",
+          "expect": {
+            "stdout": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renvoyer",
+      "title": "Renvoyer un résultat",
+      "start": 56,
+      "narration": "Avec `return`, la méthode répond à une question sur l’objet.",
+      "steps": [
+        {
+          "id": "aire",
+          "code": "class Carre:\n    def __init__(self, cote):\n        self.cote = cote\n\n    def aire(self):\n        return self.cote ** 2\n\nprint(Carre(4).aire())",
+          "expect": {
+            "stdout": "16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "regle",
+      "title": "Imposer une règle",
+      "start": 74,
+      "narration": "La méthode peut refuser une action interdite, et protéger les données.",
+      "steps": [
+        {
+          "id": "retrait",
+          "code": "class Caisse:\n    def __init__(self):\n        self.solde = 10\n\n    def retirer(self, m):\n        if m > self.solde:\n            print(\"Refusé\")\n        else:\n            self.solde -= m\n\nCaisse().retirer(50)",
+          "expect": {
+            "stdout": "Refusé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-parentheses",
+      "title": "Le piège : sans parenthèses",
+      "start": 96,
+      "narration": "Le piège : sans les parenthèses, la méthode n’est pas appelée, et rien ne se passe.",
+      "steps": [
+        {
+          "id": "oubli",
+          "code": "class Chien:\n    def aboyer(self):\n        print(\"Wouf\")\n\nChien().aboyer",
+          "expect": {
+            "stdout": ""
+          }
+        },
+        {
+          "id": "appel",
+          "edit": true,
+          "code": "class Chien:\n    def aboyer(self):\n        print(\"Wouf\")\n\nChien().aboyer()",
+          "expect": {
+            "stdout": "Wouf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la lampe",
+      "start": 113,
+      "narration": "À toi de jouer : une lampe qui change d’état quand on appuie. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "lampe",
+          "code": "class Lampe:\n    def __init__(self):\n        self.on = False\n\n    def appuyer(self):\n        self.on = not self.on\n\nl = Lampe()\nl.appuyer()\nprint(l.on)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 142,
+      "narration": "Récap : une méthode agit sur l’objet grâce à `self`. Dans le prochain épisode : créer une classe à partir d’une autre, avec l’héritage."
+    }
+  ],
+  "seo": {
+    "summary": "Les méthodes en Python pour débutants, en français : donner des actions à des objets.",
+    "points": [
+      "écrire une méthode",
+      "modifier l’objet",
+      "renvoyer un résultat",
+      "protéger les données"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 37,
+    "label": "Objets",
+    "keyword": "self",
+    "output": "Wouf !",
+    "tagline": "Donne-leur vie !",
+    "pose": "wave"
+  }
+}

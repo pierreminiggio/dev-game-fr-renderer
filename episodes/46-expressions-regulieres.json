@@ -1,0 +1,162 @@
+{
+  "id": "46-expressions-regulieres",
+  "ready": true,
+  "title": "Les expressions régulières en Python",
+  "format": "169",
+  "terms": [
+    "re"
+  ],
+  "durationSeconds": 127,
+  "hook": "Trouve tous les numéros en une ligne.",
+  "intro": {
+    "caption": "Chercher avec re.",
+    "filename": "cherche.py",
+    "code": "import re\nt = \"a1b2\"\nprint(re.findall(\"[0-9]\",t))",
+    "stdout": "['1', '2']"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Chercher un motif",
+      "start": 0,
+      "narration": "La méthode `find` cherche un mot précis, pas un numéro quelconque.",
+      "steps": [
+        {
+          "id": "mot",
+          "code": "texte = \"Salle 12, porte 7\"\nprint(texte.find(\"12\"))",
+          "expect": {
+            "stdout": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "findall",
+      "title": "Tous les chiffres",
+      "start": 19,
+      "narration": "Le module `re` cherche un motif. Le motif antislash d veut dire un chiffre, et le plus veut dire un ou plusieurs.",
+      "steps": [
+        {
+          "id": "tous",
+          "edit": true,
+          "code": "import re\ntexte = \"Salle 12, porte 7\"\nprint(re.findall(r\"\\d+\", texte))",
+          "expect": {
+            "stdout": "['12', '7']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "title": "Des mots",
+      "start": 32,
+      "narration": "Le motif antislash w désigne les lettres et les chiffres.",
+      "steps": [
+        {
+          "id": "lettres",
+          "code": "import re\nprint(re.findall(r\"\\w+\", \"Bonjour, toi !\"))",
+          "expect": {
+            "stdout": "['Bonjour', 'toi']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verifier",
+      "title": "Vérifier un format",
+      "start": 46,
+      "narration": "Avec `fullmatch`, tout le texte doit suivre le motif : ici, cinq chiffres.",
+      "steps": [
+        {
+          "id": "postal",
+          "code": "import re\nfor code in [\"75001\", \"7500A\"]:\n    print(code, bool(re.fullmatch(r\"\\d{5}\", code)))",
+          "expect": {
+            "stdout": "75001 True\n7500A False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remplacer",
+      "title": "Remplacer",
+      "start": 60,
+      "narration": "La fonction `sub` remplace chaque motif trouvé.",
+      "steps": [
+        {
+          "id": "masque",
+          "code": "import re\ntexte = \"Code 4821\"\nprint(re.sub(r\"\\d\", \"*\", texte))",
+          "expect": {
+            "stdout": "Code ****"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-point",
+      "title": "Le piège : le point",
+      "start": 73,
+      "narration": "Le piège : dans un motif, le point remplace n’importe quel signe. Pour un vrai point, ajoute un antislash.",
+      "steps": [
+        {
+          "id": "large",
+          "code": "import re\nprint(bool(re.fullmatch(r\"3.5\", \"345\")))",
+          "expect": {
+            "stdout": "True"
+          }
+        },
+        {
+          "id": "precis",
+          "edit": true,
+          "code": "import re\nprint(bool(re.fullmatch(r\"3\\.5\", \"345\")))",
+          "expect": {
+            "stdout": "False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les prix",
+      "start": 89,
+      "narration": "À toi de jouer : extrais tous les prix suivis du signe euro. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "prix",
+          "code": "import re\nticket = \"pain 2€, lait 1€, n° 45\"\nprint(re.findall(r\"(\\d+)€\", ticket))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "['2', '1']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 113,
+      "narration": "Récap : un motif décrit ce qu’on cherche, et `findall` le trouve partout. Dans le prochain épisode : tester ton code avec `assert`."
+    }
+  ],
+  "seo": {
+    "summary": "Les expressions régulières en Python pour débutants, en français.",
+    "points": [
+      "trouver des chiffres",
+      "utiliser les quantificateurs",
+      "vérifier un format",
+      "remplacer un motif"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 46,
+    "label": "Texte",
+    "keyword": "re",
+    "output": "\\d+",
+    "tagline": "Le super détecteur !",
+    "pose": "cheer"
+  }
+}

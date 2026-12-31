@@ -1,0 +1,165 @@
+{
+  "id": "28-trier-avec-key",
+  "ready": true,
+  "title": "Trier en Python avec key et lambda",
+  "format": "169",
+  "terms": [
+    "sorted",
+    "key",
+    "lambda"
+  ],
+  "durationSeconds": 132,
+  "hook": "Trier par score, par prix, par longueur ?",
+  "intro": {
+    "caption": "Trier avec sorted et key.",
+    "filename": "tri.py",
+    "code": "l = [\"bbb\", \"a\"]\nprint(sorted(l, key=len))",
+    "stdout": "['a', 'bbb']"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "L’ordre par défaut",
+      "start": 0,
+      "narration": "La fonction `sorted` range les mots par ordre alphabétique, et les majuscules passent avant.",
+      "steps": [
+        {
+          "id": "defaut",
+          "code": "mots = [\"pomme\", \"Kiwi\", \"banane\"]\nprint(sorted(mots))",
+          "expect": {
+            "stdout": "['Kiwi', 'banane', 'pomme']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "title": "Un critère : key",
+      "start": 20,
+      "narration": "Avec `key`, on donne une fonction qui dit sur quoi comparer. Ici, `len` compare les longueurs.",
+      "steps": [
+        {
+          "id": "longueur",
+          "edit": true,
+          "code": "mots = [\"pomme\", \"Kiwi\", \"banane\"]\nprint(sorted(mots, key=len))",
+          "expect": {
+            "stdout": "['Kiwi', 'pomme', 'banane']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "title": "Ignorer les majuscules",
+      "start": 33,
+      "narration": "Avec `str.lower`, les majuscules ne comptent plus.",
+      "steps": [
+        {
+          "id": "minuscules",
+          "edit": true,
+          "code": "mots = [\"pomme\", \"Kiwi\", \"banane\"]\nprint(sorted(mots, key=str.lower))",
+          "expect": {
+            "stdout": "['banane', 'Kiwi', 'pomme']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lambda",
+      "title": "Une mini fonction : lambda",
+      "start": 47,
+      "narration": "Avec `lambda`, on écrit une petite fonction sur une ligne : ce qu’elle reçoit, deux points, ce qu’elle renvoie.",
+      "steps": [
+        {
+          "id": "points",
+          "code": "joueurs = [(\"Léa\", 12), (\"Tom\", 8)]\nfor j in sorted(joueurs, key=lambda j: j[1]):\n    print(j[0], j[1])",
+          "expect": {
+            "stdout": "Tom 8\nLéa 12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "title": "Du plus grand au plus petit",
+      "start": 62,
+      "narration": "Avec `reverse=True`, l’ordre s’inverse.",
+      "steps": [
+        {
+          "id": "top",
+          "code": "scores = [12, 40, 8]\nprint(sorted(scores, reverse=True))",
+          "expect": {
+            "stdout": "[40, 12, 8]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-appel",
+      "title": "Le piège : les parenthèses",
+      "start": 75,
+      "narration": "Le piège : avec `key`, on donne la fonction sans les parenthèses. Sinon, Python l’appelle tout de suite et répond `TypeError`.",
+      "steps": [
+        {
+          "id": "appel",
+          "code": "mots = [\"bb\", \"a\"]\nprint(sorted(mots, key=len()))",
+          "expect": {
+            "error": "TypeError: len() takes exactly one argument (0 given)"
+          }
+        },
+        {
+          "id": "sans",
+          "edit": true,
+          "code": "mots = [\"bb\", \"a\"]\nprint(sorted(mots, key=len))",
+          "expect": {
+            "stdout": "['a', 'bb']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le moins cher",
+      "start": 91,
+      "narration": "À toi de jouer : trie ces produits du moins cher au plus cher. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "prix",
+          "code": "produits = {\"stylo\": 2, \"sac\": 25, \"colle\": 1}\nfor nom in sorted(produits, key=produits.get):\n    print(nom)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "colle\nstylo\nsac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 118,
+      "narration": "Récap : `key` choisit le critère, `lambda` l’écrit en une ligne. Dans le prochain épisode : les valeurs par défaut des fonctions."
+    }
+  ],
+  "seo": {
+    "summary": "Trier avec key et lambda en Python pour débutants, en français.",
+    "points": [
+      "trier avec sorted",
+      "choisir un critère avec key",
+      "écrire une fonction lambda",
+      "inverser l’ordre"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 28,
+    "label": "Tri",
+    "keyword": "sorted",
+    "output": "[9, 12]",
+    "tagline": "Trie comme tu veux !",
+    "pose": "cheer"
+  }
+}

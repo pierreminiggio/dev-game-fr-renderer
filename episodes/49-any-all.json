@@ -1,0 +1,163 @@
+{
+  "id": "49-any-all",
+  "ready": true,
+  "title": "any et all en Python",
+  "format": "169",
+  "terms": [
+    "any",
+    "all"
+  ],
+  "durationSeconds": 135,
+  "hook": "Au moins un ? Tous ? Une ligne suffit.",
+  "intro": {
+    "caption": "La fonction any.",
+    "filename": "filtre.py",
+    "code": "n = [1, 5, 9]\nprint(any(x > 8 for x in n))",
+    "stdout": "True"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Une boucle pour une question",
+      "start": 0,
+      "narration": "Pour savoir si une note est sous la moyenne, on écrit une boucle et un drapeau.",
+      "steps": [
+        {
+          "id": "boucle",
+          "code": "notes = [12, 8, 15]\ntrouve = False\nfor n in notes:\n    if n < 10:\n        trouve = True\nprint(trouve)",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "any",
+      "title": "Au moins un : any",
+      "start": 23,
+      "narration": "La fonction `any` répond vrai dès qu’une valeur convient.",
+      "steps": [
+        {
+          "id": "un",
+          "edit": true,
+          "code": "notes = [12, 8, 15]\nprint(any(n < 10 for n in notes))",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all",
+      "title": "Tous : all",
+      "start": 36,
+      "narration": "La fonction `all` répond vrai seulement si toutes conviennent.",
+      "steps": [
+        {
+          "id": "tous",
+          "edit": true,
+          "code": "notes = [12, 8, 15]\nprint(all(n >= 10 for n in notes))",
+          "expect": {
+            "stdout": "False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "texte",
+      "title": "Sur un texte",
+      "start": 49,
+      "narration": "Elles fonctionnent aussi sur les lettres d’un texte.",
+      "steps": [
+        {
+          "id": "chiffre",
+          "code": "mot = \"abc1\"\nprint(any(c.isdigit() for c in mot))",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdp",
+      "title": "Un mot de passe solide",
+      "start": 62,
+      "narration": "On combine plusieurs conditions avec `and`.",
+      "steps": [
+        {
+          "id": "solide",
+          "code": "mdp = \"Python2027\"\nok = (len(mdp) >= 8\n      and any(c.isdigit() for c in mdp)\n      and any(c.isupper() for c in mdp))\nprint(ok)",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-vide",
+      "title": "Le piège : la liste vide",
+      "start": 79,
+      "narration": "Le piège : sur une liste vide, `all` répond vrai. Vérifie que la liste contient quelque chose.",
+      "steps": [
+        {
+          "id": "rien",
+          "code": "print(all([]))\nprint(any([]))",
+          "expect": {
+            "stdout": "True\nFalse"
+          }
+        },
+        {
+          "id": "garde",
+          "edit": true,
+          "code": "notes = []\nprint(bool(notes) and all(n >= 10 for n in notes))",
+          "expect": {
+            "stdout": "False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les adultes",
+      "start": 99,
+      "narration": "À toi de jouer : vérifie que tout le monde est majeur. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "majeurs",
+          "code": "ages = [19, 25, 17]\nprint(all(a >= 18 for a in ages))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 121,
+      "narration": "Récap : `any` pour au moins un, `all` pour tous. Dans le prochain épisode, un projet : un analyseur de texte avec rapport web."
+    }
+  ],
+  "seo": {
+    "summary": "any et all en Python pour débutants, en français.",
+    "points": [
+      "savoir si une valeur convient",
+      "savoir si toutes conviennent",
+      "vérifier un mot de passe"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 49,
+    "label": "Astuces",
+    "keyword": "any",
+    "output": "True",
+    "tagline": "Une ligne magique !",
+    "pose": "wave"
+  }
+}

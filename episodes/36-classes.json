@@ -1,0 +1,165 @@
+{
+  "id": "36-classes",
+  "ready": true,
+  "title": "Les classes en Python pour débutants",
+  "format": "169",
+  "terms": [
+    "class",
+    "init"
+  ],
+  "durationSeconds": 143,
+  "hook": "Et si tu inventais tes propres objets ?",
+  "intro": {
+    "caption": "Une class : c’est parti.",
+    "filename": "chien.py",
+    "code": "class Chien:\n    nom = \"Rex\"\nprint(Chien.nom)",
+    "stdout": "Rex"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Des données éparpillées",
+      "start": 0,
+      "narration": "Deux chiens, quatre variables. Avec dix chiens, on ne s’y retrouve plus.",
+      "steps": [
+        {
+          "id": "vrac",
+          "code": "nom1 = \"Rex\"\nage1 = 3\nnom2 = \"Bella\"\nage2 = 5\nprint(nom1, age1)",
+          "expect": {
+            "stdout": "Rex 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "classe",
+      "title": "Définir une classe",
+      "start": 20,
+      "narration": "Avec `class`, on décrit un nouveau type. Ensuite, chaque appel crée un objet.",
+      "steps": [
+        {
+          "id": "vide",
+          "code": "class Chien:\n    pass\n\nrex = Chien()\nrex.nom = \"Rex\"\nprint(rex.nom)",
+          "expect": {
+            "stdout": "Rex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "init",
+      "title": "La méthode init",
+      "start": 33,
+      "narration": "La méthode spéciale `__init__` remplit l’objet à sa création. Le mot `self` désigne l’objet lui-même.",
+      "steps": [
+        {
+          "id": "init",
+          "edit": true,
+          "code": "class Chien:\n    def __init__(self, nom, age):\n        self.nom = nom\n        self.age = age\n\nrex = Chien(\"Rex\", 3)\nprint(rex.nom, rex.age)",
+          "expect": {
+            "stdout": "Rex 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deux",
+      "title": "Plusieurs objets",
+      "start": 50,
+      "narration": "Chaque objet garde ses propres valeurs.",
+      "steps": [
+        {
+          "id": "bella",
+          "edit": true,
+          "code": "class Chien:\n    def __init__(self, nom, age):\n        self.nom = nom\n        self.age = age\n\nrex = Chien(\"Rex\", 3)\nbella = Chien(\"Bella\", 5)\nprint(rex.age, bella.age)",
+          "expect": {
+            "stdout": "3 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "title": "Une liste d’objets",
+      "start": 63,
+      "narration": "Les objets se rangent dans une liste, comme le reste.",
+      "steps": [
+        {
+          "id": "meute",
+          "edit": true,
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\nmeute = [Chien(\"Rex\"), Chien(\"Bella\")]\nfor c in meute:\n    print(c.nom)",
+          "expect": {
+            "stdout": "Rex\nBella"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-self",
+      "title": "Le piège : oublier self",
+      "start": 81,
+      "narration": "Le piège : sans `self`, la valeur reste une simple variable, et l’objet ne la garde pas : `AttributeError`.",
+      "steps": [
+        {
+          "id": "sans",
+          "code": "class Chien:\n    def __init__(self, nom):\n        nom = nom\n\nprint(Chien(\"Rex\").nom)",
+          "expect": {
+            "error": "AttributeError: 'Chien' object has no attribute 'nom'"
+          }
+        },
+        {
+          "id": "avec",
+          "edit": true,
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\nprint(Chien(\"Rex\").nom)",
+          "expect": {
+            "stdout": "Rex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : un livre",
+      "start": 100,
+      "narration": "À toi de jouer : crée une classe Livre avec un titre, puis affiche le titre d’un livre. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "livre",
+          "code": "class Livre:\n    def __init__(self, titre):\n        self.titre = titre\n\nbd = Livre(\"Tintin\")\nprint(bd.titre)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Tintin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 128,
+      "narration": "Récap : `class` décrit le moule, et chaque objet a ses valeurs grâce à `self`. Dans le prochain épisode : donner des actions à tes objets."
+    }
+  ],
+  "seo": {
+    "summary": "Les classes en Python pour débutants, en français : créer des objets avec leurs données.",
+    "points": [
+      "définir une classe",
+      "créer des objets",
+      "initialiser avec __init__",
+      "comprendre self"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 36,
+    "label": "Objets",
+    "keyword": "class",
+    "output": "Rex",
+    "tagline": "Fabrique tes objets !",
+    "pose": "cheer"
+  }
+}

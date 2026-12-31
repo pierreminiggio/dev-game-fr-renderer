@@ -21,7 +21,7 @@ test('programs say "Sauvegardé", never "Sauvé"', () => {
 });
 
 test('every episode made so far is ready', () => {
-  assert.equal(episodes.length, 20);
+  assert.equal(episodes.length, 50);
   for (const { file, text } of episodes) assert.equal(JSON.parse(text).ready, true, file);
 });
 

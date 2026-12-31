@@ -2,14 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { toSsml, episodeTerms, DEFAULT_TERMS, ACCENT, PAUSE_BEFORE_MS, PAUSE_AFTER_MS } from '../src/speech.js';
 
-const body = (ssml) => ssml.replace(/^<speak[^>]*><voice name="[^"]*">/, '').replace(/<\/voice><\/speak>$/, '');
+// Content tests read the text without the French tags; the tags have their own test.
+const body = (ssml) => ssml.replace(/^<speak[^>]*><voice name="[^"]*">/, '').replace(/<\/voice><\/speak>$/, '').replace(/<lang xml:lang="fr-FR">(.*?)<\/lang>/g, '$1');
 const options = { voice: 'fr-FR-RemyMultilingualNeural', terms: DEFAULT_TERMS };
 const en = (word) => `<break time="${PAUSE_BEFORE_MS}ms"/><lang xml:lang="en-US">${word}</lang><break time="${PAUSE_AFTER_MS}ms"/>`;
 
 test('the SSML is a French document with the chosen voice', () => {
   const ssml = toSsml('Bonjour.', options);
   assert.match(ssml, /^<speak version="1\.0" xmlns="http:\/\/www\.w3\.org\/2001\/10\/synthesis" xml:lang="fr-FR">/);
-  assert.match(ssml, /<voice name="fr-FR-RemyMultilingualNeural">Bonjour\.<\/voice><\/speak>$/);
+  assert.match(ssml, /<voice name="fr-FR-RemyMultilingualNeural"><lang xml:lang="fr-FR">Bonjour\.<\/lang><\/voice><\/speak>$/);
 });
 
 test('English words use the American accent', () => {
@@ -103,4 +104,21 @@ test('a French function named ranger in backticks sounds like the verb too', () 
 
 test('a respelled verb and an English term live in the same sentence', () => {
   assert.equal(body(toSsml('Pour ranger un int.', options)), `Pour ${verb('ranger', 'rangé')} un ${en('int')}.`);
+});
+
+// The multilingual voice guesses the language of untagged text: "Bravo !" came out with the English voice.
+const fr = (text) => `<lang xml:lang="fr-FR">${text}</lang>`;
+
+test('every French stretch is tagged as French, so that the voice never guesses', () => {
+  assert.match(toSsml('Bravo ! Une boucle for répète.', options), new RegExp(`${fr('Bravo ! Une boucle ')}.*${fr(' répète\\.')}`));
+});
+
+test('punctuation alone is not tagged', () => {
+  assert.doesNotMatch(toSsml('for, while.', options), /fr-FR">[,. ]+</);
+});
+
+test('new code words are said in English', () => {
+  for (const code of ['enumerate', 'zip', 'class', 'lambda', 'yield', 'raise', 'assert', 'randint', 'choice', 'shuffle', 'dump', 'load', 'reader', 'search', 'findall', 'Counter', 'commit', 'execute']) {
+    assert.match(toSsml(`Voici \`${code}\`.`, options), new RegExp(`<lang xml:lang="en-US">${code}</lang>`), code);
+  }
 });

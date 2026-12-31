@@ -1,0 +1,163 @@
+{
+  "id": "38-heritage",
+  "ready": true,
+  "title": "L’héritage en Python",
+  "format": "169",
+  "terms": [
+    "class",
+    "super"
+  ],
+  "durationSeconds": 163,
+  "hook": "Réutilise une classe sans la recopier.",
+  "intro": {
+    "caption": "Hériter d’une class.",
+    "filename": "zoo.py",
+    "code": "class A:\n    cri = \"Miaou\"\nclass Chat(A): pass\nprint(Chat.cri)",
+    "stdout": "Miaou"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Deux classes presque pareilles",
+      "start": 0,
+      "narration": "Un chien et un chat ont tous les deux un nom. Recopier ce code, c’est le corriger deux fois.",
+      "steps": [
+        {
+          "id": "copie",
+          "code": "class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n\nclass Chat:\n    def __init__(self, nom):\n        self.nom = nom\n\nprint(Chat(\"Mia\").nom)",
+          "expect": {
+            "stdout": "Mia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "herite",
+      "title": "La classe mère",
+      "start": 27,
+      "narration": "On met le commun dans une classe mère. La classe fille la nomme entre parenthèses.",
+      "steps": [
+        {
+          "id": "mere",
+          "edit": true,
+          "code": "class Animal:\n    def __init__(self, nom):\n        self.nom = nom\n\nclass Chat(Animal):\n    pass\n\nprint(Chat(\"Mia\").nom)",
+          "expect": {
+            "stdout": "Mia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remplacer",
+      "title": "Chacun son cri",
+      "start": 40,
+      "narration": "La classe fille peut écrire sa propre version d’une méthode.",
+      "steps": [
+        {
+          "id": "cris",
+          "code": "class Animal:\n    def cri(self):\n        return \"...\"\n\nclass Chat(Animal):\n    def cri(self):\n        return \"Miaou\"\n\nprint(Chat().cri())",
+          "expect": {
+            "stdout": "Miaou"
+          }
+        }
+      ]
+    },
+    {
+      "id": "super",
+      "title": "Compléter avec super",
+      "start": 57,
+      "narration": "Avec `super`, on appelle la version de la mère, puis on ajoute ce qui manque.",
+      "steps": [
+        {
+          "id": "complet",
+          "code": "class Animal:\n    def __init__(self, nom):\n        self.nom = nom\n\nclass Chien(Animal):\n    def __init__(self, nom, race):\n        super().__init__(nom)\n        self.race = race\n\nr = Chien(\"Rex\", \"berger\")\nprint(r.nom, r.race)",
+          "expect": {
+            "stdout": "Rex berger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "title": "Qui est qui ?",
+      "start": 81,
+      "narration": "La fonction `isinstance` dit si un objet appartient à une famille.",
+      "steps": [
+        {
+          "id": "famille",
+          "code": "class Animal:\n    pass\n\nclass Chat(Animal):\n    pass\n\nprint(isinstance(Chat(), Animal))",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-super",
+      "title": "Le piège : oublier super",
+      "start": 95,
+      "narration": "Le piège : sans `super`, la mère n’initialise rien, et le nom manque.",
+      "steps": [
+        {
+          "id": "sans",
+          "code": "class A:\n    def __init__(self):\n        self.nom = \"Rex\"\n\nclass B(A):\n    def __init__(self):\n        self.age = 3\n\nprint(B().nom)",
+          "expect": {
+            "error": "AttributeError: 'B' object has no attribute 'nom'"
+          }
+        },
+        {
+          "id": "avec",
+          "edit": true,
+          "code": "class A:\n    def __init__(self):\n        self.nom = \"Rex\"\n\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        self.age = 3\n\nprint(B().nom)",
+          "expect": {
+            "stdout": "Rex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le camion",
+      "start": 119,
+      "narration": "À toi de jouer : un camion est un véhicule qui a quatre roues de plus. Affiche son nombre de roues. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "camion",
+          "code": "class Vehicule:\n    roues = 4\n\nclass Camion(Vehicule):\n    roues = Vehicule.roues + 4\n\nprint(Camion.roues)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 148,
+      "narration": "Récap : la fille hérite de la mère, remplace ce qu’elle veut, et complète avec `super`. Dans le prochain épisode : afficher joliment tes objets."
+    }
+  ],
+  "seo": {
+    "summary": "L’héritage en Python pour débutants, en français : des classes qui en prolongent d’autres.",
+    "points": [
+      "créer une classe fille",
+      "remplacer une méthode",
+      "appeler super",
+      "tester le type"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 38,
+    "label": "Héritage",
+    "keyword": "class",
+    "output": "Miaou",
+    "tagline": "Comme les parents !",
+    "pose": "cheer"
+  }
+}

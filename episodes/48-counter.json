@@ -1,0 +1,163 @@
+{
+  "id": "48-counter",
+  "ready": true,
+  "title": "Compter en Python avec Counter",
+  "format": "169",
+  "terms": [
+    "Counter",
+    "collections"
+  ],
+  "durationSeconds": 146,
+  "hook": "Quel mot revient le plus souvent ?",
+  "intro": {
+    "caption": "Compter avec Counter.",
+    "filename": "compte.py",
+    "code": "import collections as c\nprint(c.Counter(\"aab\"))",
+    "stdout": "Counter({'a': 2, 'b': 1})"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Compter à la main",
+      "start": 0,
+      "narration": "Avec un dictionnaire, il faut gérer la première apparition de chaque valeur.",
+      "steps": [
+        {
+          "id": "main",
+          "code": "totaux = {}\nfor lettre in \"banane\":\n    totaux[lettre] = totaux.get(lettre, 0) + 1\nprint(totaux)",
+          "expect": {
+            "stdout": "{'b': 1, 'a': 2, 'n': 2, 'e': 1}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "title": "Counter",
+      "start": 22,
+      "narration": "La classe `Counter`, du module `collections`, compte tout d’un seul coup.",
+      "steps": [
+        {
+          "id": "auto",
+          "edit": true,
+          "code": "from collections import Counter\ntotaux = Counter(\"banane\")\nprint(totaux[\"a\"])\nprint(totaux[\"z\"])",
+          "expect": {
+            "stdout": "2\n0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "title": "Les plus fréquents",
+      "start": 40,
+      "narration": "La méthode `most_common` donne le classement.",
+      "steps": [
+        {
+          "id": "classement",
+          "code": "from collections import Counter\nfruits = [\"kiwi\", \"pomme\", \"kiwi\"]\nprint(Counter(fruits).most_common(1))",
+          "expect": {
+            "stdout": "[('kiwi', 2)]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mots",
+      "title": "Compter des mots",
+      "start": 55,
+      "narration": "Avec `split`, on compte les mots d’une phrase.",
+      "steps": [
+        {
+          "id": "phrase",
+          "code": "from collections import Counter\nmots = \"le chat et le chien\".split()\nfor mot, n in Counter(mots).most_common(2):\n    print(mot, n)",
+          "expect": {
+            "stdout": "le 2\nchat 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Additionner",
+      "start": 72,
+      "narration": "Deux compteurs s’additionnent.",
+      "steps": [
+        {
+          "id": "plus",
+          "code": "from collections import Counter\nlundi = Counter(cafe=2)\nmardi = Counter(cafe=3)\nprint((lundi + mardi)[\"cafe\"])",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-casse",
+      "title": "Le piège : majuscules",
+      "start": 87,
+      "narration": "Le piège : une majuscule crée un mot différent. Mets tout en minuscules avant de compter.",
+      "steps": [
+        {
+          "id": "separes",
+          "code": "from collections import Counter\nc = Counter([\"Oui\", \"oui\"])\nprint(c[\"oui\"])",
+          "expect": {
+            "stdout": "1"
+          }
+        },
+        {
+          "id": "unis",
+          "edit": true,
+          "code": "from collections import Counter\nc = Counter(m.lower() for m in [\"Oui\", \"oui\"])\nprint(c[\"oui\"])",
+          "expect": {
+            "stdout": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la lettre reine",
+      "start": 106,
+      "narration": "À toi de jouer : trouve la lettre la plus fréquente du mot ananas. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "reine",
+          "code": "from collections import Counter\nlettre, n = Counter(\"ananas\").most_common(1)[0]\nprint(lettre, n)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "a 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 132,
+      "narration": "Récap : `Counter` compte, et `most_common` classe. Dans le prochain épisode : poser des questions à une liste avec `any` et `all`."
+    }
+  ],
+  "seo": {
+    "summary": "Counter en Python pour débutants, en français : compter des éléments sans effort.",
+    "points": [
+      "compter des éléments",
+      "trouver les plus fréquents",
+      "compter des mots",
+      "additionner des compteurs"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 48,
+    "label": "Outils",
+    "keyword": "Counter",
+    "output": "a: 3",
+    "tagline": "Compte à ta place !",
+    "pose": "cheer"
+  }
+}

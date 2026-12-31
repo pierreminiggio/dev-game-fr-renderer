@@ -1,0 +1,162 @@
+{
+  "id": "26-zip",
+  "ready": true,
+  "title": "zip en Python : deux listes à la fois",
+  "format": "169",
+  "terms": [
+    "zip"
+  ],
+  "durationSeconds": 140,
+  "hook": "Deux listes, une seule boucle. Possible ?",
+  "intro": {
+    "caption": "La fonction zip.",
+    "filename": "paires.py",
+    "code": "for a, b in zip(\"ab\", \"cd\"):\n    print(a, b)",
+    "stdout": "a c\nb d"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Jouer avec les positions",
+      "start": 0,
+      "narration": "Pour lire deux listes ensemble, on jongle avec les positions.",
+      "steps": [
+        {
+          "id": "indices",
+          "code": "noms = [\"Léa\", \"Tom\"]\nages = [20, 25]\nfor i in range(len(noms)):\n    print(noms[i], ages[i])",
+          "expect": {
+            "stdout": "Léa 20\nTom 25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zip",
+      "title": "zip",
+      "start": 23,
+      "narration": "La fonction `zip` avance dans les deux listes en même temps, comme une fermeture éclair.",
+      "steps": [
+        {
+          "id": "paires",
+          "edit": true,
+          "code": "noms = [\"Léa\", \"Tom\"]\nages = [20, 25]\nfor nom, age in zip(noms, ages):\n    print(nom, age)",
+          "expect": {
+            "stdout": "Léa 20\nTom 25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trois",
+      "title": "Trois listes",
+      "start": 36,
+      "narration": "Elle accepte aussi trois listes, ou davantage.",
+      "steps": [
+        {
+          "id": "villes",
+          "edit": true,
+          "code": "noms = [\"Léa\", \"Tom\"]\nages = [20, 25]\nvilles = [\"Lyon\", \"Nice\"]\nfor nom, age, ville in zip(noms, ages, villes):\n    print(nom, age, ville)",
+          "expect": {
+            "stdout": "Léa 20 Lyon\nTom 25 Nice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dico",
+      "title": "Créer un dictionnaire",
+      "start": 50,
+      "narration": "Avec `dict`, les paires deviennent un dictionnaire.",
+      "steps": [
+        {
+          "id": "prix",
+          "code": "produits = [\"pain\", \"lait\"]\nprix = [2, 1]\ntarifs = dict(zip(produits, prix))\nprint(tarifs)",
+          "expect": {
+            "stdout": "{'pain': 2, 'lait': 1}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total",
+      "title": "Calculer en parallèle",
+      "start": 64,
+      "narration": "On multiplie chaque prix par sa quantité.",
+      "steps": [
+        {
+          "id": "panier",
+          "code": "prix = [2, 1, 3]\nquantites = [1, 4, 2]\ntotal = 0\nfor p, q in zip(prix, quantites):\n    total = total + p * q\nprint(\"Total :\", total)",
+          "expect": {
+            "stdout": "Total : 12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-taille",
+      "title": "Le piège : des tailles différentes",
+      "start": 81,
+      "narration": "Le piège : `zip` s’arrête à la liste la plus courte, sans rien dire. Avec `strict=True`, Python signale le problème.",
+      "steps": [
+        {
+          "id": "court",
+          "code": "for a, b in zip([\"x\", \"y\", \"z\"], [1, 2]):\n    print(a, b)",
+          "expect": {
+            "stdout": "x 1\ny 2"
+          }
+        },
+        {
+          "id": "strict",
+          "edit": true,
+          "code": "for a, b in zip([\"x\", \"y\", \"z\"], [1, 2], strict=True):\n    print(a, b)",
+          "expect": {
+            "error": "ValueError: zip() argument 2 is shorter than argument 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le bulletin",
+      "start": 99,
+      "narration": "À toi de jouer : affiche chaque matière avec sa note. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "bulletin",
+          "code": "matieres = [\"maths\", \"sport\"]\nnotes = [15, 18]\nfor matiere, note in zip(matieres, notes):\n    print(f\"{matiere} : {note}/20\")",
+          "countdown": 3,
+          "expect": {
+            "stdout": "maths : 15/20\nsport : 18/20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 126,
+      "narration": "Récap : `zip` associe les listes, et `dict` en fait un dictionnaire. Dans le prochain épisode, un projet : ton carnet de contacts."
+    }
+  ],
+  "seo": {
+    "summary": "zip en Python pour débutants, en français : parcourir deux listes ensemble et créer un dictionnaire.",
+    "points": [
+      "associer deux listes",
+      "créer un dictionnaire",
+      "éviter de perdre des valeurs"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 26,
+    "label": "Listes",
+    "keyword": "zip",
+    "output": "Léa 12",
+    "tagline": "La fermeture éclair !",
+    "pose": "cheer"
+  }
+}

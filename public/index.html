@@ -25,12 +25,13 @@
   #code-scene.split #output { min-width: 0; }
   /* A fixed width: sized by its text, the editor would move with every character and every blink of the cursor. */
   #code-scene.split #editor { flex: 0 0 58%; min-width: 0; }
+  #code-scene.dense #code { font-size: 2.5vmin; line-height: 1.45; padding-top: 1.6vmin; padding-bottom: 1.6vmin; }
   #editor { flex: none; }
   #tab { padding: 1.4vmin 2.4vmin; font-size: 2.4vmin; color: #aab3c5; border-bottom: 1px solid #2b3243; }
   #code { padding: 2.4vmin; font-size: 3.4vmin; line-height: 1.5; min-height: 10.2vmin; }
   #output { flex: 1; padding: 1.6vmin 2.4vmin; }
   #output .label { font-size: 2vmin; letter-spacing: 0.3vmin; color: #aab3c5; margin-bottom: 1vmin; }
-  #out { font-size: 3vmin; line-height: 1.25; color: #7ddc7a; }
+  #out { font-size: 3vmin; line-height: 1.25; color: #7ddc7a; white-space: pre-wrap; overflow-wrap: anywhere; }
   #out .error { color: #ff5d73; }
   #narration { margin: 0; font-size: 2.8vmin; line-height: 1.35; color: #aab3c5; min-height: 7.6vmin; }
   #chapters { display: flex; gap: 0.8vmin; }

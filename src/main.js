@@ -59,6 +59,7 @@ function drawCodeScene(frame) {
   scene.style.display = frame.overlayOpacity > 0 ? 'flex' : 'none';
   scene.style.opacity = frame.overlayOpacity;
   scene.classList.toggle('split', frame.code.split);
+  scene.classList.toggle('dense', frame.code.dense);
   $('chapter-title').textContent = frame.chapter.title;
   $('chapter-count').textContent = `${frame.chapter.index + 1} / ${frame.chapter.count}`;
   $('tab').textContent = frame.code.filename;

@@ -1,0 +1,184 @@
+{
+  "id": "35-projet-page-web",
+  "ready": true,
+  "title": "Projet Python : créer sa page web",
+  "format": "169",
+  "terms": [
+    "html"
+  ],
+  "durationSeconds": 173,
+  "hook": "Ta page web, écrite par Python.",
+  "intro": {
+    "caption": "Une page html.",
+    "filename": "site.py",
+    "code": "html = \"<h1>Salut</h1>\"\nprint(html)",
+    "stdout": "<h1>Salut</h1>"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre programme pose deux questions, puis crée une page que ton navigateur sait ouvrir.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "titre = \"Ma page\"\nprint(\"<h1>\" + titre + \"</h1>\")",
+          "expect": {
+            "stdout": "<h1>Ma page</h1>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "balises",
+      "title": "Les balises",
+      "start": 19,
+      "narration": "Une page web est du texte entouré de balises. Une f-string y glisse tes valeurs.",
+      "steps": [
+        {
+          "id": "fstring",
+          "edit": true,
+          "code": "titre = \"Ma page\"\nbalise = f\"<h1>{titre}</h1>\"\nprint(balise)",
+          "expect": {
+            "stdout": "<h1>Ma page</h1>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fichier",
+      "title": "Créer le fichier",
+      "start": 32,
+      "narration": "On écrit ce texte dans un fichier qui finit par .html, en précisant l’encodage pour les accents.",
+      "steps": [
+        {
+          "id": "ecrire",
+          "edit": true,
+          "code": "titre = \"Ma page\"\nwith open(\"page.html\", \"w\", encoding=\"utf-8\") as f:\n    f.write(f\"<h1>{titre}</h1>\")\nprint(\"Page créée\")",
+          "expect": {
+            "stdout": "Page créée"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "title": "Une liste",
+      "start": 48,
+      "narration": "Une boucle fabrique une ligne de liste pour chaque passion.",
+      "steps": [
+        {
+          "id": "puces",
+          "code": "passions = [\"foot\", \"code\"]\nlignes = \"\"\nfor p in passions:\n    lignes = lignes + f\"<li>{p}</li>\"\nprint(f\"<ul>{lignes}</ul>\")",
+          "expect": {
+            "stdout": "<ul><li>foot</li><li>code</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-signes",
+      "title": "Le piège : les signes spéciaux",
+      "start": 64,
+      "narration": "Le piège : un signe inférieur dans ton texte casse la page. La fonction `escape` le protège.",
+      "steps": [
+        {
+          "id": "brut",
+          "code": "texte = \"2 < 3\"\nprint(f\"<p>{texte}</p>\")",
+          "expect": {
+            "stdout": "<p>2 < 3</p>"
+          }
+        },
+        {
+          "id": "protege",
+          "edit": true,
+          "code": "from html import escape\ntexte = \"2 < 3\"\nprint(f\"<p>{escape(texte)}</p>\")",
+          "expect": {
+            "stdout": "<p>2 &lt; 3</p>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 83,
+      "narration": "Voici le programme complet, à enregistrer sous le nom site.py. Lance-le, puis double-clique sur page.html.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "Léa",
+            "foot code"
+          ],
+          "filename": "site.py",
+          "code": "from html import escape\nnom = escape(input(\"Ton nom ? \"))\npassions = input(\"Tes passions ? \").split()\nlignes = \"\"\nfor p in passions:\n    lignes += f\"<li>{escape(p)}</li>\"\npage = f\"\"\"<meta charset=\"utf-8\">\n<body style=\"font:20px sans-serif\">\n<h1>{nom}</h1>\n<ul>{lignes}</ul>\n</body>\"\"\"\nwith open(\"page.html\", \"w\", encoding=\"utf-8\") as f:\n    f.write(page)\nprint(\"Page créée : page.html\")",
+          "expect": {
+            "stdout": "Ton nom ? Léa\nTes passions ? foot code\nPage créée : page.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "title": "Changer les couleurs",
+      "start": 121,
+      "narration": "Le style se change dans une seule ligne : ici, un fond sombre et un texte clair.",
+      "steps": [
+        {
+          "id": "couleurs",
+          "code": "style = \"background:#222;color:#eee\"\nprint(f'<body style=\"{style}\">')",
+          "expect": {
+            "stdout": "<body style=\"background:#222;color:#eee\">"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : un lien",
+      "start": 134,
+      "narration": "À toi de jouer : fabrique un lien vers python.org avec une f-string. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "lien",
+          "code": "url = \"https://python.org\"\nprint(f'<a href=\"{url}\">Python</a>')",
+          "countdown": 3,
+          "expect": {
+            "stdout": "<a href=\"https://python.org\">Python</a>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 158,
+      "narration": "Récap : du texte, des balises, un fichier, et ta page s’affiche dans ton navigateur. Dans le prochain épisode : créer tes propres types avec `class`."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : générer une vraie page web à ouvrir dans le navigateur.",
+    "points": [
+      "écrire du HTML",
+      "créer un fichier web",
+      "générer une liste",
+      "ajouter un style",
+      "demander le contenu"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 35,
+    "label": "Projet web",
+    "keyword": "html",
+    "output": "<h1>",
+    "tagline": "Visible au navigateur !",
+    "pose": "wave"
+  }
+}

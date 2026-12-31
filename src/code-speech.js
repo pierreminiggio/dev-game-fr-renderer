@@ -4,15 +4,20 @@
 import { KEYWORDS, BUILTINS } from './python-highlight.js';
 
 const EXCEPTIONS = new Set(['IndentationError', 'IndexError', 'NameError', 'SyntaxError', 'TypeError', 'ValueError',
-  'FileNotFoundError', 'KeyError', 'ZeroDivisionError']);
+  'FileNotFoundError', 'KeyError', 'ZeroDivisionError', 'AssertionError']);
 // English names that are neither keywords nor built-ins: methods, modules and what they contain.
 const METHODS = new Set([
   'upper', 'lower', 'strip', 'append', 'items', 'values', 'sort', 'remove', 'insert', 'pop', 'split', 'join',
   'replace', 'add', 'get', 'read', 'write', 'splitlines', 'math', 'sqrt', 'ceil', 'floor', 'pi',
+  'random', 'seed', 'randint', 'choice', 'shuffle', 'sample', 'json', 'dump', 'load', 'dumps', 'loads', 'string',
+  'digits', 'key', 'csv', 'reader', 'writer', 'writerow', 'writerows', 'DictReader', 'datetime', 'date', 'timedelta',
+  'days', 'year', 'ascii_letters', 'ascii_lowercase', 'writerows', 'count', 'find', 'startswith', 'endswith', 'title', 'self', 're', 'search', 'findall', 'sub', 'group',
+  'pathlib', 'Path', 'glob', 'suffix', 'mkdir', 'rename', 'exists', 'name', 'collections', 'Counter', 'most',
+  'common', 'iterdir', 'is_file', 'as_posix', 'resolve', 'isdigit', 'isupper', 'write_text', 'read_text', 'Exception', 'parent', 'touch', 'stem', 'most_common', 'fullmatch', 'sleep', 'token_hex', 'secrets', 'sqlite3', 'connect', 'execute', 'fetchall', 'commit', 'html', 'keys', 'time', 'strftime',
 ]);
-const isNative = (word) => KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word) || METHODS.has(word);
+const isNative = (word) => /^__\w+__$/.test(word) || KEYWORDS.has(word) || BUILTINS.has(word) || EXCEPTIONS.has(word) || METHODS.has(word);
 /** IndentationError -> "Indentation Error", afficher_bonjour -> "afficher bonjour" */
-export const words = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+export const words = (name) => name.replace(/^__(\w+)__$/, '$1').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
 const en = (text) => ({ text, lang: 'en' });
 const fr = (text) => ({ text, lang: 'fr' });
 

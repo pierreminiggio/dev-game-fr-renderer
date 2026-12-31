@@ -1,0 +1,159 @@
+{
+  "id": "42-decorateurs",
+  "ready": true,
+  "title": "Les décorateurs en Python",
+  "format": "169",
+  "durationSeconds": 149,
+  "hook": "Ajoute un super pouvoir à tes fonctions.",
+  "intro": {
+    "caption": "Décorer un def.",
+    "filename": "log.py",
+    "code": "def salut():\n    print(\"Salut\")\nf = salut\nf()",
+    "stdout": "Salut"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le même message partout",
+      "start": 0,
+      "narration": "On veut annoncer chaque appel, sans recopier la ligne dans chaque fonction.",
+      "steps": [
+        {
+          "id": "copie",
+          "code": "def a():\n    print(\"Appel\")\n    print(\"A\")\n\ndef b():\n    print(\"Appel\")\n    print(\"B\")\n\na()\nb()",
+          "expect": {
+            "stdout": "Appel\nA\nAppel\nB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "valeur",
+      "title": "Une fonction est une valeur",
+      "start": 23,
+      "narration": "On peut donner une fonction à une autre fonction.",
+      "steps": [
+        {
+          "id": "donner",
+          "code": "def salut():\n    print(\"Salut\")\n\ndef deux_fois(f):\n    f()\n    f()\n\ndeux_fois(salut)",
+          "expect": {
+            "stdout": "Salut\nSalut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emballer",
+      "title": "Emballer",
+      "start": 37,
+      "narration": "Un décorateur reçoit une fonction, et en renvoie une nouvelle qui fait un peu plus.",
+      "steps": [
+        {
+          "id": "deco",
+          "code": "def annonce(f):\n    def nouvelle():\n        print(\"Appel\")\n        f()\n    return nouvelle\n\ndef a():\n    print(\"A\")\n\nannonce(a)()",
+          "expect": {
+            "stdout": "Appel\nA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arobase",
+      "title": "Le signe arobase",
+      "start": 54,
+      "narration": "Le signe arobase, au-dessus de la fonction, applique le décorateur automatiquement.",
+      "steps": [
+        {
+          "id": "at",
+          "edit": true,
+          "code": "def annonce(f):\n    def nouvelle():\n        print(\"Appel\")\n        f()\n    return nouvelle\n\n@annonce\ndef a():\n    print(\"A\")\n\na()",
+          "expect": {
+            "stdout": "Appel\nA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arguments",
+      "title": "Avec des arguments",
+      "start": 67,
+      "narration": "Avec `*args`, le décorateur accepte toutes les fonctions.",
+      "steps": [
+        {
+          "id": "args",
+          "code": "def annonce(f):\n    def nouvelle(*args):\n        print(\"Appel\")\n        return f(*args)\n    return nouvelle\n\n@annonce\ndef double(x):\n    return x * 2\n\nprint(double(4))",
+          "expect": {
+            "stdout": "Appel\n8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-retour",
+      "title": "Le piège : oublier le retour",
+      "start": 87,
+      "narration": "Le piège : sans `return` dans la nouvelle fonction, le résultat devient `None`.",
+      "steps": [
+        {
+          "id": "perdu",
+          "code": "def deco(f):\n    def n():\n        f()\n    return n\n\n@deco\ndef cinq():\n    return 5\n\nprint(cinq())",
+          "expect": {
+            "stdout": "None"
+          }
+        },
+        {
+          "id": "rendu",
+          "edit": true,
+          "code": "def deco(f):\n    def n():\n        return f()\n    return n\n\n@deco\ndef cinq():\n    return 5\n\nprint(cinq())",
+          "expect": {
+            "stdout": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les majuscules",
+      "start": 107,
+      "narration": "À toi de jouer : écris un décorateur qui met le résultat en majuscules. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "crier",
+          "code": "def crier(f):\n    def n():\n        return f().upper()\n    return n\n\n@crier\ndef salut():\n    return \"salut\"\n\nprint(salut())",
+          "countdown": 3,
+          "expect": {
+            "stdout": "SALUT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 135,
+      "narration": "Récap : un décorateur emballe une fonction, et le signe arobase l’applique. Dans le prochain épisode : déclencher tes propres erreurs."
+    }
+  ],
+  "seo": {
+    "summary": "Les décorateurs en Python pour débutants, en français.",
+    "points": [
+      "manipuler une fonction comme une valeur",
+      "écrire un décorateur",
+      "utiliser le signe arobase",
+      "garder le résultat"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 42,
+    "label": "Avancé",
+    "keyword": "def",
+    "output": "@log",
+    "tagline": "Sans rien recopier !",
+    "pose": "cheer"
+  }
+}

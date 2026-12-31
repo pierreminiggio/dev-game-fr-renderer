@@ -1,0 +1,163 @@
+{
+  "id": "22-json",
+  "ready": true,
+  "title": "Sauvegarder des données en Python avec json",
+  "format": "169",
+  "terms": [
+    "json"
+  ],
+  "durationSeconds": 149,
+  "hook": "Ferme ton programme, et tout disparaît. Sauf si…",
+  "intro": {
+    "caption": "Les fichiers json : c’est parti.",
+    "filename": "sauve.py",
+    "code": "import json\nd = {\"or\": 50}\nprint(json.dumps(d))",
+    "stdout": "{\"or\": 50}"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Un dictionnaire, pas un texte",
+      "start": 0,
+      "narration": "La méthode `write` n’accepte que du texte. Un dictionnaire provoque `TypeError`.",
+      "steps": [
+        {
+          "id": "direct",
+          "code": "partie = {\"nom\": \"Léa\", \"score\": 42}\nwith open(\"p.txt\", \"w\") as f:\n    f.write(partie)",
+          "expect": {
+            "error": "TypeError: write() argument must be str, not dict"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dumps",
+      "title": "En texte : dumps",
+      "start": 22,
+      "narration": "Le module `json` transforme un dictionnaire en texte, avec `dumps`.",
+      "steps": [
+        {
+          "id": "texte",
+          "code": "import json\npartie = {\"score\": 42, \"vies\": 3}\ntexte = json.dumps(partie)\nprint(texte)",
+          "expect": {
+            "stdout": "{\"score\": 42, \"vies\": 3}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dump",
+      "title": "Dans un fichier : dump",
+      "start": 36,
+      "narration": "La fonction `dump`, sans s, écrit directement dans un fichier ouvert.",
+      "steps": [
+        {
+          "id": "ecrire",
+          "edit": true,
+          "code": "import json\npartie = {\"score\": 42, \"vies\": 3}\nwith open(\"p.json\", \"w\") as f:\n    json.dump(partie, f)\nprint(\"Sauvegardé\")",
+          "expect": {
+            "stdout": "Sauvegardé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "title": "Relire : load",
+      "start": 50,
+      "narration": "La fonction `load` relit le fichier et redonne un vrai dictionnaire.",
+      "steps": [
+        {
+          "id": "relire",
+          "edit": true,
+          "code": "import json\nwith open(\"p.json\", \"w\") as f:\n    json.dump({\"score\": 42}, f)\nwith open(\"p.json\") as f:\n    partie = json.load(f)\nprint(partie[\"score\"] + 1)",
+          "expect": {
+            "stdout": "43"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "title": "Les listes aussi",
+      "start": 68,
+      "narration": "Les listes passent aussi en JSON, avec tout ce qu’elles contiennent.",
+      "steps": [
+        {
+          "id": "jeux",
+          "code": "import json\njeux = [{\"nom\": \"Tetris\"}, {\"nom\": \"Snake\"}]\ntexte = json.dumps(jeux)\nprint(json.loads(texte)[1][\"nom\"])",
+          "expect": {
+            "stdout": "Snake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-absent",
+      "title": "Le piège : la première fois",
+      "start": 84,
+      "narration": "Le piège : au premier lancement, le fichier n’existe pas encore. On attrape `FileNotFoundError`, et on part de zéro.",
+      "steps": [
+        {
+          "id": "absent",
+          "code": "import json\nwith open(\"p.json\") as f:\n    partie = json.load(f)",
+          "expect": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: 'p.json'"
+          }
+        },
+        {
+          "id": "secours",
+          "edit": true,
+          "code": "import json\ntry:\n    with open(\"p.json\") as f:\n        partie = json.load(f)\nexcept FileNotFoundError:\n    partie = {\"score\": 0}\nprint(partie)",
+          "expect": {
+            "stdout": "{'score': 0}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le compteur de visites",
+      "start": 108,
+      "narration": "À toi de jouer : ajoute un à la clé visites, puis sauvegarde. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "visites",
+          "code": "import json\nd = {\"visites\": 4}\nd[\"visites\"] = d[\"visites\"] + 1\nwith open(\"v.json\", \"w\") as f:\n    json.dump(d, f)\nprint(d)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "{'visites': 5}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 135,
+      "narration": "Récap : `dump` écrit, `load` relit, et le s final veut dire texte. Dans le prochain épisode, un projet : ton générateur de mots de passe."
+    }
+  ],
+  "seo": {
+    "summary": "Le format JSON en Python pour débutants, en français : écrire un dictionnaire dans un fichier et le relire.",
+    "points": [
+      "transformer un dictionnaire en texte",
+      "écrire un fichier avec dump",
+      "relire avec load",
+      "gérer un fichier absent"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 22,
+    "label": "Données",
+    "keyword": "json",
+    "output": "{\"or\": 50}",
+    "tagline": "Garde tout en mémoire !",
+    "pose": "cheer"
+  }
+}

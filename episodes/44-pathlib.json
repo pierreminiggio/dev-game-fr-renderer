@@ -1,0 +1,163 @@
+{
+  "id": "44-pathlib",
+  "ready": true,
+  "title": "Fichiers et dossiers avec pathlib",
+  "format": "169",
+  "terms": [
+    "pathlib",
+    "Path"
+  ],
+  "durationSeconds": 151,
+  "hook": "Ton code peut fouiller tes dossiers.",
+  "intro": {
+    "caption": "Des chemins avec Path.",
+    "filename": "chemin.py",
+    "code": "from pathlib import Path\np = Path(\"a.txt\")\nprint(p.suffix)",
+    "stdout": ".txt"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Coller des chemins",
+      "start": 0,
+      "narration": "Construire un chemin en collant du texte, c’est oublier une barre une fois sur deux.",
+      "steps": [
+        {
+          "id": "colle",
+          "code": "dossier = \"photos\"\nprint(dossier + \"chat.jpg\")",
+          "expect": {
+            "stdout": "photoschat.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "title": "Un chemin propre",
+      "start": 19,
+      "narration": "Avec `Path`, la barre de division colle les morceaux correctement.",
+      "steps": [
+        {
+          "id": "joint",
+          "edit": true,
+          "code": "from pathlib import Path\nchemin = Path(\"photos\") / \"chat.jpg\"\nprint(chemin.name)\nprint(chemin.suffix)",
+          "expect": {
+            "stdout": "chat.jpg\n.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Écrire et lire",
+      "start": 36,
+      "narration": "Les méthodes `write_text` et `read_text` évitent d’ouvrir le fichier.",
+      "steps": [
+        {
+          "id": "texte",
+          "code": "from pathlib import Path\nnote = Path(\"note.txt\")\nnote.write_text(\"Coder\", encoding=\"utf-8\")\nprint(note.read_text(encoding=\"utf-8\"))",
+          "expect": {
+            "stdout": "Coder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dossier",
+      "title": "Créer un dossier",
+      "start": 53,
+      "narration": "La méthode `mkdir` crée le dossier, et `exists` vérifie qu’il est là.",
+      "steps": [
+        {
+          "id": "creer",
+          "code": "from pathlib import Path\nd = Path(\"projets\")\nd.mkdir(exist_ok=True)\nprint(d.exists())",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lister",
+      "title": "Lister les fichiers",
+      "start": 67,
+      "narration": "La méthode `glob` trouve les fichiers qui ressemblent à un modèle.",
+      "steps": [
+        {
+          "id": "liste",
+          "code": "from pathlib import Path\nfor n in [\"a.txt\", \"b.py\", \"c.txt\"]:\n    Path(n).touch()\nfor f in sorted(Path(\".\").glob(\"*.txt\")):\n    print(f.name)",
+          "expect": {
+            "stdout": "a.txt\nc.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-absent",
+      "title": "Le piège : le fichier absent",
+      "start": 85,
+      "narration": "Le piège : lire un fichier absent plante. On teste avec `exists`.",
+      "steps": [
+        {
+          "id": "manque",
+          "code": "from pathlib import Path\nprint(Path(\"x.txt\").read_text())",
+          "expect": {
+            "error": "FileNotFoundError: [Errno 2] No such file or directory: 'x.txt'"
+          }
+        },
+        {
+          "id": "teste",
+          "edit": true,
+          "code": "from pathlib import Path\np = Path(\"x.txt\")\nif p.exists():\n    print(p.read_text())\nelse:\n    print(\"Aucun fichier\")",
+          "expect": {
+            "stdout": "Aucun fichier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : compter les images",
+      "start": 108,
+      "narration": "À toi de jouer : crée trois fichiers, puis compte ceux qui finissent par .jpg. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "images",
+          "code": "from pathlib import Path\nfor n in [\"a.jpg\", \"b.jpg\", \"c.py\"]:\n    Path(n).touch()\nprint(len(list(Path(\".\").glob(\"*.jpg\"))))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 137,
+      "narration": "Récap : `Path` construit, lit et liste, sans erreur de barre. Dans le prochain épisode, un projet : un robot qui range tes fichiers."
+    }
+  ],
+  "seo": {
+    "summary": "pathlib en Python pour débutants, en français : créer, lire et lister des fichiers.",
+    "points": [
+      "manipuler des chemins",
+      "écrire et lire un fichier",
+      "créer un dossier",
+      "lister les fichiers"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 44,
+    "label": "Fichiers",
+    "keyword": "Path",
+    "output": ".txt",
+    "tagline": "Maître des dossiers !",
+    "pose": "cheer"
+  }
+}

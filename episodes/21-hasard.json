@@ -1,0 +1,160 @@
+{
+  "id": "21-hasard",
+  "ready": true,
+  "title": "Le hasard en Python avec random",
+  "format": "169",
+  "durationSeconds": 141,
+  "hook": "Et si ton programme choisissait à ta place ?",
+  "intro": {
+    "caption": "Le module random : c’est parti.",
+    "filename": "de.py",
+    "code": "import random\nrandom.seed(2)\nprint(random.randint(1, 6))",
+    "stdout": "1"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Toujours le même secret",
+      "start": 0,
+      "narration": "Dans le jeu du nombre secret, le secret vaut toujours 7. Au deuxième essai, ce n’est plus un jeu.",
+      "steps": [
+        {
+          "id": "fixe",
+          "code": "secret = 7\nprint(secret)",
+          "expect": {
+            "stdout": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "randint",
+      "title": "Tirer un nombre : randint",
+      "start": 20,
+      "narration": "Avec `import random`, puis `randint`, Python tire un nombre entre les deux bornes, qui sont comprises. Ici, `seed` fixe le tirage, pour que tu obtiennes le même que moi.",
+      "steps": [
+        {
+          "id": "entier",
+          "edit": true,
+          "code": "import random\nrandom.seed(4)\nsecret = random.randint(1, 10)\nprint(secret)",
+          "expect": {
+            "stdout": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "title": "Sans seed, tout change",
+      "start": 37,
+      "narration": "Enlève la ligne avec `seed`, et le nombre change à chaque lancement. Vérifie seulement qu’il reste entre les bornes.",
+      "steps": [
+        {
+          "id": "libre",
+          "edit": true,
+          "code": "import random\nsecret = random.randint(1, 10)\nprint(1 <= secret <= 10)",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "title": "Choisir : choice",
+      "start": 50,
+      "narration": "La fonction `choice` prend un élément au hasard dans une liste.",
+      "steps": [
+        {
+          "id": "choix",
+          "code": "import random\nrandom.seed(3)\nrepas = [\"pizza\", \"soupe\", \"salade\"]\nprint(random.choice(repas))",
+          "expect": {
+            "stdout": "pizza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shuffle",
+      "title": "Mélanger : shuffle",
+      "start": 64,
+      "narration": "La fonction `shuffle` mélange la liste sur place. Elle ne renvoie rien.",
+      "steps": [
+        {
+          "id": "melange",
+          "code": "import random\nrandom.seed(5)\ncartes = [\"as\", \"roi\", \"dame\", \"valet\"]\nrandom.shuffle(cartes)\nprint(cartes)",
+          "expect": {
+            "stdout": "['as', 'roi', 'valet', 'dame']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-nom",
+      "title": "Le piège : la liste vide",
+      "start": 79,
+      "narration": "Le piège : demander à `choice` de choisir dans une liste vide provoque `IndexError`. Vérifie la liste avant.",
+      "steps": [
+        {
+          "id": "vide",
+          "code": "import random\nprint(random.choice([]))",
+          "expect": {
+            "error": "IndexError: Cannot choose from an empty sequence"
+          }
+        },
+        {
+          "id": "verifie",
+          "edit": true,
+          "code": "import random\nnoms = []\nif noms:\n    print(random.choice(noms))\nelse:\n    print(\"Liste vide\")",
+          "expect": {
+            "stdout": "Liste vide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : trois dés",
+      "start": 99,
+      "narration": "À toi de jouer : lance un dé à six faces, trois fois, et affiche le total. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "des",
+          "code": "import random\nrandom.seed(1)\ntotal = 0\nfor i in range(3):\n    total = total + random.randint(1, 6)\nprint(\"Total :\", total)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Total : 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 127,
+      "narration": "Récap : `randint` tire un nombre, `choice` choisit, et `shuffle` mélange. Dans le prochain épisode : sauvegarder des données avec `json`."
+    }
+  ],
+  "seo": {
+    "summary": "Le module random en Python pour débutants, en français : tirer un nombre, choisir et mélanger.",
+    "points": [
+      "tirer un nombre avec randint",
+      "choisir avec choice",
+      "mélanger avec shuffle",
+      "rejouer un tirage avec seed"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 21,
+    "label": "Hasard",
+    "keyword": "random",
+    "output": "🎲 6",
+    "tagline": "Jamais deux fois pareil !",
+    "pose": "wave"
+  }
+}

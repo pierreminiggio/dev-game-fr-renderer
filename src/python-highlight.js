@@ -1,9 +1,10 @@
 // A tiny Python tokenizer for syntax colouring. It must work on half-typed code (unclosed strings).
-export const KEYWORDS = new Set(['and', 'as', 'def', 'elif', 'else', 'for', 'if', 'import', 'in', 'not', 'or', 'return', 'while', 'True', 'False', 'None', 'try', 'except', 'break', 'from', 'with']);
-export const BUILTINS = new Set(['print', 'range', 'len', 'input', 'int', 'str', 'float', 'list', 'sum', 'set', 'tuple', 'dict', 'open', 'sorted', 'min', 'max', 'round']);
+export const KEYWORDS = new Set(['and', 'as', 'def', 'elif', 'else', 'for', 'if', 'import', 'in', 'not', 'or', 'return', 'while', 'True', 'False', 'None', 'try', 'except', 'break', 'from', 'with', 'class', 'lambda', 'raise', 'assert', 'yield', 'pass', 'finally', 'continue']);
+export const BUILTINS = new Set(['print', 'range', 'len', 'input', 'int', 'str', 'float', 'list', 'sum', 'set', 'tuple', 'dict', 'open', 'sorted', 'min', 'max', 'round', 'enumerate', 'zip', 'super', 'isinstance', 'abs', 'next', 'repr', 'any', 'all']);
 
 const PATTERNS = [
   ['comment', /#[^\n]*/y],
+  ['string', /[fF]?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$))/y],
   ['string', /[fF]?"(?:[^"\\\n]|\\.)*"?|[fF]?'(?:[^'\\\n]|\\.)*'?/y],
   ['number', /\d+(?:\.\d+)?/y],
   ['word', /[\p{L}_][\p{L}\p{N}_]*/yu],

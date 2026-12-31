@@ -1,0 +1,162 @@
+{
+  "id": "34-chercher-dans-un-texte",
+  "ready": true,
+  "title": "Chercher dans un texte en Python",
+  "format": "169",
+  "terms": [
+    "find"
+  ],
+  "durationSeconds": 132,
+  "hook": "Trouve le mot caché en une ligne.",
+  "intro": {
+    "caption": "Chercher avec find.",
+    "filename": "texte.py",
+    "code": "t = \"le chat\"\nprint(t.find(\"chat\"))",
+    "stdout": "3"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Lettre par lettre",
+      "start": 0,
+      "narration": "Parcourir un texte lettre par lettre pour trouver un mot serait long.",
+      "steps": [
+        {
+          "id": "lettres",
+          "code": "for lettre in \"chat\":\n    print(lettre)",
+          "expect": {
+            "stdout": "c\nh\na\nt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in",
+      "title": "Est-il là ?",
+      "start": 19,
+      "narration": "Le mot `in` répond par vrai ou faux.",
+      "steps": [
+        {
+          "id": "presence",
+          "code": "phrase = \"le chat dort\"\nprint(\"chat\" in phrase)\nprint(\"chien\" in phrase)",
+          "expect": {
+            "stdout": "True\nFalse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "title": "Où est-il ?",
+      "start": 32,
+      "narration": "La méthode `find` donne la position, en partant de 0. Elle répond -1 si le mot est absent.",
+      "steps": [
+        {
+          "id": "position",
+          "edit": true,
+          "code": "phrase = \"le chat dort\"\nprint(phrase.find(\"chat\"))\nprint(phrase.find(\"chien\"))",
+          "expect": {
+            "stdout": "3\n-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "Combien de fois ?",
+      "start": 45,
+      "narration": "La méthode `count` compte les apparitions.",
+      "steps": [
+        {
+          "id": "compte",
+          "code": "chanson = \"la la li la\"\nprint(chanson.count(\"la\"))",
+          "expect": {
+            "stdout": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "debut",
+      "title": "Début et fin",
+      "start": 58,
+      "narration": "Avec `startswith` et `endswith`, on teste le début et la fin, pratique pour les noms de fichiers.",
+      "steps": [
+        {
+          "id": "fichiers",
+          "code": "fichiers = [\"a.py\", \"b.txt\", \"test.py\"]\nfor f in fichiers:\n    if f.endswith(\".py\"):\n        print(f)",
+          "expect": {
+            "stdout": "a.py\ntest.py"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-majuscule",
+      "title": "Le piège : les majuscules",
+      "start": 73,
+      "narration": "Le piège : la recherche distingue les majuscules. On met tout en minuscules avant de chercher.",
+      "steps": [
+        {
+          "id": "rate",
+          "code": "titre = \"Python facile\"\nprint(\"python\" in titre)",
+          "expect": {
+            "stdout": "False"
+          }
+        },
+        {
+          "id": "reussi",
+          "edit": true,
+          "code": "titre = \"Python facile\"\nprint(\"python\" in titre.lower())",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le détecteur",
+      "start": 90,
+      "narration": "À toi de jouer : affiche les messages qui contiennent le mot urgent, quelle que soit la casse. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "urgent",
+          "code": "messages = [\"URGENT : appelle\", \"à plus\"]\nfor m in messages:\n    if \"urgent\" in m.lower():\n        print(m)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "URGENT : appelle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 119,
+      "narration": "Récap : `in` teste, `find` situe, `count` compte. Dans le prochain épisode, un projet : ta propre page web."
+    }
+  ],
+  "seo": {
+    "summary": "Chercher dans un texte en Python pour débutants, en français.",
+    "points": [
+      "tester la présence",
+      "trouver une position",
+      "compter les apparitions",
+      "vérifier le début et la fin"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 34,
+    "label": "Texte",
+    "keyword": "find",
+    "output": "2 fois",
+    "tagline": "Fouille tes textes !",
+    "pose": "cheer"
+  }
+}

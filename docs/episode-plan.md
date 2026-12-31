@@ -200,15 +200,47 @@ The episode files hold the full script and code.
 Code lives in `episodes/<id>.json` and passes `npm run verify`; timing is checked with the *voice* workflow; long
 listings are checked with *inspect*; the recap announces the next episode in this table.
 
+## Episodes 21 to 50 (ready)
+
+The projects are 23, 27, 31, 35, 40, 45 and 50.
+
+| # | File id | Title |
+|---|---|---|
+| 21 | `21-hasard` | Le hasard en Python avec random |
+| 22 | `22-json` | Sauvegarder des données en Python avec json |
+| 23 | `23-projet-mots-de-passe` | Projet Python : un générateur de mots de passe |
+| 24 | `24-listes-de-dictionnaires` | Listes de dictionnaires en Python |
+| 25 | `25-enumerate` | enumerate en Python : numéroter une liste |
+| 26 | `26-zip` | zip en Python : deux listes à la fois |
+| 27 | `27-projet-contacts` | Projet Python : un carnet de contacts |
+| 28 | `28-trier-avec-key` | Trier en Python avec key et lambda |
+| 29 | `29-valeurs-par-defaut` | Paramètres par défaut et nommés en Python |
+| 30 | `30-args` | args et kwargs en Python |
+| 31 | `31-projet-depenses` | Projet Python : suivre ses dépenses |
+| 32 | `32-csv` | Lire et écrire des fichiers CSV en Python |
+| 33 | `33-dates` | Les dates en Python avec datetime |
+| 34 | `34-chercher-dans-un-texte` | Chercher dans un texte en Python |
+| 35 | `35-projet-page-web` | Projet Python : créer sa page web |
+| 36 | `36-classes` | Les classes en Python pour débutants |
+| 37 | `37-methodes` | Les méthodes de classe en Python |
+| 38 | `38-heritage` | L’héritage en Python |
+| 39 | `39-afficher-un-objet` | Afficher un objet en Python avec __str__ |
+| 40 | `40-projet-bibliotheque` | Projet Python : gérer sa bibliothèque |
+| 41 | `41-generateurs` | Les générateurs Python avec yield |
+| 42 | `42-decorateurs` | Les décorateurs en Python |
+| 43 | `43-raise` | raise : déclencher des erreurs en Python |
+| 44 | `44-pathlib` | Fichiers et dossiers avec pathlib |
+| 45 | `45-projet-rangeur` | Projet Python : ranger ses fichiers automatiquement |
+| 46 | `46-expressions-regulieres` | Les expressions régulières en Python |
+| 47 | `47-tests` | Tester son code Python avec assert |
+| 48 | `48-counter` | Compter en Python avec Counter |
+| 49 | `49-any-all` | any et all en Python |
+| 50 | `50-projet-analyseur` | Projet Python : analyser un texte et créer un rapport |
+
+## 51. Une base de données avec sqlite3 (planned, announced at the end of episode 50)
+
+- **Hook:** « Un fichier, et ton programme a une vraie base de données. »
+- **Chapters:** le problème : chercher dans un gros fichier JSON · `connect` · créer une table · insérer avec `?` · `SELECT` · le piège : oublier `commit` · défi · récap
+- **To decide before writing it:** the topic of episode 52, which its outro must name.
+
 The playlist never ends: the last episode of this table is just the latest one.
-
-## 21. Le hasard avec random (planned, announced at the end of episode 20)
-
-- **Hook:** « Et si ton programme choisissait à ta place ? »
-- **Chapters:** le problème : le nombre secret est toujours 7 · `import random` · `randint` · `choice` dans une liste · `shuffle` · le piège : un fichier nommé `random.py` · défi · récap
-- **Challenge:** un dé à six faces, lancé trois fois.
-- **Note:** outputs are random: fix them with `random.seed` in the snippets, or `npm run verify` cannot check them.
-
-## 22. Sauvegarder des données avec json (planned, to be announced by episode 21)
-
-- A dictionary written to a file and read back with `json.dump` and `json.load`.

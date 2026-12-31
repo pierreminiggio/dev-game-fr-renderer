@@ -1,0 +1,186 @@
+{
+  "id": "40-projet-bibliotheque",
+  "ready": true,
+  "title": "Projet Python : gérer sa bibliothèque",
+  "format": "169",
+  "terms": [
+    "class",
+    "json"
+  ],
+  "durationSeconds": 199,
+  "hook": "Qui a ton livre ? Ton programme le sait.",
+  "intro": {
+    "caption": "Des livres avec class.",
+    "filename": "biblio.py",
+    "code": "class Livre:\n    titre = \"Dune\"\nprint(Livre.titre)",
+    "stdout": "Dune"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre application enregistre des livres, note qui les emprunte, et s’en souvient.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "livre = {\"Dune\": \"Tom\"}\nfor titre, ami in livre.items():\n    print(titre, \"chez\", ami)",
+          "expect": {
+            "stdout": "Dune chez Tom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "objet",
+      "title": "Un livre",
+      "start": 22,
+      "narration": "Chaque livre est un objet, avec un titre et un emprunteur.",
+      "steps": [
+        {
+          "id": "livre",
+          "code": "class Livre:\n    def __init__(self, titre, ami=None):\n        self.titre = titre\n        self.ami = ami\n\nprint(Livre(\"Dune\").ami)",
+          "expect": {
+            "stdout": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "preter",
+      "title": "Prêter",
+      "start": 39,
+      "narration": "Une méthode prête le livre, et refuse s’il est déjà dehors.",
+      "steps": [
+        {
+          "id": "pret",
+          "code": "class Livre:\n    ami = None\n\n    def preter(self, nom):\n        if self.ami:\n            print(\"Déjà prêté\")\n        else:\n            self.ami = nom\n\nl = Livre()\nl.preter(\"Tom\")\nl.preter(\"Zoé\")\nprint(l.ami)",
+          "expect": {
+            "stdout": "Déjà prêté\nTom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sauver",
+      "title": "Sauvegarder",
+      "start": 62,
+      "narration": "Le format `json` ne connaît pas tes objets. On garde donc un dictionnaire : le titre, puis l’emprunteur.",
+      "steps": [
+        {
+          "id": "json",
+          "code": "import json\nlivres = {\"Dune\": \"Tom\", \"Momo\": None}\ntexte = json.dumps(livres)\nprint(texte)",
+          "expect": {
+            "stdout": "{\"Dune\": \"Tom\", \"Momo\": null}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-titre",
+      "title": "Le piège : un titre inconnu",
+      "start": 76,
+      "narration": "Le piège : prêter un titre absent crée un livre fantôme. On vérifie avec `in`.",
+      "steps": [
+        {
+          "id": "fantome",
+          "code": "livres = {\"Dune\": None}\nlivres[\"Dun\"] = \"Tom\"\nprint(livres)",
+          "expect": {
+            "stdout": "{'Dune': None, 'Dun': 'Tom'}"
+          }
+        },
+        {
+          "id": "controle",
+          "edit": true,
+          "code": "livres = {\"Dune\": None}\nif \"Dun\" in livres:\n    livres[\"Dun\"] = \"Tom\"\nelse:\n    print(\"Titre inconnu\")\nprint(livres)",
+          "expect": {
+            "stdout": "Titre inconnu\n{'Dune': None}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 98,
+      "narration": "Voici l’application complète, à enregistrer sous le nom biblio.py. Tape a pour ajouter, p pour prêter, v pour voir et q pour quitter.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "a",
+            "Dune",
+            "p",
+            "Dune",
+            "Tom",
+            "q"
+          ],
+          "filename": "biblio.py",
+          "code": "import json\ntry:\n    with open(\"l.json\") as f:\n        stock = json.load(f)\nexcept FileNotFoundError:\n    stock = {}\nwhile (c := input(\"a, p, v, q ? \")) != \"q\":\n    if c == \"a\":\n        stock[input(\"Titre ? \")] = None\n    elif c == \"p\" and (t := input(\"Titre ? \")) in stock:\n        stock[t] = input(\"À qui ? \")\n    for titre, ami in stock.items():\n        print(titre, \"->\", ami or \"ici\")\nwith open(\"l.json\", \"w\") as f:\n    json.dump(stock, f)",
+          "expect": {
+            "stdout": "a, p, v, q ? a\nTitre ? Dune\nDune -> ici\na, p, v, q ? p\nTitre ? Dune\nÀ qui ? Tom\nDune -> Tom\na, p, v, q ? q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "retour",
+      "title": "Le retour",
+      "start": 145,
+      "narration": "Pour rendre un livre, on remet l’emprunteur à `None`.",
+      "steps": [
+        {
+          "id": "rendre",
+          "code": "livres = {\"Dune\": \"Tom\"}\nlivres[\"Dune\"] = None\nprint(livres)",
+          "expect": {
+            "stdout": "{'Dune': None}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : les absents",
+      "start": 158,
+      "narration": "À toi de jouer : affiche seulement les titres prêtés. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "dehors",
+          "code": "livres = {\"Dune\": \"Tom\", \"Momo\": None}\nfor titre, ami in livres.items():\n    if ami:\n        print(titre)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Dune"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 183,
+      "narration": "Récap : des données, un menu, des règles et un fichier, et ta bibliothèque tourne. Dans le prochain épisode : produire des valeurs une par une avec `yield`."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : une bibliothèque avec prêts, menu et sauvegarde.",
+    "points": [
+      "modéliser un livre",
+      "gérer les prêts",
+      "construire un menu",
+      "sauvegarder les données"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 40,
+    "label": "Projet",
+    "keyword": "class",
+    "output": "Dune : Tom",
+    "tagline": "Rien ne se perd !",
+    "pose": "cheer"
+  }
+}

@@ -125,7 +125,7 @@ test('solving the problem just shown edits it, a new example starts from scratch
 test('an edit never makes the editor much taller than the programs it goes between', () => {
   for (const file of readdirSync(dir)) {
     for (const s of buildTimeline(load(file)).steps) {
-      for (const k of s.strokes) assert.ok(k.text.split('\n').length <= 11, `${file} ${s.id}`);
+      for (const k of s.strokes) assert.ok(k.text.split('\n').length <= 17, `${file} ${s.id}`);
     }
   }
 });

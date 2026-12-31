@@ -1,0 +1,162 @@
+{
+  "id": "33-dates",
+  "ready": true,
+  "title": "Les dates en Python avec datetime",
+  "format": "169",
+  "terms": [
+    "datetime",
+    "date"
+  ],
+  "durationSeconds": 136,
+  "hook": "Combien de jours avant ton anniversaire ?",
+  "intro": {
+    "caption": "Les dates avec date.",
+    "filename": "jour.py",
+    "code": "from datetime import date\nd = date(2027, 1, 1)\nprint(d)",
+    "stdout": "2027-01-01"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Compter à la main",
+      "start": 0,
+      "narration": "Compter les jours entre deux dates à la main, c’est le meilleur moyen de se tromper.",
+      "steps": [
+        {
+          "id": "main",
+          "code": "print(31 - 15 + 10)",
+          "expect": {
+            "stdout": "26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creer",
+      "title": "Créer une date",
+      "start": 19,
+      "narration": "Le module `datetime` propose `date`, avec l’année, le mois et le jour.",
+      "steps": [
+        {
+          "id": "noel",
+          "code": "from datetime import date\nnoel = date(2027, 12, 25)\nprint(noel)\nprint(noel.year)",
+          "expect": {
+            "stdout": "2027-12-25\n2027"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecart",
+      "title": "Combien de jours",
+      "start": 33,
+      "narration": "La différence entre deux dates donne un nombre de jours.",
+      "steps": [
+        {
+          "id": "jours",
+          "code": "from datetime import date\ndebut = date(2027, 3, 15)\nfin = date(2027, 4, 10)\nprint((fin - debut).days, \"jours\")",
+          "expect": {
+            "stdout": "26 jours"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Ajouter des jours",
+      "start": 48,
+      "narration": "Avec `timedelta`, on avance dans le calendrier.",
+      "steps": [
+        {
+          "id": "plus",
+          "code": "from datetime import date, timedelta\nd = date(2027, 2, 27)\nprint(d + timedelta(days=2))",
+          "expect": {
+            "stdout": "2027-03-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "title": "À la française",
+      "start": 62,
+      "narration": "La méthode `strftime` écrit la date dans l’ordre voulu : jour, mois, année.",
+      "steps": [
+        {
+          "id": "fr",
+          "code": "from datetime import date\nd = date(2027, 7, 14)\nprint(d.strftime(\"%d/%m/%Y\"))",
+          "expect": {
+            "stdout": "14/07/2027"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-impossible",
+      "title": "Le piège : une date impossible",
+      "start": 75,
+      "narration": "Le piège : une date qui n’existe pas provoque `ValueError`. On peut l’attraper.",
+      "steps": [
+        {
+          "id": "faux",
+          "code": "from datetime import date\nd = date(2027, 2, 30)",
+          "expect": {
+            "error": "ValueError: day is out of range for month"
+          }
+        },
+        {
+          "id": "attrape",
+          "edit": true,
+          "code": "from datetime import date\ntry:\n    d = date(2027, 2, 30)\nexcept ValueError:\n    print(\"Date impossible\")",
+          "expect": {
+            "stdout": "Date impossible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : l’anniversaire",
+      "start": 96,
+      "narration": "À toi de jouer : calcule le nombre de jours entre le premier mars et le premier mai. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "annif",
+          "code": "from datetime import date\necart = date(2027, 5, 1) - date(2027, 3, 1)\nprint(ecart.days)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "61"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 122,
+      "narration": "Récap : `date` crée, la soustraction compte les jours, et `strftime` met en forme. Dans le prochain épisode : fouiller dans un texte."
+    }
+  ],
+  "seo": {
+    "summary": "Les dates en Python pour débutants, en français : créer, comparer et formater des dates.",
+    "points": [
+      "créer une date",
+      "calculer un nombre de jours",
+      "ajouter des jours",
+      "écrire une date à la française"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 33,
+    "label": "Dates",
+    "keyword": "date",
+    "output": "30 jours",
+    "tagline": "Compte à rebours !",
+    "pose": "wave"
+  }
+}

@@ -1,12 +1,14 @@
 // Turns narration text into SSML for a multilingual French voice:
 //  - programming words (and the inline code between backticks) are pronounced in American English,
 //    with a short pause around them so that they are not swallowed
+//  - everything else is tagged as French: left alone, the voice sometimes switches to English ("Bravo")
 //  - the language name "Python" is deliberately not in the list: it is pronounced in French
 //  - French words that the voice would read as English are respelled for the voice only (RESPELLINGS)
 import { splitNarration } from './narration.js';
 import { speakCode, mergeSegments, words } from './code-speech.js';
 
 export const ACCENT = 'en-US';
+export const FRENCH = 'fr-FR';
 export const PAUSE_BEFORE_MS = 60;
 export const PAUSE_AFTER_MS = 60;
 
@@ -49,6 +51,9 @@ export function speechSegments(text, { terms }) {
   );
 }
 
+// Untagged text leaves the language to the voice, which takes some French words for English ones.
+const frenchSegment = (text) => (/\p{L}/u.test(text) ? `<lang xml:lang="${FRENCH}">${french(text)}</lang>` : french(text));
+
 const english = (text) =>
   `<break time="${PAUSE_BEFORE_MS}ms"/><lang xml:lang="${ACCENT}">${escapeXml(text)}</lang><break time="${PAUSE_AFTER_MS}ms"/>`;
 
@@ -61,6 +66,6 @@ function french(text) {
 }
 
 export function toSsml(text, { voice, terms }) {
-  const body = speechSegments(text, { terms }).map((s) => (s.lang === 'en' ? english(s.text) : french(s.text))).join('');
+  const body = speechSegments(text, { terms }).map((s) => (s.lang === 'en' ? english(s.text) : frenchSegment(s.text))).join('');
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="fr-FR"><voice name="${voice}">${body}</voice></speak>`;
 }

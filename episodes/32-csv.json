@@ -1,0 +1,163 @@
+{
+  "id": "32-csv",
+  "ready": true,
+  "title": "Lire et écrire des fichiers CSV en Python",
+  "format": "169",
+  "terms": [
+    "csv"
+  ],
+  "durationSeconds": 151,
+  "hook": "Ton tableur, piloté par Python.",
+  "intro": {
+    "caption": "Les fichiers csv.",
+    "filename": "notes.py",
+    "code": "import csv\nprint(csv.__name__)",
+    "stdout": "csv"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Découper à la main",
+      "start": 0,
+      "narration": "Découper une ligne avec `split` casse dès qu’une valeur contient une virgule.",
+      "steps": [
+        {
+          "id": "casse",
+          "code": "ligne = '\"Dupont, Léa\",15'\nprint(ligne.split(\",\"))",
+          "expect": {
+            "stdout": "['\"Dupont', ' Léa\"', '15']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire-ligne",
+      "title": "Le module csv",
+      "start": 19,
+      "narration": "Le module `csv` comprend les guillemets, et découpe correctement.",
+      "steps": [
+        {
+          "id": "propre",
+          "edit": true,
+          "code": "import csv\nligne = '\"Dupont, Léa\",15'\nprint(next(csv.reader([ligne])))",
+          "expect": {
+            "stdout": "['Dupont, Léa', '15']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecrire",
+      "title": "Écrire un tableau",
+      "start": 32,
+      "narration": "Avec `writer`, chaque liste devient une ligne du fichier.",
+      "steps": [
+        {
+          "id": "ecrit",
+          "code": "import csv\nwith open(\"n.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow([\"nom\", \"note\"])\n    w.writerow([\"Léa\", 15])\nprint(\"Sauvegardé\")",
+          "expect": {
+            "stdout": "Sauvegardé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Lire avec les titres",
+      "start": 51,
+      "narration": "Avec `DictReader`, chaque ligne devient un dictionnaire, rangé par les titres.",
+      "steps": [
+        {
+          "id": "dico",
+          "edit": true,
+          "code": "import csv\nwith open(\"n.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerows([[\"nom\", \"note\"], [\"Léa\", 15]])\nwith open(\"n.csv\", newline=\"\") as f:\n    for ligne in csv.DictReader(f):\n        print(ligne[\"nom\"], ligne[\"note\"])",
+          "expect": {
+            "stdout": "Léa 15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-texte",
+      "title": "Le piège : tout est texte",
+      "start": 72,
+      "narration": "Le piège : les valeurs lues sont du texte. Les additionner les colle bout à bout.",
+      "steps": [
+        {
+          "id": "colle",
+          "code": "notes = [\"15\", \"12\"]\nprint(notes[0] + notes[1])",
+          "expect": {
+            "stdout": "1512"
+          }
+        },
+        {
+          "id": "nombres",
+          "edit": true,
+          "code": "notes = [\"15\", \"12\"]\nprint(int(notes[0]) + int(notes[1]))",
+          "expect": {
+            "stdout": "27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tableur",
+      "title": "Ouvrir dans un tableur",
+      "start": 90,
+      "narration": "Le fichier obtenu s’ouvre directement dans un tableur. En France, on sépare souvent avec un point-virgule.",
+      "steps": [
+        {
+          "id": "point",
+          "code": "import csv\nwith open(\"fr.csv\", \"w\", newline=\"\") as f:\n    csv.writer(f, delimiter=\";\").writerow([\"a\", \"b\"])\nwith open(\"fr.csv\") as f:\n    print(f.read())",
+          "expect": {
+            "stdout": "a;b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la moyenne",
+      "start": 108,
+      "narration": "À toi de jouer : calcule la moyenne des notes de ce tableau. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "moyenne",
+          "code": "import csv\nlignes = [\"nom,note\", \"Léa,15\", \"Tom,11\"]\nnotes = []\nfor ligne in csv.DictReader(lignes):\n    notes.append(int(ligne[\"note\"]))\nprint(sum(notes) / len(notes))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "13.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 138,
+      "narration": "Récap : `writer` écrit, `DictReader` lit, et tout arrive en texte. Dans le prochain épisode : manipuler les dates."
+    }
+  ],
+  "seo": {
+    "summary": "Les fichiers CSV en Python pour débutants, en français : écrire et lire un tableau.",
+    "points": [
+      "écrire des lignes",
+      "lire des lignes",
+      "utiliser les en-têtes",
+      "calculer une moyenne"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 32,
+    "label": "Fichiers",
+    "keyword": "csv",
+    "output": "nom,note",
+    "tagline": "Adieu la saisie !",
+    "pose": "cheer"
+  }
+}

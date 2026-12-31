@@ -1,0 +1,161 @@
+{
+  "id": "24-listes-de-dictionnaires",
+  "ready": true,
+  "title": "Listes de dictionnaires en Python",
+  "format": "169",
+  "durationSeconds": 145,
+  "hook": "Cent joueurs, cent scores : où les ranger ?",
+  "intro": {
+    "caption": "Un tableau avec for : c’est parti.",
+    "filename": "joueurs.py",
+    "code": "j = [{\"n\": \"Léa\"}]\nfor x in j:\n    print(x[\"n\"])",
+    "stdout": "Léa"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Deux listes à garder ensemble",
+      "start": 0,
+      "narration": "Une liste de noms et une liste de points : un seul décalage, et tout est faux.",
+      "steps": [
+        {
+          "id": "separes",
+          "code": "noms = [\"Léa\", \"Tom\"]\npoints = [12, 8]\nprint(noms[0], points[1])",
+          "expect": {
+            "stdout": "Léa 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fiches",
+      "title": "Une fiche par joueur",
+      "start": 21,
+      "narration": "On range chaque joueur dans un dictionnaire, et tous les dictionnaires dans une liste.",
+      "steps": [
+        {
+          "id": "fiches",
+          "edit": true,
+          "code": "joueurs = [\n    {\"nom\": \"Léa\", \"points\": 12},\n    {\"nom\": \"Tom\", \"points\": 8},\n]\nprint(joueurs[0])",
+          "expect": {
+            "stdout": "{'nom': 'Léa', 'points': 12}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parcourir",
+      "title": "Toutes les fiches",
+      "start": 39,
+      "narration": "Une boucle `for` donne une fiche à chaque tour.",
+      "steps": [
+        {
+          "id": "tous",
+          "edit": true,
+          "code": "joueurs = [\n    {\"nom\": \"Léa\", \"points\": 12},\n    {\"nom\": \"Tom\", \"points\": 8},\n]\nfor j in joueurs:\n    print(j[\"nom\"], j[\"points\"])",
+          "expect": {
+            "stdout": "Léa 12\nTom 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filtrer",
+      "title": "Filtrer",
+      "start": 53,
+      "narration": "Avec `if`, on ne garde que les fiches voulues.",
+      "steps": [
+        {
+          "id": "forts",
+          "edit": true,
+          "code": "joueurs = [\n    {\"nom\": \"Léa\", \"points\": 12},\n    {\"nom\": \"Tom\", \"points\": 8},\n]\nfor j in joueurs:\n    if j[\"points\"] > 10:\n        print(j[\"nom\"])",
+          "expect": {
+            "stdout": "Léa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Ajouter une fiche",
+      "start": 66,
+      "narration": "La méthode `append` ajoute une nouvelle fiche.",
+      "steps": [
+        {
+          "id": "nouveau",
+          "code": "joueurs = []\njoueurs.append({\"nom\": \"Zoé\", \"points\": 15})\nprint(len(joueurs))\nprint(joueurs[0][\"nom\"])",
+          "expect": {
+            "stdout": "1\nZoé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-cle",
+      "title": "Le piège : une clé mal écrite",
+      "start": 81,
+      "narration": "Le piège : une majuscule de trop dans la clé, et Python répond `KeyError`.",
+      "steps": [
+        {
+          "id": "faute",
+          "code": "joueur = {\"nom\": \"Léa\"}\nprint(joueur[\"Nom\"])",
+          "expect": {
+            "error": "KeyError: 'Nom'"
+          }
+        },
+        {
+          "id": "juste",
+          "edit": true,
+          "code": "joueur = {\"nom\": \"Léa\"}\nprint(joueur[\"nom\"])",
+          "expect": {
+            "stdout": "Léa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le meilleur",
+      "start": 97,
+      "narration": "À toi de jouer : affiche le nom du joueur qui a le plus de points. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "meilleur",
+          "code": "joueurs = [{\"nom\": \"Léa\", \"points\": 12},\n           {\"nom\": \"Tom\", \"points\": 18}]\nmeilleur = joueurs[0]\nfor j in joueurs:\n    if j[\"points\"] > meilleur[\"points\"]:\n        meilleur = j\nprint(meilleur[\"nom\"])",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Tom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 131,
+      "narration": "Récap : une liste de fiches, une boucle pour les lire, un `if` pour choisir. Dans le prochain épisode : numéroter avec `enumerate`."
+    }
+  ],
+  "seo": {
+    "summary": "Les listes de dictionnaires en Python pour débutants, en français : parcourir, filtrer et chercher.",
+    "points": [
+      "organiser des fiches",
+      "parcourir les fiches",
+      "filtrer avec if",
+      "trouver le meilleur"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 24,
+    "label": "Tableaux",
+    "keyword": "for",
+    "output": "Léa 12",
+    "tagline": "Tes premières données !",
+    "pose": "cheer"
+  }
+}

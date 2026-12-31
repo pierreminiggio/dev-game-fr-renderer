@@ -1,0 +1,159 @@
+{
+  "id": "29-valeurs-par-defaut",
+  "ready": true,
+  "title": "Paramètres par défaut et nommés en Python",
+  "format": "169",
+  "durationSeconds": 144,
+  "hook": "Une fonction qui devine ce que tu veux ?",
+  "intro": {
+    "caption": "Des valeurs dans def.",
+    "filename": "salut.py",
+    "code": "def salut(nom=\"toi\"):\n    print(\"Salut\", nom)\nsalut()",
+    "stdout": "Salut toi"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Toujours le même argument",
+      "start": 0,
+      "narration": "On répète la même valeur à chaque appel.",
+      "steps": [
+        {
+          "id": "repete",
+          "code": "def prix(total, taxe):\n    return total + total * taxe / 100\n\nprint(prix(100, 20))\nprint(prix(50, 20))",
+          "expect": {
+            "stdout": "120.0\n60.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defaut",
+      "title": "Une valeur par défaut",
+      "start": 23,
+      "narration": "Avec un signe égal dans `def`, le paramètre devient facultatif.",
+      "steps": [
+        {
+          "id": "facultatif",
+          "edit": true,
+          "code": "def prix(total, taxe=20):\n    return total + total * taxe / 100\n\nprint(prix(100))\nprint(prix(100, 5))",
+          "expect": {
+            "stdout": "120.0\n105.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nommes",
+      "title": "Nommer les arguments",
+      "start": 36,
+      "narration": "En nommant les arguments, l’ordre n’a plus d’importance.",
+      "steps": [
+        {
+          "id": "noms",
+          "code": "def carte(nom, ville):\n    print(nom, \"de\", ville)\n\ncarte(ville=\"Lyon\", nom=\"Léa\")",
+          "expect": {
+            "stdout": "Léa de Lyon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plusieurs",
+      "title": "Plusieurs options",
+      "start": 49,
+      "narration": "On ne précise que ce qu’on veut changer.",
+      "steps": [
+        {
+          "id": "options",
+          "code": "def ligne(signe=\"-\", taille=10):\n    print(signe * taille)\n\nligne()\nligne(taille=5)\nligne(\"=\", 8)",
+          "expect": {
+            "stdout": "----------\n-----\n========"
+          }
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "Déjà dans print",
+      "start": 64,
+      "narration": "La fonction `print` fait pareil, avec `sep` et `end`.",
+      "steps": [
+        {
+          "id": "sep",
+          "code": "print(\"a\", \"b\", \"c\", sep=\"-\")\nprint(\"Chargement\", end=\"...\")\nprint(\"fini\")",
+          "expect": {
+            "stdout": "a-b-c\nChargement...fini"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-liste",
+      "title": "Le piège : la liste par défaut",
+      "start": 77,
+      "narration": "Le piège : une liste par défaut est créée une seule fois, et garde les anciennes valeurs. Utilise `None` à la place.",
+      "steps": [
+        {
+          "id": "partagee",
+          "code": "def ajouter(x, sac=[]):\n    sac.append(x)\n    return sac\n\nprint(ajouter(\"clé\"))\nprint(ajouter(\"carte\"))",
+          "expect": {
+            "stdout": "['clé']\n['clé', 'carte']"
+          }
+        },
+        {
+          "id": "saine",
+          "edit": true,
+          "code": "def ajouter(x, sac=None):\n    if sac is None:\n        sac = []\n    sac.append(x)\n    return sac\n\nprint(ajouter(\"clé\"))\nprint(ajouter(\"carte\"))",
+          "expect": {
+            "stdout": "['clé']\n['carte']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : un cadre",
+      "start": 101,
+      "narration": "À toi de jouer : écris une fonction qui entoure un texte avec un signe, une étoile par défaut. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "cadre",
+          "code": "def cadre(texte, signe=\"*\"):\n    print(signe, texte, signe)\n\ncadre(\"Bravo\")\ncadre(\"Salut\", \"#\")",
+          "countdown": 3,
+          "expect": {
+            "stdout": "* Bravo *\n# Salut #"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 129,
+      "narration": "Récap : une valeur par défaut rend l’argument facultatif, et un nom libère l’ordre. Dans le prochain épisode : accepter autant d’arguments qu’on veut."
+    }
+  ],
+  "seo": {
+    "summary": "Les paramètres par défaut et nommés en Python pour débutants, en français.",
+    "points": [
+      "donner une valeur par défaut",
+      "nommer les arguments",
+      "ordonner les paramètres",
+      "éviter la liste partagée"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 29,
+    "label": "Fonctions",
+    "keyword": "def",
+    "output": "Salut toi",
+    "tagline": "Moins à écrire !",
+    "pose": "wave"
+  }
+}

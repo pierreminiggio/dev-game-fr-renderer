@@ -115,3 +115,8 @@ test('min, max and round are English built-ins', () => {
   assert.equal(say('min'), '<min>');
   assert.equal(say('round'), '<round>');
 });
+
+test('a special method like __init__ is said as its English name, without the underscores', () => {
+  assert.deepEqual(speakCode('__init__'), [{ text: 'init', lang: 'en' }]);
+  assert.deepEqual(speakCode('__str__'), [{ text: 'str', lang: 'en' }]);
+});

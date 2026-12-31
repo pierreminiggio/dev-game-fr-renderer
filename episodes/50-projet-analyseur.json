@@ -1,0 +1,187 @@
+{
+  "id": "50-projet-analyseur",
+  "ready": true,
+  "title": "Projet Python : analyser un texte et créer un rapport",
+  "format": "169",
+  "terms": [
+    "Counter",
+    "html"
+  ],
+  "durationSeconds": 179,
+  "hook": "Que dit vraiment ton texte ?",
+  "intro": {
+    "caption": "Analyser avec Counter.",
+    "filename": "analyse.py",
+    "code": "import collections as c\nprint(c.Counter(\"oh\"))",
+    "stdout": "Counter({'o': 1, 'h': 1})"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre outil lit un texte, trouve les mots les plus utilisés, et crée une page de rapport.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "print(\"chat : 3 fois\")",
+          "expect": {
+            "stdout": "chat : 3 fois"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lire",
+      "title": "Lire le texte",
+      "start": 19,
+      "narration": "On écrit d’abord un petit fichier d’essai, puis on le relit.",
+      "steps": [
+        {
+          "id": "fichier",
+          "code": "from pathlib import Path\nPath(\"t.txt\").write_text(\"Le chat. Le chien !\")\nprint(Path(\"t.txt\").read_text())",
+          "expect": {
+            "stdout": "Le chat. Le chien !"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nettoyer",
+      "title": "Garder les mots",
+      "start": 34,
+      "narration": "Le module `re` garde seulement les mots, et `lower` enlève les majuscules.",
+      "steps": [
+        {
+          "id": "mots",
+          "code": "import re\ntexte = \"Le chat. Le chien !\"\nprint(re.findall(r\"\\w+\", texte.lower()))",
+          "expect": {
+            "stdout": "['le', 'chat', 'le', 'chien']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compter",
+      "title": "Compter",
+      "start": 47,
+      "narration": "On confie la liste à `Counter`.",
+      "steps": [
+        {
+          "id": "top",
+          "edit": true,
+          "code": "import re\nfrom collections import Counter\ntexte = \"Le chat. Le chien !\"\nmots = re.findall(r\"\\w+\", texte.lower())\nprint(Counter(mots).most_common(2))",
+          "expect": {
+            "stdout": "[('le', 2), ('chat', 1)]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-courts",
+      "title": "Le piège : les petits mots",
+      "start": 62,
+      "narration": "Le piège : les petits mots comme le ou et prennent toute la place. On garde ceux d’au moins trois lettres.",
+      "steps": [
+        {
+          "id": "tous",
+          "code": "mots = [\"le\", \"chat\", \"le\", \"et\"]\nprint(mots)",
+          "expect": {
+            "stdout": "['le', 'chat', 'le', 'et']"
+          }
+        },
+        {
+          "id": "longs",
+          "edit": true,
+          "code": "mots = [\"le\", \"chat\", \"le\", \"et\"]\nprint([m for m in mots if len(m) >= 3])",
+          "expect": {
+            "stdout": "['chat']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 80,
+      "narration": "Voici le programme complet, à enregistrer sous le nom analyse.py. Donne-lui un fichier texte, et ouvre ensuite rapport.html.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "a.txt"
+          ],
+          "filename": "analyse.py",
+          "code": "import re\nfrom collections import Counter\nfrom pathlib import Path\nPath(\"a.txt\").write_text(\"Chat, chien, chat !\")\nnom = input(\"Fichier ? \")\ntexte = Path(nom).read_text(encoding=\"utf-8\")\nmots = re.findall(r\"\\w+\", texte.lower())\ntop = Counter(m for m in mots if len(m) > 2)\nlignes = \"\"\nfor mot, n in top.most_common(5):\n    lignes += f\"<li>{mot} : {n}</li>\"\n    print(mot, n)\npage = f\"<h1>{len(mots)} mots</h1><ol>{lignes}</ol>\"\nPath(\"rapport.html\").write_text(page, encoding=\"utf-8\")\nprint(\"Rapport créé\")",
+          "expect": {
+            "stdout": "Fichier ? a.txt\nchat 2\nchien 1\nRapport créé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "essai",
+      "title": "Avec ton texte",
+      "start": 126,
+      "narration": "Pour voir plus de mots, change seulement le nombre. Et pour ton propre texte, enlève la ligne qui crée a.txt, puis donne le nom de ton fichier.",
+      "steps": [
+        {
+          "id": "dix",
+          "edit": true,
+          "stdin": [
+            "a.txt"
+          ],
+          "filename": "analyse.py",
+          "code": "import re\nfrom collections import Counter\nfrom pathlib import Path\nPath(\"a.txt\").write_text(\"Chat, chien, chat !\")\nnom = input(\"Fichier ? \")\ntexte = Path(nom).read_text(encoding=\"utf-8\")\nmots = re.findall(r\"\\w+\", texte.lower())\ntop = Counter(m for m in mots if len(m) > 2)\nlignes = \"\"\nfor mot, n in top.most_common(10):\n    lignes += f\"<li>{mot} : {n}</li>\"\n    print(mot, n)\npage = f\"<h1>{len(mots)} mots</h1><ol>{lignes}</ol>\"\nPath(\"rapport.html\").write_text(page, encoding=\"utf-8\")\nprint(\"Rapport créé\")",
+          "expect": {
+            "stdout": "Fichier ? a.txt\nchat 2\nchien 1\nRapport créé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le mot le plus long",
+      "start": 141,
+      "narration": "À toi de jouer : affiche le mot le plus long de la phrase. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "long",
+          "code": "phrase = \"le petit chaton joue\"\nprint(max(phrase.split(), key=len))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "chaton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 164,
+      "narration": "Récap : lire, nettoyer, compter, publier, et ton texte n’a plus de secrets. Dans le prochain épisode : une vraie base de données avec `sqlite3`."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : un analyseur de texte qui crée un rapport web.",
+    "points": [
+      "lire un fichier texte",
+      "nettoyer les mots",
+      "compter avec Counter",
+      "générer un rapport HTML"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 50,
+    "label": "Projet",
+    "keyword": "Counter",
+    "output": "<h1>42 mots",
+    "tagline": "Ton rapport web !",
+    "pose": "cheer"
+  }
+}

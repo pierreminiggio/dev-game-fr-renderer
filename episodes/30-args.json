@@ -1,0 +1,162 @@
+{
+  "id": "30-args",
+  "ready": true,
+  "title": "args et kwargs en Python",
+  "format": "169",
+  "terms": [
+    "args",
+    "kwargs"
+  ],
+  "durationSeconds": 132,
+  "hook": "Deux nombres ? Dix ? La même fonction.",
+  "intro": {
+    "caption": "L’étoile et args.",
+    "filename": "somme.py",
+    "code": "def f(*args):\n    print(sum(args))\nf(1, 2, 3, 4)",
+    "stdout": "10"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Un nombre fixe",
+      "start": 0,
+      "narration": "Cette fonction additionne deux nombres. Avec trois, elle refuse : `TypeError`.",
+      "steps": [
+        {
+          "id": "deux",
+          "code": "def somme(a, b):\n    return a + b\n\nprint(somme(1, 2, 3))",
+          "expect": {
+            "error": "TypeError: somme() takes 2 positional arguments but 3 were given"
+          }
+        }
+      ]
+    },
+    {
+      "id": "etoile",
+      "title": "Une étoile : args",
+      "start": 20,
+      "narration": "Une étoile devant le paramètre range toutes les valeurs dans un tuple. On l’appelle souvent `args`.",
+      "steps": [
+        {
+          "id": "tout",
+          "edit": true,
+          "code": "def somme(*args):\n    return sum(args)\n\nprint(somme(1, 2, 3))\nprint(somme(5, 5, 5, 5))",
+          "expect": {
+            "stdout": "6\n20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuple",
+      "title": "C’est un tuple",
+      "start": 33,
+      "narration": "On peut le compter et le parcourir.",
+      "steps": [
+        {
+          "id": "voir",
+          "code": "def voir(*args):\n    print(len(args), \"valeurs\")\n    for a in args:\n        print(a)\n\nvoir(\"x\", \"y\")",
+          "expect": {
+            "stdout": "2 valeurs\nx\ny"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kwargs",
+      "title": "Deux étoiles : kwargs",
+      "start": 48,
+      "narration": "Avec deux étoiles, les arguments nommés arrivent dans un dictionnaire.",
+      "steps": [
+        {
+          "id": "fiche",
+          "code": "def fiche(**kwargs):\n    for cle, valeur in kwargs.items():\n        print(cle, \":\", valeur)\n\nfiche(nom=\"Léa\", age=20)",
+          "expect": {
+            "stdout": "nom : Léa\nage : 20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "derouler",
+      "title": "Dérouler une liste",
+      "start": 64,
+      "narration": "L’étoile sert aussi à l’appel : elle déroule une liste en arguments.",
+      "steps": [
+        {
+          "id": "liste",
+          "code": "notes = [12, 15, 9]\nprint(*notes)\nprint(*notes, sep=\" puis \")",
+          "expect": {
+            "stdout": "12 15 9\n12 puis 15 puis 9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-oubli",
+      "title": "Le piège : la liste entière",
+      "start": 77,
+      "narration": "Le piège : sans l’étoile à l’appel, la liste compte pour une seule valeur, et `sum` échoue.",
+      "steps": [
+        {
+          "id": "entiere",
+          "code": "def somme(*args):\n    return sum(args)\n\nprint(somme([1, 2]))",
+          "expect": {
+            "error": "TypeError: unsupported operand type(s) for +: 'int' and 'list'"
+          }
+        },
+        {
+          "id": "deroulee",
+          "edit": true,
+          "code": "def somme(*args):\n    return sum(args)\n\nprint(somme(*[1, 2]))",
+          "expect": {
+            "stdout": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le maximum",
+      "start": 94,
+      "narration": "À toi de jouer : écris une fonction qui reçoit des scores et affiche le meilleur. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "record",
+          "code": "def record(*scores):\n    print(\"Record :\", max(scores))\n\nrecord(12, 40, 8)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Record : 40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 119,
+      "narration": "Récap : une étoile pour les valeurs, deux pour les noms. Dans le prochain épisode, un projet : suivre tes dépenses."
+    }
+  ],
+  "seo": {
+    "summary": "args et kwargs en Python pour débutants, en français : des fonctions qui acceptent tout.",
+    "points": [
+      "recevoir plusieurs valeurs avec une étoile",
+      "recevoir des noms avec deux étoiles",
+      "dérouler une liste"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 30,
+    "label": "Fonctions",
+    "keyword": "args",
+    "output": "10",
+    "tagline": "Sans limite !",
+    "pose": "cheer"
+  }
+}

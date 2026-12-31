@@ -98,7 +98,11 @@ For **every** change, deliver:
   and `filename`, `code`, `stdout`, optional `stdin` for the monitor: at most 4 lines of 28 characters). `npm run verify`
   runs that code too. Each snippet runs in its own empty folder, so file examples must create the files they read.
 - In 16:9, a step too tall to stack is shown with code and output side by side (`needsSideBySide`, computed from the
-  stylesheet's line heights: update both together). Keep a program within 10 lines and its output within 14.
+  stylesheet's line heights: update both together). Keep an ordinary program within 10 lines and its output within 14.
+  A project's complete program may have up to 16 lines of 56 characters: it is shown in a smaller font (`dense`).
+- Every few episodes is a project (`NN-projet-…`). It ends with a chapter `complet` showing a program the viewer can
+  keep and really use (its own file name, inputs and outputs, or a file or web page it produces). Say which
+  demonstration lines to remove for real use.
 - Narration is always spoken before it is acted upon: a step with `countdown` waits for the end of the chapter's narration,
   then counts down on screen (a beep per number) before the answer is typed.
 - The video must stay **deterministic**: the frame for a time `t` depends only on `t`

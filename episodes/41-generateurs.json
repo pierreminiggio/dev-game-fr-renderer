@@ -1,0 +1,162 @@
+{
+  "id": "41-generateurs",
+  "ready": true,
+  "title": "Les générateurs Python avec yield",
+  "format": "169",
+  "terms": [
+    "yield"
+  ],
+  "durationSeconds": 144,
+  "hook": "Un million de valeurs, sans remplir la mémoire.",
+  "intro": {
+    "caption": "Les valeurs avec yield.",
+    "filename": "suite.py",
+    "code": "def f():\n    yield 1\n    yield 2\nprint(list(f()))",
+    "stdout": "[1, 2]"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Tout d’un coup",
+      "start": 0,
+      "narration": "Cette fonction construit toute la liste avant de répondre. Avec un million de valeurs, c’est lourd.",
+      "steps": [
+        {
+          "id": "liste",
+          "code": "def carres(n):\n    res = []\n    for i in range(n):\n        res.append(i * i)\n    return res\n\nprint(carres(4))",
+          "expect": {
+            "stdout": "[0, 1, 4, 9]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yield",
+      "title": "Une par une : yield",
+      "start": 24,
+      "narration": "Avec `yield`, la fonction donne une valeur, fait une pause, puis reprend au tour suivant.",
+      "steps": [
+        {
+          "id": "paresse",
+          "edit": true,
+          "code": "def carres(n):\n    for i in range(n):\n        yield i * i\n\nfor c in carres(4):\n    print(c)",
+          "expect": {
+            "stdout": "0\n1\n4\n9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "La suivante : next",
+      "start": 40,
+      "narration": "La fonction `next` demande la valeur suivante, à la demande.",
+      "steps": [
+        {
+          "id": "suivant",
+          "code": "def feux():\n    yield \"rouge\"\n    yield \"vert\"\n\nf = feux()\nprint(next(f))\nprint(next(f))",
+          "expect": {
+            "stdout": "rouge\nvert"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infini",
+      "title": "Sans fin, sans danger",
+      "start": 54,
+      "narration": "Un générateur peut ne jamais s’arrêter : on prend ce qu’on veut, puis `break`.",
+      "steps": [
+        {
+          "id": "pairs",
+          "code": "def pairs():\n    n = 0\n    while True:\n        yield n\n        n += 2\n\nfor p in pairs():\n    if p > 6:\n        break\n    print(p)",
+          "expect": {
+            "stdout": "0\n2\n4\n6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "somme",
+      "title": "Une écriture courte",
+      "start": 72,
+      "narration": "Entre parenthèses, une compréhension devient un générateur, parfait pour `sum`.",
+      "steps": [
+        {
+          "id": "total",
+          "code": "print(sum(i * i for i in range(1000)))",
+          "expect": {
+            "stdout": "332833500"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-fini",
+      "title": "Le piège : une seule fois",
+      "start": 85,
+      "narration": "Le piège : un générateur ne se lit qu’une fois. La deuxième lecture est vide.",
+      "steps": [
+        {
+          "id": "deux-fois",
+          "code": "g = (i for i in range(3))\nprint(list(g))\nprint(list(g))",
+          "expect": {
+            "stdout": "[0, 1, 2]\n[]"
+          }
+        },
+        {
+          "id": "liste-garde",
+          "edit": true,
+          "code": "g = list(range(3))\nprint(g)\nprint(g)",
+          "expect": {
+            "stdout": "[0, 1, 2]\n[0, 1, 2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le compte à rebours",
+      "start": 105,
+      "narration": "À toi de jouer : écris un générateur qui compte de trois à un. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "rebours",
+          "code": "def rebours(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in rebours(3):\n    print(x)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "3\n2\n1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 131,
+      "narration": "Récap : `yield` donne les valeurs une par une, et `next` demande la suivante. Dans le prochain épisode : les décorateurs."
+    }
+  ],
+  "seo": {
+    "summary": "Les générateurs et yield en Python pour débutants, en français.",
+    "points": [
+      "écrire un générateur",
+      "demander la valeur suivante",
+      "générer sans fin",
+      "économiser la mémoire"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 41,
+    "label": "Avancé",
+    "keyword": "yield",
+    "output": "1, 2, 3…",
+    "tagline": "Une à la fois !",
+    "pose": "wave"
+  }
+}

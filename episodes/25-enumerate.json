@@ -1,0 +1,162 @@
+{
+  "id": "25-enumerate",
+  "ready": true,
+  "title": "enumerate en Python : numéroter une liste",
+  "format": "169",
+  "terms": [
+    "enumerate"
+  ],
+  "durationSeconds": 142,
+  "hook": "Tu comptes encore à la main dans tes boucles ?",
+  "intro": {
+    "caption": "La fonction enumerate.",
+    "filename": "num.py",
+    "code": "l = [\"a\", \"b\"]\nfor i, x in enumerate(l):\n    print(i, x)",
+    "stdout": "0 a\n1 b"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Le compteur à la main",
+      "start": 0,
+      "narration": "Pour numéroter des courses, on ajoute un compteur, et on oublie souvent de l’augmenter.",
+      "steps": [
+        {
+          "id": "main",
+          "code": "courses = [\"pain\", \"lait\", \"riz\"]\nn = 0\nfor article in courses:\n    print(n, article)\n    n = n + 1",
+          "expect": {
+            "stdout": "0 pain\n1 lait\n2 riz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "enumerate",
+      "title": "enumerate",
+      "start": 24,
+      "narration": "La fonction `enumerate` donne à chaque tour le numéro et la valeur.",
+      "steps": [
+        {
+          "id": "auto",
+          "edit": true,
+          "code": "courses = [\"pain\", \"lait\", \"riz\"]\nfor n, article in enumerate(courses):\n    print(n, article)",
+          "expect": {
+            "stdout": "0 pain\n1 lait\n2 riz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "depart",
+      "title": "Commencer à un",
+      "start": 37,
+      "narration": "Un deuxième argument choisit le premier numéro.",
+      "steps": [
+        {
+          "id": "un",
+          "edit": true,
+          "code": "courses = [\"pain\", \"lait\", \"riz\"]\nfor n, article in enumerate(courses, 1):\n    print(f\"{n}. {article}\")",
+          "expect": {
+            "stdout": "1. pain\n2. lait\n3. riz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modifier",
+      "title": "Modifier la liste",
+      "start": 50,
+      "narration": "Avec le numéro, on peut remplacer chaque valeur dans la liste.",
+      "steps": [
+        {
+          "id": "maj",
+          "code": "noms = [\"léa\", \"tom\"]\nfor i, nom in enumerate(noms):\n    noms[i] = nom.title()\nprint(noms)",
+          "expect": {
+            "stdout": "['Léa', 'Tom']"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chercher",
+      "title": "Trouver une position",
+      "start": 64,
+      "narration": "On peut aussi chercher la position d’une valeur.",
+      "steps": [
+        {
+          "id": "position",
+          "code": "couleurs = [\"rouge\", \"vert\", \"bleu\"]\nfor i, couleur in enumerate(couleurs):\n    if couleur == \"bleu\":\n        print(\"Position\", i)",
+          "expect": {
+            "stdout": "Position 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-deux",
+      "title": "Le piège : oublier une variable",
+      "start": 81,
+      "narration": "Le piège : avec une seule variable, tu reçois le numéro et la valeur ensemble, entre parenthèses.",
+      "steps": [
+        {
+          "id": "seule",
+          "code": "for element in enumerate([\"a\", \"b\"]):\n    print(element)",
+          "expect": {
+            "stdout": "(0, 'a')\n(1, 'b')"
+          }
+        },
+        {
+          "id": "deux",
+          "edit": true,
+          "code": "for i, lettre in enumerate([\"a\", \"b\"]):\n    print(i, lettre)",
+          "expect": {
+            "stdout": "0 a\n1 b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le podium",
+      "start": 100,
+      "narration": "À toi de jouer : affiche le classement de ces trois joueurs, numéroté à partir de un. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "podium",
+          "code": "podium = [\"Zoé\", \"Léa\", \"Tom\"]\nfor place, nom in enumerate(podium, 1):\n    print(place, nom)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "1 Zoé\n2 Léa\n3 Tom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 127,
+      "narration": "Récap : `enumerate` donne le numéro et la valeur, et peut commencer où tu veux. Dans le prochain épisode : parcourir deux listes avec `zip`."
+    }
+  ],
+  "seo": {
+    "summary": "enumerate en Python pour débutants, en français : numéroter une liste sans compteur manuel.",
+    "points": [
+      "obtenir le numéro et la valeur",
+      "commencer à un",
+      "modifier une liste par position"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 25,
+    "label": "Boucles",
+    "keyword": "enumerate",
+    "output": "1. pain",
+    "tagline": "Le compteur gratuit !",
+    "pose": "wave"
+  }
+}

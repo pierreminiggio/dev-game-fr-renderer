@@ -1,0 +1,188 @@
+{
+  "id": "45-projet-rangeur",
+  "ready": true,
+  "title": "Projet Python : ranger ses fichiers automatiquement",
+  "format": "169",
+  "terms": [
+    "pathlib",
+    "Path"
+  ],
+  "durationSeconds": 194,
+  "hook": "Ton dossier de téléchargements est un chaos ?",
+  "intro": {
+    "caption": "Un robot avec Path.",
+    "filename": "ranger.py",
+    "code": "from pathlib import Path\np = Path(\"photo.jpg\")\nprint(p.suffix)",
+    "stdout": ".jpg"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre robot crée un dossier par type de fichier, et y déplace chaque fichier.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "print(\"photo.jpg -> jpg/photo.jpg\")",
+          "expect": {
+            "stdout": "photo.jpg -> jpg/photo.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parcourir",
+      "title": "Parcourir le dossier",
+      "start": 19,
+      "narration": "La méthode `iterdir` donne tout le contenu d’un dossier.",
+      "steps": [
+        {
+          "id": "voir",
+          "code": "from pathlib import Path\nPath(\"a.jpg\").touch()\nPath(\"b.pdf\").touch()\nfor f in sorted(Path(\".\").iterdir()):\n    print(f.name, f.suffix)",
+          "expect": {
+            "stdout": "a.jpg .jpg\nb.pdf .pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cible",
+      "title": "Choisir la cible",
+      "start": 36,
+      "narration": "L’extension, sans le point, devient le nom du dossier.",
+      "steps": [
+        {
+          "id": "nom",
+          "code": "from pathlib import Path\nf = Path(\"a.jpg\")\ncible = Path(f.suffix[1:]) / f.name\nprint(cible.as_posix())",
+          "expect": {
+            "stdout": "jpg/a.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deplacer",
+      "title": "Déplacer",
+      "start": 51,
+      "narration": "La méthode `rename` déplace le fichier vers son nouveau chemin.",
+      "steps": [
+        {
+          "id": "bouge",
+          "code": "from pathlib import Path\nf = Path(\"a.jpg\")\nf.touch()\nPath(\"jpg\").mkdir()\nf.rename(Path(\"jpg\") / f.name)\nprint(Path(\"jpg/a.jpg\").exists())",
+          "expect": {
+            "stdout": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-sans",
+      "title": "Le piège : sans extension",
+      "start": 68,
+      "narration": "Le piège : un fichier sans extension donne un nom de dossier vide. On le range dans autres.",
+      "steps": [
+        {
+          "id": "vide",
+          "code": "from pathlib import Path\nprint(repr(Path(\"LISEZMOI\").suffix[1:]))",
+          "expect": {
+            "stdout": "''"
+          }
+        },
+        {
+          "id": "autres",
+          "edit": true,
+          "code": "from pathlib import Path\nprint(Path(\"LISEZMOI\").suffix[1:] or \"autres\")",
+          "expect": {
+            "stdout": "autres"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 87,
+      "narration": "Voici le programme complet, à enregistrer sous le nom ranger.py. Il montre d’abord le plan, puis demande avant de déplacer.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "essai",
+            "o"
+          ],
+          "filename": "ranger.py",
+          "code": "from pathlib import Path\nfor n in [\"a.jpg\", \"b.pdf\", \"c\"]:  # essai\n    Path(\"essai\", n).parent.mkdir(exist_ok=True)\n    Path(\"essai\", n).touch()\ndossier = Path(input(\"Dossier ? \"))\nplan = {}\nfor f in sorted(dossier.iterdir()):\n    if f.is_file():\n        plan[f] = dossier / (f.suffix[1:] or \"autres\")\n        print(f.name, \"->\", plan[f].name)\nif input(\"Ranger ? (o/n) \") == \"o\":\n    for f, cible in plan.items():\n        cible.mkdir(exist_ok=True)\n        f.rename(cible / f.name)\n    print(len(plan), \"fichiers rangés\")",
+          "expect": {
+            "stdout": "Dossier ? essai\na.jpg -> jpg\nb.pdf -> pdf\nc -> autres\nRanger ? (o/n) o\n3 fichiers rangés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "essai",
+      "title": "Avant de l’utiliser",
+      "start": 135,
+      "narration": "Les trois premières lignes créent un dossier d’essai : enlève-les, puis donne le chemin de ton vrai dossier. Essaie d’abord sur une copie.",
+      "steps": [
+        {
+          "id": "reel",
+          "edit": true,
+          "stdin": [
+            ".",
+            "n"
+          ],
+          "filename": "ranger.py",
+          "code": "from pathlib import Path\ndossier = Path(input(\"Dossier ? \"))\nplan = {}\nfor f in sorted(dossier.iterdir()):\n    if f.is_file():\n        plan[f] = dossier / (f.suffix[1:] or \"autres\")\n        print(f.name, \"->\", plan[f].name)\nif input(\"Ranger ? (o/n) \") == \"o\":\n    for f, cible in plan.items():\n        cible.mkdir(exist_ok=True)\n        f.rename(cible / f.name)\n    print(len(plan), \"fichiers rangés\")",
+          "expect": {
+            "stdout": "Dossier ? .\nRanger ? (o/n) n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : compter par type",
+      "start": 150,
+      "narration": "À toi de jouer : compte combien de fichiers il y a pour chaque extension. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "types",
+          "code": "noms = [\"a.jpg\", \"b.pdf\", \"c.jpg\"]\ntotaux = {}\nfor n in noms:\n    ext = n.split(\".\")[-1]\n    totaux[ext] = totaux.get(ext, 0) + 1\nprint(totaux)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "{'jpg': 2, 'pdf': 1}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 180,
+      "narration": "Récap : parcourir, choisir, demander, déplacer, et le ménage se fait tout seul. Dans le prochain épisode : les expressions régulières."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : un programme qui classe les fichiers d’un dossier par type.",
+    "points": [
+      "parcourir un dossier",
+      "lire les extensions",
+      "déplacer des fichiers",
+      "simuler avant d’agir"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 45,
+    "label": "Projet",
+    "keyword": "Path",
+    "output": "3 rangés",
+    "tagline": "Le ménage tout seul !",
+    "pose": "wave"
+  }
+}

@@ -31,7 +31,7 @@ test('no step of any episode is too tall even side by side', () => {
   const dir = new URL('../episodes/', import.meta.url);
   for (const file of readdirSync(dir)) {
     const tl = buildTimeline(JSON.parse(readFileSync(new URL(file, dir), 'utf8')));
-    for (const s of tl.steps) assert.ok(s.code.split('\n').length <= 10 && s.lines.length <= 14, `${file} ${s.id}`);
+    for (const s of tl.steps) assert.ok(s.code.split('\n').length <= 16 && s.lines.length <= 14, `${file} ${s.id}`);
   }
 });
 
@@ -52,7 +52,20 @@ test('the longest line of a side-by-side program fits in that width', () => {
   const dir = new URL('../episodes/', import.meta.url);
   for (const file of readdirSync(dir)) {
     for (const s of buildTimeline(JSON.parse(readFileSync(new URL(file, dir), 'utf8'))).steps.filter((x) => x.split)) {
-      for (const line of `${s.code}\n${s.base ?? ''}`.split('\n')) assert.ok(line.length <= 40, `${file} ${s.id}: ${line}`);
+      for (const line of `${s.code}\n${s.base ?? ''}`.split('\n')) assert.ok(line.length <= (s.dense ? 56 : 40), `${file} ${s.id}: ${line}`);
     }
   }
+});
+
+// A project ends on a program one can really use: more than 10 lines, in a smaller font.
+test('a program of more than 10 lines is shown smaller and side by side', () => {
+  const frame = (codeLines) => computeEpisodeFrame(timeline(codeLines, 2), 90).code;
+  assert.equal(frame(10).dense, false);
+  assert.deepEqual([frame(14).dense, frame(14).split], [true, true]);
+  assert.match(page, /#code-scene\.dense #code \{[^}]*font-size: 2\.\dvmin/);
+  assert.match(main, /classList\.toggle\('dense', frame\.code\.dense\)/);
+});
+
+test('a long output line, such as an error message, wraps instead of being cut', () => {
+  assert.match(page, /#out \{[^}]*white-space: pre-wrap/);
 });

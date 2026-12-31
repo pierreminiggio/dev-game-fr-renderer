@@ -1,0 +1,179 @@
+{
+  "id": "23-projet-mots-de-passe",
+  "ready": true,
+  "title": "Projet Python : un générateur de mots de passe",
+  "format": "169",
+  "terms": [
+    "choice"
+  ],
+  "durationSeconds": 179,
+  "hook": "Ton mot de passe, c’est ton chat ? Changeons ça.",
+  "intro": {
+    "caption": "Un mot de passe avec choice.",
+    "filename": "mdp.py",
+    "code": "import random\nrandom.seed(1)\nprint(random.choice(\"abc\"))",
+    "stdout": "a"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre outil demande une longueur, fabrique un mot de passe, et le garde dans un fichier.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "longueur = 8\nprint(\"Mot de passe de\", longueur, \"signes\")",
+          "expect": {
+            "stdout": "Mot de passe de 8 signes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alphabet",
+      "title": "Les caractères : string",
+      "start": 20,
+      "narration": "Le module `string` fournit toutes les lettres et tous les chiffres, déjà prêts.",
+      "steps": [
+        {
+          "id": "lettres",
+          "code": "import string\nprint(string.ascii_lowercase)\nprint(string.digits)",
+          "expect": {
+            "stdout": "abcdefghijklmnopqrstuvwxyz\n0123456789"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tirage",
+      "title": "Tirer un signe",
+      "start": 33,
+      "narration": "On colle les lettres, les chiffres et quelques symboles, puis `choice` en prend un.",
+      "steps": [
+        {
+          "id": "signe",
+          "edit": true,
+          "code": "import random\nimport string\nrandom.seed(7)\nsignes = string.ascii_letters + string.digits + \"!?#\"\nprint(random.choice(signes))",
+          "expect": {
+            "stdout": "P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boucle",
+      "title": "Plusieurs signes",
+      "start": 51,
+      "narration": "Une boucle tire un signe à chaque tour, et l’ajoute au mot de passe.",
+      "steps": [
+        {
+          "id": "mot",
+          "edit": true,
+          "code": "import random\nimport string\nrandom.seed(7)\nsignes = string.ascii_letters + string.digits + \"!?#\"\nmdp = \"\"\nfor i in range(12):\n    mdp = mdp + random.choice(signes)\nprint(mdp)",
+          "expect": {
+            "stdout": "PtYgjmUh#Bel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-court",
+      "title": "Le piège : trop court",
+      "start": 64,
+      "narration": "Le piège : la réponse de `input` est du texte, et un mot de passe de 4 signes se devine vite. On convertit, puis on impose un minimum.",
+      "steps": [
+        {
+          "id": "court",
+          "stdin": [
+            "4"
+          ],
+          "code": "longueur = int(input(\"Longueur ? \"))\nif longueur < 12:\n    longueur = 12\nprint(\"Longueur :\", longueur)",
+          "expect": {
+            "stdout": "Longueur ? 4\nLongueur : 12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 80,
+      "narration": "Voici le programme complet. Enregistre-le sous le nom mdp.py, puis lance-le : et chaque mot de passe est ajouté au fichier mdp.txt. La ligne `seed` sert à la démonstration : enlève-la chez toi.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "jeu",
+            "14"
+          ],
+          "filename": "mdp.py",
+          "code": "import random\nimport string\n\nrandom.seed(9)  # à enlever chez toi\nsignes = string.ascii_letters + string.digits + \"!?#\"\nsite = input(\"Pour quel site ? \")\nlongueur = max(12, int(input(\"Longueur ? \")))\nmdp = \"\"\nfor i in range(longueur):\n    mdp = mdp + random.choice(signes)\nprint(site, \":\", mdp)\nwith open(\"mdp.txt\", \"a\") as f:\n    f.write(f\"{site} : {mdp}\\n\")\nprint(\"Sauvegardé\")",
+          "expect": {
+            "stdout": "Pour quel site ? jeu\nLongueur ? 14\njeu : 7VIrxaR#7kQfWv\nSauvegardé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "title": "Pour de vrais secrets",
+      "start": 117,
+      "narration": "Pour un mot de passe que tu vas vraiment utiliser, remplace `random` par le module `secrets`, fait pour la sécurité.",
+      "steps": [
+        {
+          "id": "sur",
+          "filename": "mdp.py",
+          "code": "import secrets\nimport string\nsignes = string.ascii_letters + string.digits\nmdp = \"\"\nfor i in range(16):\n    mdp = mdp + secrets.choice(signes)\nprint(len(mdp), \"signes sûrs\")",
+          "expect": {
+            "stdout": "16 signes sûrs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : un code à chiffres",
+      "start": 137,
+      "narration": "À toi de jouer : fabrique un code de six chiffres avec `secrets`, et affiche sa longueur. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "code",
+          "code": "import secrets\ncode = \"\"\nfor i in range(6):\n    code = code + secrets.choice(\"0123456789\")\nprint(len(code))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 165,
+      "narration": "Récap : un alphabet, un tirage, une boucle et un fichier, et tu as un vrai outil. Dans le prochain épisode : les listes de dictionnaires."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : un vrai générateur de mots de passe dans un fichier que tu peux garder.",
+    "points": [
+      "utiliser le module string",
+      "tirer des caractères au hasard",
+      "demander la longueur",
+      "sauvegarder le résultat"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 23,
+    "label": "Projet",
+    "keyword": "choice",
+    "output": "k9!Qx2",
+    "tagline": "Ton coffre-fort maison !",
+    "pose": "wave"
+  }
+}

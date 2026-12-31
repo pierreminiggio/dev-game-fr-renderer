@@ -45,3 +45,11 @@ test('the f of an f-string is coloured with its string, a word ending in f is no
   assert.deepEqual(tokenizePython('f"a"'), [{ type: 'string', text: 'f"a"' }]);
   assert.deepEqual(tokenizePython('if"a"').map((t) => t.type), ['keyword', 'string']);
 });
+
+test('a string over several lines is one string, even while it is being typed', () => {
+  for (const code of ['page = f"""<p a="1">\nfin</p>"""', 'page = """<p a="1">\nfi']) {
+    const strings = tokenizePython(code).filter((t) => t.type === 'string');
+    assert.equal(strings.length, 1, code);
+    assert.ok(strings[0].text.includes('\n'));
+  }
+});

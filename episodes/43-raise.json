@@ -1,0 +1,164 @@
+{
+  "id": "43-raise",
+  "ready": true,
+  "title": "raise : déclencher des erreurs en Python",
+  "format": "169",
+  "terms": [
+    "raise",
+    "ValueError"
+  ],
+  "durationSeconds": 139,
+  "hook": "Parfois, ton programme doit dire non.",
+  "intro": {
+    "caption": "Dire non avec raise.",
+    "filename": "age.py",
+    "code": "try:\n    raise ValueError\nexcept ValueError:\n    print(\"Stop\")",
+    "stdout": "Stop"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Une valeur absurde",
+      "start": 0,
+      "narration": "Un âge négatif est accepté sans broncher.",
+      "steps": [
+        {
+          "id": "absurde",
+          "code": "def naissance(age):\n    return 2027 - age\n\nprint(naissance(-5))",
+          "expect": {
+            "stdout": "2032"
+          }
+        }
+      ]
+    },
+    {
+      "id": "raise",
+      "title": "Refuser : raise",
+      "start": 20,
+      "narration": "Avec `raise`, on déclenche une erreur avec son propre message.",
+      "steps": [
+        {
+          "id": "refus",
+          "edit": true,
+          "code": "def naissance(age):\n    if age < 0:\n        raise ValueError(\"Âge négatif\")\n    return 2027 - age\n\nnaissance(-5)",
+          "expect": {
+            "error": "ValueError: Âge négatif"
+          }
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "title": "Lire le message",
+      "start": 34,
+      "narration": "Le mot `as` récupère le message dans le bloc `except`.",
+      "steps": [
+        {
+          "id": "attrape",
+          "edit": true,
+          "code": "def naissance(age):\n    if age < 0:\n        raise ValueError(\"Âge négatif\")\n    return 2027 - age\n\ntry:\n    naissance(-5)\nexcept ValueError as e:\n    print(\"Refusé :\", e)",
+          "expect": {
+            "stdout": "Refusé : Âge négatif"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perso",
+      "title": "Ta propre erreur",
+      "start": 47,
+      "narration": "Une classe qui hérite de `Exception` crée une erreur à ton nom.",
+      "steps": [
+        {
+          "id": "mienne",
+          "code": "class SoldeInsuffisant(Exception):\n    pass\n\ntry:\n    raise SoldeInsuffisant(\"5 € manquants\")\nexcept SoldeInsuffisant as e:\n    print(e)",
+          "expect": {
+            "stdout": "5 € manquants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finally",
+      "title": "Toujours exécuté",
+      "start": 64,
+      "narration": "Le bloc `finally` s’exécute dans tous les cas, erreur ou non.",
+      "steps": [
+        {
+          "id": "fin",
+          "code": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"Impossible\")\nfinally:\n    print(\"Terminé\")",
+          "expect": {
+            "stdout": "Impossible\nTerminé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-large",
+      "title": "Le piège : tout attraper",
+      "start": 79,
+      "narration": "Le piège : un `except` sans nom cache aussi tes fautes de frappe. Nomme toujours l’erreur.",
+      "steps": [
+        {
+          "id": "cache",
+          "code": "try:\n    pritn(\"salut\")\nexcept:\n    print(\"Erreur cachée\")",
+          "expect": {
+            "stdout": "Erreur cachée"
+          }
+        },
+        {
+          "id": "precis",
+          "edit": true,
+          "code": "try:\n    pritn(\"salut\")\nexcept ValueError:\n    print(\"Erreur cachée\")",
+          "expect": {
+            "error": "NameError: name 'pritn' is not defined. Did you mean: 'print'?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : le mot de passe court",
+      "start": 97,
+      "narration": "À toi de jouer : refuse un mot de passe de moins de huit signes, et affiche le message. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "mdp",
+          "code": "mdp = \"abc\"\ntry:\n    if len(mdp) < 8:\n        raise ValueError(\"Trop court\")\nexcept ValueError as e:\n    print(e)",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Trop court"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 125,
+      "narration": "Récap : `raise` déclenche, `except` attrape, `finally` termine. Dans le prochain épisode : manier les dossiers avec `pathlib`."
+    }
+  ],
+  "seo": {
+    "summary": "raise et les exceptions personnalisées en Python pour débutants, en français.",
+    "points": [
+      "déclencher une erreur",
+      "attraper son message",
+      "créer sa propre erreur",
+      "utiliser finally"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 43,
+    "label": "Erreurs",
+    "keyword": "raise",
+    "output": "ValueError",
+    "tagline": "Sécurise ton code !",
+    "pose": "wave"
+  }
+}

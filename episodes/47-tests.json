@@ -1,0 +1,164 @@
+{
+  "id": "47-tests",
+  "ready": true,
+  "title": "Tester son code Python avec assert",
+  "format": "169",
+  "terms": [
+    "assert"
+  ],
+  "durationSeconds": 132,
+  "hook": "Ton code marche ? Prouve-le.",
+  "intro": {
+    "caption": "Vérifier avec assert.",
+    "filename": "test.py",
+    "code": "assert 1 + 1 == 2\nprint(\"OK\")",
+    "stdout": "OK"
+  },
+  "chapters": [
+    {
+      "id": "probleme",
+      "title": "Vérifier à l’œil",
+      "start": 0,
+      "narration": "On affiche, on regarde, et on recommence à chaque changement.",
+      "steps": [
+        {
+          "id": "oeil",
+          "code": "def double(x):\n    return x * 2\n\nprint(double(2))",
+          "expect": {
+            "stdout": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assert",
+      "title": "assert",
+      "start": 18,
+      "narration": "Avec `assert`, Python vérifie pour toi. Si tout va bien, il ne dit rien.",
+      "steps": [
+        {
+          "id": "verifie",
+          "edit": true,
+          "code": "def double(x):\n    return x * 2\n\nassert double(2) == 4\nprint(\"OK\")",
+          "expect": {
+            "stdout": "OK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "echec",
+      "title": "Quand ça casse",
+      "start": 31,
+      "narration": "Si la condition est fausse, Python s’arrête sur `AssertionError`.",
+      "steps": [
+        {
+          "id": "casse",
+          "edit": true,
+          "code": "def double(x):\n    return x + 2\n\nassert double(3) == 6\nprint(\"OK\")",
+          "expect": {
+            "error": "AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "title": "Un message clair",
+      "start": 44,
+      "narration": "Après une virgule, on ajoute un message qui explique.",
+      "steps": [
+        {
+          "id": "explique",
+          "edit": true,
+          "code": "def double(x):\n    return x + 2\n\nassert double(3) == 6, \"double(3) faux\"",
+          "expect": {
+            "error": "AssertionError: double(3) faux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "groupe",
+      "title": "Une fonction de test",
+      "start": 57,
+      "narration": "On regroupe les vérifications dans une fonction, avec des cas limites : zéro et un nombre négatif.",
+      "steps": [
+        {
+          "id": "tests",
+          "code": "def double(x):\n    return x * 2\n\ndef test_double():\n    assert double(0) == 0\n    assert double(-4) == -8\n\ntest_double()\nprint(\"Tests réussis\")",
+          "expect": {
+            "stdout": "Tests réussis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-virgule",
+      "title": "Le piège : les virgules flottantes",
+      "start": 75,
+      "narration": "Le piège : 0.1 plus 0.2 ne fait pas exactement 0.3. Compare avec `round`.",
+      "steps": [
+        {
+          "id": "flottant",
+          "code": "assert 0.1 + 0.2 == 0.3",
+          "expect": {
+            "error": "AssertionError"
+          }
+        },
+        {
+          "id": "arrondi",
+          "edit": true,
+          "code": "assert round(0.1 + 0.2, 2) == 0.3\nprint(\"OK\")",
+          "expect": {
+            "stdout": "OK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : tester la somme",
+      "start": 92,
+      "narration": "À toi de jouer : écris deux vérifications pour une fonction qui additionne. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "somme",
+          "code": "def somme(a, b):\n    return a + b\n\nassert somme(2, 3) == 5\nassert somme(-1, 1) == 0\nprint(\"OK\")",
+          "countdown": 3,
+          "expect": {
+            "stdout": "OK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 118,
+      "narration": "Récap : `assert` vérifie, se tait quand tout va bien, et signale le reste. Dans le prochain épisode : compter avec `Counter`."
+    }
+  ],
+  "seo": {
+    "summary": "Tester son code Python avec assert pour débutants, en français.",
+    "points": [
+      "vérifier un résultat",
+      "ajouter un message",
+      "regrouper des tests",
+      "tester les cas limites"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 47,
+    "label": "Qualité",
+    "keyword": "assert",
+    "output": "OK ✓",
+    "tagline": "Zéro mauvaise surprise !",
+    "pose": "wave"
+  }
+}

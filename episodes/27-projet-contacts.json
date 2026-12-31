@@ -1,0 +1,197 @@
+{
+  "id": "27-projet-contacts",
+  "ready": true,
+  "title": "Projet Python : un carnet de contacts",
+  "format": "169",
+  "terms": [
+    "json"
+  ],
+  "durationSeconds": 188,
+  "hook": "Un carnet de contacts, codé par toi.",
+  "intro": {
+    "caption": "Un carnet en json.",
+    "filename": "contacts.py",
+    "code": "import json\nc = {\"Léa\": \"0601\"}\nprint(json.dumps(c))",
+    "stdout": "{\"L\\u00e9a\": \"0601\"}"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre application ajoute des contacts, les retrouve, et les garde d’un lancement à l’autre.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "contacts = {\"Léa\": \"0601\"}\nprint(\"Léa :\", contacts[\"Léa\"])",
+          "expect": {
+            "stdout": "Léa : 0601"
+          }
+        }
+      ]
+    },
+    {
+      "id": "charger",
+      "title": "Charger le carnet",
+      "start": 20,
+      "narration": "On relit le fichier s’il existe, sinon on part d’un carnet vide.",
+      "steps": [
+        {
+          "id": "lire",
+          "code": "import json\ntry:\n    with open(\"c.json\") as f:\n        contacts = json.load(f)\nexcept FileNotFoundError:\n    contacts = {}\nprint(len(contacts), \"contacts\")",
+          "expect": {
+            "stdout": "0 contacts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajouter",
+      "title": "Ajouter",
+      "start": 39,
+      "narration": "Une fonction demande le nom et le numéro, puis les range dans le dictionnaire.",
+      "steps": [
+        {
+          "id": "ajout",
+          "stdin": [
+            "Tom",
+            "0702"
+          ],
+          "code": "def ajouter(contacts):\n    nom = input(\"Nom ? \")\n    contacts[nom] = input(\"Numéro ? \")\n\ncontacts = {}\najouter(contacts)\nprint(contacts)",
+          "expect": {
+            "stdout": "Nom ? Tom\nNuméro ? 0702\n{'Tom': '0702'}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chercher",
+      "title": "Chercher",
+      "start": 59,
+      "narration": "La méthode `get` répond sans erreur, même si le nom est inconnu.",
+      "steps": [
+        {
+          "id": "trouve",
+          "stdin": [
+            "Zoé"
+          ],
+          "code": "contacts = {\"Tom\": \"0702\"}\nnom = input(\"Qui ? \")\nprint(contacts.get(nom, \"Inconnu\"))",
+          "expect": {
+            "stdout": "Qui ? Zoé\nInconnu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-numero",
+      "title": "Le piège : un numéro en nombre",
+      "start": 74,
+      "narration": "Le piège : transformé en nombre, un numéro perd son zéro du début. Garde-le en texte.",
+      "steps": [
+        {
+          "id": "nombre",
+          "code": "numero = int(\"0601\")\nprint(numero)",
+          "expect": {
+            "stdout": "601"
+          }
+        },
+        {
+          "id": "texte",
+          "edit": true,
+          "code": "numero = \"0601\"\nprint(numero)",
+          "expect": {
+            "stdout": "0601"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morse",
+      "title": "Le signe deux points égal",
+      "start": 90,
+      "narration": "Le signe deux points égal range la réponse et la teste en une seule fois. La boucle continue tant que ce n’est pas q. L’application s’en sert juste après.",
+      "steps": [
+        {
+          "id": "boucle",
+          "stdin": [
+            "salut",
+            "q"
+          ],
+          "code": "while (mot := input(\"Mot ? \")) != \"q\":\n    print(mot.upper())",
+          "expect": {
+            "stdout": "Mot ? salut\nSALUT\nMot ? q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 106,
+      "narration": "Voici l’application complète, à enregistrer sous le nom contacts.py. Tape a pour ajouter, c pour chercher, et q pour quitter. Tout est sauvegardé en sortant.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "a",
+            "Léa",
+            "0601",
+            "c",
+            "Léa",
+            "q"
+          ],
+          "filename": "contacts.py",
+          "code": "import json\ntry:\n    with open(\"c.json\") as f:\n        contacts = json.load(f)\nexcept FileNotFoundError:\n    contacts = {}\nwhile (choix := input(\"a, c ou q ? \")) != \"q\":\n    nom = input(\"Nom ? \")\n    if choix == \"a\":\n        contacts[nom] = input(\"Numéro ? \")\n    else:\n        print(contacts.get(nom, \"Inconnu\"))\nwith open(\"c.json\", \"w\") as f:\n    json.dump(contacts, f)",
+          "expect": {
+            "stdout": "a, c ou q ? a\nNom ? Léa\nNuméro ? 0601\na, c ou q ? c\nNom ? Léa\n0601\na, c ou q ? q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la liste triée",
+      "start": 148,
+      "narration": "À toi de jouer : affiche tous les contacts par ordre alphabétique. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "tous",
+          "code": "contacts = {\"Tom\": \"0702\", \"Léa\": \"0601\"}\nfor nom in sorted(contacts):\n    print(nom, contacts[nom])",
+          "countdown": 3,
+          "expect": {
+            "stdout": "Léa 0601\nTom 0702"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 174,
+      "narration": "Récap : un dictionnaire, un menu, un fichier, et tu as une application. Dans le prochain épisode : trier comme tu veux avec `key`."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : un carnet de contacts qui ajoute, cherche et sauvegarde.",
+    "points": [
+      "charger les contacts",
+      "ajouter un contact",
+      "chercher un nom",
+      "construire un menu",
+      "sauvegarder en JSON"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 27,
+    "label": "Projet",
+    "keyword": "json",
+    "output": "Léa : 0601",
+    "tagline": "Une vraie application !",
+    "pose": "wave"
+  }
+}

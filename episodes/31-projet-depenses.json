@@ -1,0 +1,174 @@
+{
+  "id": "31-projet-depenses",
+  "ready": true,
+  "title": "Projet Python : suivre ses dépenses",
+  "format": "169",
+  "terms": [
+    "json",
+    "sum"
+  ],
+  "durationSeconds": 170,
+  "hook": "Où est passé ton argent ? Demande à ton code.",
+  "intro": {
+    "caption": "Un budget avec sum.",
+    "filename": "budget.py",
+    "code": "d = [12, 30]\nprint(\"Total\", sum(d))",
+    "stdout": "Total 42"
+  },
+  "chapters": [
+    {
+      "id": "resultat",
+      "title": "Le résultat attendu",
+      "start": 0,
+      "narration": "Notre outil note chaque dépense, et donne le total à tout moment.",
+      "steps": [
+        {
+          "id": "apercu",
+          "code": "depenses = [12.5, 30]\nprint(\"Total :\", sum(depenses))",
+          "expect": {
+            "stdout": "Total : 42.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saisir",
+      "title": "Saisir une dépense",
+      "start": 20,
+      "narration": "On demande la catégorie et le montant. La fonction `float` accepte les nombres à virgule.",
+      "steps": [
+        {
+          "id": "une",
+          "stdin": [
+            "repas",
+            "12.5"
+          ],
+          "code": "categorie = input(\"Catégorie ? \")\nmontant = float(input(\"Montant ? \"))\nprint(categorie, montant)",
+          "expect": {
+            "stdout": "Catégorie ? repas\nMontant ? 12.5\nrepas 12.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piege-virgule",
+      "title": "Le piège : la virgule française",
+      "start": 37,
+      "narration": "Le piège : Python attend un point, pas une virgule. On remplace la virgule avant de convertir.",
+      "steps": [
+        {
+          "id": "virgule",
+          "code": "montant = float(\"12,5\")",
+          "expect": {
+            "error": "ValueError: could not convert string to float: '12,5'"
+          }
+        },
+        {
+          "id": "point",
+          "edit": true,
+          "code": "montant = float(\"12,5\".replace(\",\", \".\"))\nprint(montant)",
+          "expect": {
+            "stdout": "12.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grouper",
+      "title": "Par catégorie",
+      "start": 54,
+      "narration": "Un dictionnaire additionne les montants de chaque catégorie. La méthode `get` donne 0 la première fois.",
+      "steps": [
+        {
+          "id": "groupe",
+          "code": "depenses = [(\"repas\", 12), (\"jeux\", 30), (\"repas\", 8)]\ntotaux = {}\nfor cat, m in depenses:\n    totaux[cat] = totaux.get(cat, 0) + m\nprint(totaux)",
+          "expect": {
+            "stdout": "{'repas': 20, 'jeux': 30}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "afficher",
+      "title": "Un bilan lisible",
+      "start": 72,
+      "narration": "Une f-string aligne le résultat, avec deux chiffres après la virgule.",
+      "steps": [
+        {
+          "id": "bilan",
+          "code": "totaux = {\"repas\": 20, \"jeux\": 30}\nfor cat, m in totaux.items():\n    print(f\"{cat:<8}{m:>8.2f} €\")",
+          "expect": {
+            "stdout": "repas      20.00 €\njeux       30.00 €"
+          }
+        }
+      ]
+    },
+    {
+      "id": "complet",
+      "title": "Le fichier complet",
+      "start": 87,
+      "narration": "Voici l’outil complet, à enregistrer sous le nom budget.py. Entre tes dépenses, puis tape fin pour voir le bilan.",
+      "steps": [
+        {
+          "id": "final",
+          "stdin": [
+            "repas",
+            "12,5",
+            "jeux",
+            "30",
+            "fin"
+          ],
+          "filename": "budget.py",
+          "code": "import json\ntry:\n    with open(\"b.json\") as f:\n        totaux = json.load(f)\nexcept FileNotFoundError:\n    totaux = {}\nwhile (cat := input(\"Catégorie ? \")) != \"fin\":\n    m = input(\"Montant ? \").replace(\",\", \".\")\n    totaux[cat] = totaux.get(cat, 0) + float(m)\nwith open(\"b.json\", \"w\") as f:\n    json.dump(totaux, f)\nfor cat, m in totaux.items():\n    print(f\"{cat} : {m:.2f} €\")\nprint(f\"Total : {sum(totaux.values()):.2f} €\")",
+          "expect": {
+            "stdout": "Catégorie ? repas\nMontant ? 12,5\nCatégorie ? jeux\nMontant ? 30\nCatégorie ? fin\nrepas : 12.50 €\njeux : 30.00 €\nTotal : 42.50 €"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defi",
+      "title": "Défi : la plus grosse catégorie",
+      "start": 132,
+      "narration": "À toi de jouer : affiche la catégorie qui coûte le plus cher. Mets la vidéo en pause, puis compare.",
+      "steps": [
+        {
+          "id": "max",
+          "code": "totaux = {\"repas\": 20, \"jeux\": 30}\nprint(max(totaux, key=totaux.get))",
+          "countdown": 3,
+          "expect": {
+            "stdout": "jeux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Récap et prochain épisode",
+      "start": 155,
+      "narration": "Récap : une saisie, un dictionnaire de totaux et un fichier, et tes comptes sont tenus. Dans le prochain épisode : les tableaux avec le module `csv`."
+    }
+  ],
+  "seo": {
+    "summary": "Projet Python pour débutants, en français : un suivi de dépenses avec total par catégorie et sauvegarde.",
+    "points": [
+      "saisir des montants",
+      "calculer un total",
+      "grouper par catégorie",
+      "sauvegarder en JSON"
+    ],
+    "hashtags": [
+      "Python",
+      "TutorielPython",
+      "ApprendreAProgrammer"
+    ]
+  },
+  "thumbnail": {
+    "number": 31,
+    "label": "Projet",
+    "keyword": "sum",
+    "output": "Total 42",
+    "tagline": "Fais tes comptes !",
+    "pose": "wave"
+  }
+}

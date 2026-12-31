@@ -32,6 +32,7 @@ const outputLines = (expect) => {
 const CODE_LINE = 5.1;
 const OUTPUT_LINE = 3.75;
 const STACK_ROOM = 49.5;
+const NORMAL_LINES = 10; // a longer program is shown in a smaller font (`.dense` in the stylesheet)
 
 /** Code above output only works while both fit; otherwise they go side by side. */
 const needsSideBySide = (code, outputLines) => code.split('\n').length * CODE_LINE + outputLines * OUTPUT_LINE > STACK_ROOM;
@@ -132,7 +133,8 @@ export function buildTimeline(episode) {
     return layoutSteps(chapter.steps ?? [], { from, speechEnd, bases }).map((step) => {
       // While a program is edited, the editor is as tall as the longer of the two.
       const tallest = [step.code, step.base ?? ''].sort((a, b) => b.split('\n').length - a.split('\n').length)[0];
-      return { ...step, chapterIndex, split: episode.format === '169' && needsSideBySide(tallest, step.lines.length) };
+      const dense = tallest.split('\n').length > NORMAL_LINES;
+      return { ...step, chapterIndex, dense, split: episode.format === '169' && (dense || needsSideBySide(tallest, step.lines.length)) };
     });
   });
   return { duration: episode.durationSeconds, intro: { seconds: introSeconds, delay, hook: episode.hook, hookSeconds, topic: episode.intro?.caption }, chapters, steps };
@@ -161,7 +163,7 @@ function stepScreen(step, t) {
     output = endlessOutput(step.lines[0], Math.min(t, step.stopAt) - step.runAt);
     if (isError) output.push(STOPPED);
   }
-  return { filename: step.filename, typed: text, cursorAt: cursor, output, isError, errorFrom: step.errorFrom, split: step.split };
+  return { filename: step.filename, typed: text, cursorAt: cursor, output, isError, errorFrom: step.errorFrom, split: step.split, dense: step.dense };
 }
 
 export function computeEpisodeFrame(timeline, time) {
@@ -175,7 +177,7 @@ export function computeEpisodeFrame(timeline, time) {
   const coming = !current && next?.chapterIndex === chapter.index && next.base !== undefined ? next : undefined;
   const editing = waiting ?? coming;
 
-  let code = { filename: 'main.py', typed: '', cursorAt: 0, output: [], isError: false, errorFrom: 0, split: false };
+  let code = { filename: 'main.py', typed: '', cursorAt: 0, output: [], isError: false, errorFrom: 0, split: false, dense: false };
   let countdown = null;
   if (editing) {
     const previous = timeline.steps[timeline.steps.indexOf(editing) - 1];
